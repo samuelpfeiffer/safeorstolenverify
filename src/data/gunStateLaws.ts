@@ -143,4 +143,43 @@ export const GUN_STATE_LAWS: Record<string, GunStateLaw> = {
     pawn: "North Dakota has no statewide pawn-shop serial-number law; cities license and regulate pawnbrokers (N.D.C.C. 40-05-01), so ask the local police department how they track pawned guns.",
     extra: "Possessing a gun with an altered serial number is banned in North Dakota, and the person holding it is presumed to have altered it unless they show otherwise (N.D.C.C. 62.1-03-05).",
   },
+  "south-dakota": {
+    agency: "The South Dakota Attorney General's Division of Criminal Investigation (DCI), whose Identification Section keeps the state's criminal records.",
+    reportStolen: "South Dakota law does not set a deadline for reporting a lost or stolen gun. Report it to local police or the sheriff with the serial number so it is entered as stolen; police may keep the serial numbers of guns reported stolen until 10 days after the gun is returned (SDCL 23-7-8.7).",
+    rules: [
+      "No state permit to buy and no waiting period; South Dakota's old handgun waiting period was repealed in 2009.",
+      "No gun registration; state and local registries of privately owned guns are prohibited (SDCL 23-7-8.6).",
+      "No state background check on private sales between South Dakota residents.",
+    ],
+    pawn: "South Dakota pawnbrokers need a city or county license, and cities can set their own pawn rules (SDCL ch. 37-16 and 9-34-8); there is no statewide pawn serial-number reporting rule, so ask the local police department how they track pawned guns.",
+  },
+  vermont: {
+    agency: "The Vermont State Police (Department of Public Safety); the Vermont Crime Information Center (VCIC) keeps the state's criminal records.",
+    reportStolen: "Vermont law does not set a deadline for reporting a lost or stolen gun. Report it to the Vermont State Police or local police with the serial number so it is entered as stolen.",
+    rules: [
+      "Private sales must go through a licensed dealer for a background check, except between immediate family members and in a few other cases (13 V.S.A. § 4019).",
+      "Dealer sales have a waiting period that ends 72 hours after the dealer receives the federal background check's transaction number, or 7 business days after the check started, whichever comes first (13 V.S.A. § 4019a).",
+      "Selling a gun to a buyer under 21 is banned, with some exceptions (13 V.S.A. § 4020).",
+      "No state permit to buy and no gun registration.",
+    ],
+    pawn: "Vermont pawnbrokers and gun dealers must keep a record book of handgun sales, including the manufacturer's number, open to police inspection and kept for six years (13 V.S.A. § 4006).",
+  },
+  "west-virginia": {
+    agency: "The West Virginia State Police; its Criminal Identification Bureau keeps the state's criminal records.",
+    reportStolen: "West Virginia law does not set a deadline for reporting a lost or stolen gun. Report it to the State Police or local police with the serial number so it is entered as stolen.",
+    rules: [
+      "No state permit to buy, no gun registration and no waiting period.",
+      "No state background check on private sales between West Virginia residents, but persuading a dealer or private seller into an unlawful transfer is a felony (W. Va. Code § 61-7-10(e)).",
+    ],
+    pawn: "West Virginia pawnbrokers must file a transaction report for every purchase or pawn, listing a firearm's brand, model, caliber, type and serial number, keep it three years and give it to police (W. Va. Code § 47-26-2).",
+  },
+  wyoming: {
+    agency: "The Wyoming Attorney General's Division of Criminal Investigation (DCI), whose Criminal Justice Information Services section runs the state's link to the FBI's NCIC.",
+    reportStolen: "Wyoming law does not set a deadline for reporting a lost or stolen gun. Report it to local police or the sheriff with the serial number so it is entered as stolen.",
+    rules: [
+      "No state permit to buy, no gun registration and no waiting period.",
+      "No state background check on private sales between Wyoming residents, and cities and counties cannot add their own rules on gun sales or transfers (W.S. 6-8-401).",
+    ],
+    pawn: "Wyoming pawnbrokers must keep a complete description of every item they take in, always open to peace officers (W.S. 33-6-106), and gun dealers and pawnbrokers must keep their federally required firearm records open to police inspection (W.S. 6-8-201).",
+  },
 };
