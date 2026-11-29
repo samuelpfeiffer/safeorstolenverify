@@ -4,6 +4,7 @@ import { PageSEO } from '@/components/seo/PageSEO';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, Clock, Tag, Loader2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
+import { getRouteApi } from '@tanstack/react-router';
 import { blogIndexQueryOptions } from '@/lib/blogPostQuery';
 import { resolveLegacyRedirect, resolveRetiredBlogSlug } from '@/utils/legacyRedirectMap';
 
@@ -279,9 +280,16 @@ function calculateReadTime(content: string | null): string {
   return `${minutes} min`;
 }
 
+const blogIndexRoute = getRouteApi('/blog/');
+
 export default function BlogIndexPage() {
-  // Fetch dynamic blog posts from database
-  const { data: dbArticles, isLoading } = useQuery(blogIndexQueryOptions());
+  // Fetch dynamic blog posts from database. The route loader's posts seed the first render so it
+  // matches the server HTML (Nov 29 2026: fixes React error #418 and a second fetch on load).
+  const loaderPosts = blogIndexRoute.useLoaderData();
+  const { data: dbArticles, isLoading } = useQuery({
+    ...blogIndexQueryOptions(),
+    initialData: loaderPosts ?? undefined,
+  });
 
   // Combine static and dynamic articles, removing duplicates by slug
   const staticSlugs = new Set(staticArticles.map(a => a.slug));

@@ -173,6 +173,7 @@ export const ItemLandingPageTemplate = ({
  canonical={location.pathname}
  structuredData={structuredData}
  image={shareImage}
+ modifiedTime={dateModified}
  />
 
  {/* noscript fallback for crawlers */}
