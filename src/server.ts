@@ -2,6 +2,8 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { resolveLegacyRedirect } from "./utils/legacyRedirectMap";
+import { lowerSitePath } from "./utils/seo/canonicalUtils";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -167,8 +169,23 @@ function waitUntil(ctx: unknown, task: Promise<unknown>) {
   else task.catch(() => {});
 }
 
+// Nov 29 2026: the router answers a trailing slash with a temporary 307 before any route code runs
+// (/check-firearm/ -> 307 /check-firearm -> 301 /firearms-check). Send ONE 301 to the final URL here.
+function trailingSlashRedirect(request: Request): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const path = url.pathname;
+  if (path.length <= 1 || !path.endsWith("/") || path.startsWith("/api/")) return null;
+  const normalized = lowerSitePath(path.replace(/\/+$/, "")) || "/";
+  const legacyTarget = resolveLegacyRedirect(normalized);
+  const location = legacyTarget ?? normalized + url.search;
+  return new Response(null, { status: 301, headers: { location } });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const slashRedirect = trailingSlashRedirect(request);
+    if (slashRedirect) return slashRedirect;
     try {
       const cache = edgeCache();
       const pageKey = edgeCacheKey(request);

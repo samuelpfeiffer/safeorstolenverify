@@ -10,6 +10,7 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { resolveLegacyRedirect } from "@/utils/legacyRedirectMap";
+import { lowerSitePath } from "@/utils/seo/canonicalUtils";
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
@@ -246,9 +247,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   beforeLoad: (({ location }) => {
     // Legacy URL preservation: serve real 301 redirects (SSR-aware) for every
     // path in the pre-migration redirect map.
-    const target = resolveLegacyRedirect(location.pathname);
-    if (target && target !== location.pathname) {
-      throw redirect({ href: target, statusCode: 301, replace: true });
+    // Nov 29 2026: normalize first, so every variant gets ONE permanent hop to its final URL.
+    // Uppercase paths (/CHECK-FIREARM) matched routes case-insensitively but skipped the redirect map,
+    // serving retired pages as 200; a trailing slash got the router's default 307 before the map ran.
+    // Record ids (/proof, /item, /shared, /go, /verified, /verification/shared) keep their case.
+    const raw = location.pathname;
+    const normalized = lowerSitePath(raw.length > 1 ? raw.replace(/\/+$/, "") : raw);
+    const legacyTarget = resolveLegacyRedirect(normalized);
+    if (legacyTarget && legacyTarget !== raw) {
+      throw redirect({ href: legacyTarget, statusCode: 301, replace: true });
+    }
+    if (!legacyTarget && normalized !== raw) {
+      const search = location.searchStr ?? "";
+      throw redirect({ href: normalized + search, statusCode: 301, replace: true });
     }
   }),
   head: () => ({
