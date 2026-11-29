@@ -78,6 +78,3 @@
   Cache-Control: public, max-age=86400
   Content-Type: application/json; charset=utf-8
 
-# Static HTML fallback for AI bots
-/llm.html
-  Cache-Control: public, max-age=86400
