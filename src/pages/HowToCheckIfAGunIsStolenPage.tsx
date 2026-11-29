@@ -17,7 +17,7 @@ import { useNavigate } from '@/lib/router-compat';
  * is described, not named. No comparison with any other service.
  */
 
-const DATE_MODIFIED = '2026-11-23';
+const DATE_MODIFIED = '2026-11-29';
 const PAGE_URL = 'https://safeorstolen.com/how-to-check-if-a-gun-is-stolen';
 
 const STEPS = [
@@ -100,7 +100,7 @@ const articleSchema = {
   headline: 'How to Check if a Gun Is Stolen',
   url: PAGE_URL,
   mainEntityOfPage: PAGE_URL,
-  datePublished: DATE_MODIFIED,
+  datePublished: '2026-11-23',
   dateModified: DATE_MODIFIED,
   author: { '@type': 'Person', name: 'Samuel Pfeiffer', jobTitle: 'Founder & CEO', worksFor: { '@type': 'Organization', name: 'SafeOrStolen' } },
   publisher: { '@type': 'Organization', name: 'SafeOrStolen', url: 'https://safeorstolen.com' },
@@ -145,7 +145,7 @@ const HowToCheckIfAGunIsStolenPage = () => {
       <article className="container mx-auto px-4 py-12 max-w-3xl text-muted-foreground leading-relaxed">
         <Badge variant="secondary" className="mb-4"><Shield className="w-4 h-4 mr-2 inline" />Buyer & seller guide</Badge>
         <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">How to Check if a Gun Is Stolen</h1>
-        <p className="text-sm mb-6">By <strong className="text-foreground">Samuel Pfeiffer</strong>, Founder of SafeOrStolen · Updated November 23, 2026</p>
+        <p className="text-sm mb-6">By <strong className="text-foreground">Samuel Pfeiffer</strong>, Founder of SafeOrStolen · Updated November 29, 2026</p>
 
         <div className="rounded-lg border border-primary/40 bg-card p-5 mb-8">
           <p className="text-lg text-foreground">
@@ -205,6 +205,12 @@ const HowToCheckIfAGunIsStolenPage = () => {
           The FBI's National Crime Information Center (NCIC) holds the national stolen-gun file. It is open to law
           enforcement, not the public. Licensed dealers can now check a serial against NCIC stolen-gun records through the
           FBI's free NICS E-Check, and many police departments will run a serial if you ask, though policies differ by agency.
+        </p>
+        <p className="mb-4">
+          The FBI opened that dealer check in August 2025. As of October 31, 2026, the NCIC Gun File held more than 4 million
+          active stolen-gun entries, and by late October dealers had used the check to find 228 confirmed matches, according
+          to the <a href="https://www.fbi.gov/news/stories/fbi-service-lets-gun-sellers-identify-potentially-stolen-firearms-in-seconds" className="text-primary underline" target="_blank" rel="noopener noreferrer">FBI (November 10, 2026)</a>.
+          The check covers guns offered for sale to the dealer, and dealers decide whether to share the result.
         </p>
         <p>
           For a private sale, the strongest routine is all three: run the serial on SafeOrStolen yourself, follow your
