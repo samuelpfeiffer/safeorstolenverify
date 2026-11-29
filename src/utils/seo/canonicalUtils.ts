@@ -6,7 +6,7 @@
 // fallback canonical pointed at that uppercase copy, so Google saw two self-canonical versions. Site paths
 // are lowercase; ids in these per-record paths are case-sensitive, so they keep their case.
 const CASE_SENSITIVE_PREFIX = /^\/(proof|verified|shared|item|go|verification\/shared)\//i;
-const lowerSitePath = (p: string): string => (CASE_SENSITIVE_PREFIX.test(p) ? p : p.toLowerCase());
+export const lowerSitePath = (p: string): string => (CASE_SENSITIVE_PREFIX.test(p) ? p : p.toLowerCase());
 
 export const getCanonicalUrl = (path: string): string => {
   const baseUrl = 'https://safeorstolen.com'; // Always use non-www version for canonical
