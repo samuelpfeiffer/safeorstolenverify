@@ -287,6 +287,9 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/youtube": "/",
   "/youtube/vin-check": "/vin-checker",
   "/youtube/*": "/",
+  // Nov 29 2026: /verified/<anything> showed a "No Report Found" result without looking anything up,
+  // so any made-up ID produced a fake clean result. Real certificates are at /proof/<id>.
+  "/verified/*": "/verify",
   "/videos": "/",
   "/videos/*": "/",
 
