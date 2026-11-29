@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from '@/lib/router-compat';
 import { Loader2 } from 'lucide-react';
 
-const AFFILIATE_TARGETS: Record<string, string> = {
+export const AFFILIATE_TARGETS: Record<string, string> = {
   'device-insurance': 'https://safeorstolen.com/pricing',
   'phone-report': 'https://safeorstolen.com/pricing',
   'phone-accessories': 'https://safeorstolen.com/pricing',

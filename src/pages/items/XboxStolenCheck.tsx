@@ -13,7 +13,7 @@ const XboxStolenCheck = () => (
     metaDescription="Free Xbox serial number lookup and checker for Series X, Series S and Xbox One. Enter the 12-digit serial and see in seconds if a used Xbox is reported stolen."
     h1="Free Xbox Serial Number Checker: Is This Xbox Stolen?"
     itemType="Xbox"
-    dateModified="2026-11-25"
+    dateModified="2026-11-27"
     searchPlaceholder="Enter the 12-digit Xbox serial number"
     keywords={[
       'check if xbox is stolen',
