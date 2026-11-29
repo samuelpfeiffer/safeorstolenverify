@@ -35,7 +35,8 @@ export const Route = createFileRoute("/blog/$slug")({
         throw redirect({ href: `/blog/${canonicalSlug}`, statusCode: 301, replace: true });
       }
     }
-    return null;
+    // Nov 29 2026: hand the post to the page so the first browser render matches the server HTML.
+    return post;
   },
   component: DynamicBlogPost,
 });

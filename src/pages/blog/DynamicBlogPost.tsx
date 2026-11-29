@@ -5,6 +5,7 @@
 
 import { useParams, Link } from '@/lib/router-compat';
 import { useQuery } from '@tanstack/react-query';
+import { getRouteApi } from '@tanstack/react-router';
 
 import { StatusCodeHandler } from '@/components/seo/StatusCodeHandler';
 import { PageSEO } from '@/components/seo/PageSEO';
@@ -16,10 +17,17 @@ import DOMPurify from 'dompurify';
 import { blogPostQueryOptions } from '@/lib/blogPostQuery';
 import { AuthorByline, PrimarySources, AUTHOR_PERSON } from '@/components/seo/AuthorByline';
 
+const blogPostRoute = getRouteApi('/blog/$slug');
+
 export default function DynamicBlogPost() {
   const { slug } = useParams<{ slug: string }>();
+  // Nov 29 2026: the loader's post seeds the first render so it matches the server HTML.
+  const loaderPost = blogPostRoute.useLoaderData();
 
-  const { data: post, isLoading, error } = useQuery(blogPostQueryOptions(slug ?? ''));
+  const { data: post, isLoading, error } = useQuery({
+    ...blogPostQueryOptions(slug ?? ''),
+    initialData: loaderPost ?? undefined,
+  });
 
   if (isLoading) {
     return (

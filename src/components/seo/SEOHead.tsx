@@ -68,6 +68,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 }) => {
  const location = useSafeLocation();
  const pathname = location?.pathname || '/';
+ // Nov 29 2026: freshness tags use the page's own modified date (was 2026-03-23 on every page,
+ // which conflicted with each page's dateModified). Pages without one keep the old date.
+ const freshnessDay = /^\d{4}-\d{2}-\d{2}/.test(modifiedTime ?? '') ? (modifiedTime as string).slice(0, 10) : '2026-03-23';
 
  // Append the brand only when it fits. Never cut the page's own words: the old 70-character
  // trim dropped the end of 66 titles ("...Phones, Cars" lost "Guns and Bikes"). Google indexes
@@ -205,15 +208,15 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
  <meta name="citation_title" content={optimizedTitle} />
  <meta name="citation_public_url" content={canonicalUrl} />
  <meta name="citation_author" content="SafeOrStolen" />
- <meta name="citation_date" content="2026-03-23" />
+ <meta name="citation_date" content={freshnessDay} />
  
  {/* AI discovery file pointers */}
  <link rel="alternate" type="text/plain" href="https://safeorstolen.com/llms.txt" title="LLM Context" />
  <link rel="alternate" type="application/json" href="https://safeorstolen.com/identity.json" title="Organization Identity" />
  
  {/* Content freshness signal for AI systems */}
- <meta property="article:modified_time" content="2026-03-23T00:00:00Z" />
- <meta property="og:updated_time" content="2026-03-23T00:00:00Z" />
+ <meta property="article:modified_time" content={`${freshnessDay}T00:00:00Z`} />
+ {!modifiedTime && <meta property="og:updated_time" content={`${freshnessDay}T00:00:00Z`} />}
  
  {/* JSON-LD Structured Data */}
  {allSchemas.map((schema, index) => (
