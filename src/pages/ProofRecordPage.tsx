@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { PageSEO } from '@/components/seo/PageSEO';
 import { ProofDisclaimer } from '@/components/proof/ProofDisclaimer';
+import { CertificateShareKit } from '@/components/proof/CertificateShareKit';
 import { getPublicProofRecord, getProofPaidAt, type PublicProofRecord } from '@/features/proof/api';
 import { PROOF_CATEGORY_LABELS, PROOF_RESULT_LABELS } from '@/features/proof/constants';
 
@@ -202,6 +203,9 @@ const ProofRecordPage: React.FC = () => {
                   </Button>
                 </div>
               )}
+
+              {/* Nov 30 2026: seller share kit (listing picture + line) on issued, non-flagged certificates. */}
+              {!isDeleted && isIssued && record.result !== 'flagged' && <CertificateShareKit record={record} />}
 
               {/* The reviewed disclaimer states the item was not found, so it is not shown on a flagged result. */}
               {record.result !== 'flagged' ? (
