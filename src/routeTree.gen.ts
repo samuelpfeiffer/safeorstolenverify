@@ -412,6 +412,7 @@ import { Route as GuidesOfferupScamProtectionRouteImport } from './routes/guides
 import { Route as GuidesVerifyCraigslistItemsRouteImport } from './routes/guides/verify-craigslist-items'
 import { Route as GunSerialNumberLookupStateRouteImport } from './routes/gun-serial-number-lookup_.$state'
 import { Route as GunSerialNumberLookupTennesseeRouteImport } from './routes/gun-serial-number-lookup_.tennessee'
+import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as ItemSlugRouteImport } from './routes/item/$slug'
 import { Route as ProofIdRouteImport } from './routes/proof/$id'
 import { Route as SharedShareCodeRouteImport } from './routes/shared/$shareCode'
@@ -2572,6 +2573,11 @@ const GunSerialNumberLookupTennesseeRoute =
     path: '/gun-serial-number-lookup/tennessee',
     getParentRoute: () => rootRouteImport,
   } as any)
+const InviteCodeRoute = InviteCodeRouteImport.update({
+  id: '/invite/$code',
+  path: '/invite/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ItemSlugRoute = ItemSlugRouteImport.update({
   id: '/item/$slug',
   path: '/item/$slug',
@@ -3030,6 +3036,7 @@ export interface FileRoutesByFullPath {
   '/guides/verify-craigslist-items': typeof GuidesVerifyCraigslistItemsRoute
   '/gun-serial-number-lookup/$state': typeof GunSerialNumberLookupStateRoute
   '/gun-serial-number-lookup/tennessee': typeof GunSerialNumberLookupTennesseeRoute
+  '/invite/$code': typeof InviteCodeRoute
   '/item/$slug': typeof ItemSlugRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
@@ -3443,6 +3450,7 @@ export interface FileRoutesByTo {
   '/guides/verify-craigslist-items': typeof GuidesVerifyCraigslistItemsRoute
   '/gun-serial-number-lookup/$state': typeof GunSerialNumberLookupStateRoute
   '/gun-serial-number-lookup/tennessee': typeof GunSerialNumberLookupTennesseeRoute
+  '/invite/$code': typeof InviteCodeRoute
   '/item/$slug': typeof ItemSlugRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
@@ -3860,6 +3868,7 @@ export interface FileRoutesById {
   '/guides/verify-craigslist-items': typeof GuidesVerifyCraigslistItemsRoute
   '/gun-serial-number-lookup_/$state': typeof GunSerialNumberLookupStateRoute
   '/gun-serial-number-lookup_/tennessee': typeof GunSerialNumberLookupTennesseeRoute
+  '/invite/$code': typeof InviteCodeRoute
   '/item/$slug': typeof ItemSlugRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
@@ -4278,6 +4287,7 @@ export interface FileRouteTypes {
     | '/guides/verify-craigslist-items'
     | '/gun-serial-number-lookup/$state'
     | '/gun-serial-number-lookup/tennessee'
+    | '/invite/$code'
     | '/item/$slug'
     | '/proof/$id'
     | '/shared/$shareCode'
@@ -4691,6 +4701,7 @@ export interface FileRouteTypes {
     | '/guides/verify-craigslist-items'
     | '/gun-serial-number-lookup/$state'
     | '/gun-serial-number-lookup/tennessee'
+    | '/invite/$code'
     | '/item/$slug'
     | '/proof/$id'
     | '/shared/$shareCode'
@@ -5107,6 +5118,7 @@ export interface FileRouteTypes {
     | '/guides/verify-craigslist-items'
     | '/gun-serial-number-lookup_/$state'
     | '/gun-serial-number-lookup_/tennessee'
+    | '/invite/$code'
     | '/item/$slug'
     | '/proof/$id'
     | '/shared/$shareCode'
@@ -5475,6 +5487,7 @@ export interface RootRouteChildren {
   GuidesVerifyCraigslistItemsRoute: typeof GuidesVerifyCraigslistItemsRoute
   GunSerialNumberLookupStateRoute: typeof GunSerialNumberLookupStateRoute
   GunSerialNumberLookupTennesseeRoute: typeof GunSerialNumberLookupTennesseeRoute
+  InviteCodeRoute: typeof InviteCodeRoute
   ItemSlugRoute: typeof ItemSlugRoute
   ProofIdRoute: typeof ProofIdRoute
   SharedShareCodeRoute: typeof SharedShareCodeRoute
@@ -8308,6 +8321,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GunSerialNumberLookupTennesseeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invite/$code': {
+      id: '/invite/$code'
+      path: '/invite/$code'
+      fullPath: '/invite/$code'
+      preLoaderRoute: typeof InviteCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/item/$slug': {
       id: '/item/$slug'
       path: '/item/$slug'
@@ -8891,6 +8911,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesVerifyCraigslistItemsRoute: GuidesVerifyCraigslistItemsRoute,
   GunSerialNumberLookupStateRoute: GunSerialNumberLookupStateRoute,
   GunSerialNumberLookupTennesseeRoute: GunSerialNumberLookupTennesseeRoute,
+  InviteCodeRoute: InviteCodeRoute,
   ItemSlugRoute: ItemSlugRoute,
   ProofIdRoute: ProofIdRoute,
   SharedShareCodeRoute: SharedShareCodeRoute,
