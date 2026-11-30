@@ -299,7 +299,7 @@ async function runSweep(admin: any, supabaseUrl: string, anonKey: string, resend
         const { data: profile } = await admin
           .from('profiles').select('email, full_name, email_notifications_enabled').eq('id', w.user_id).maybeSingle();
         // Nov 30 2026 (owner): stolen alerts are a subscription feature. Skip anyone whose
-        // subscription has ended (a daily job also turns their alerts off).
+        // subscription has ended.
         const { data: subs } = await admin
           .from('subscriptions').select('plan').eq('user_id', w.user_id).eq('status', 'active');
         const subscribed = (subs ?? []).some((r: any) => !['single', 'complete', 'free', ''].includes(String(r.plan ?? '')));
