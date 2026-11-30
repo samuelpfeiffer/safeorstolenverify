@@ -3,6 +3,8 @@ import { Link, useParams } from '@/lib/router-compat';
 import { ShieldCheck, Loader2, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { claimPendingInvite, getMyReferralSummary, redeemCertificateCredit } from '@/features/referrals/api';
 import { PageSEO } from '@/components/seo/PageSEO';
 import { ProofDisclaimer } from '@/components/proof/ProofDisclaimer';
 import { CertificateShareKit } from '@/components/proof/CertificateShareKit';
@@ -22,6 +24,10 @@ const ProofRecordPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
+  // Nov 30 2026: free certificates earned from invites ("give a certificate, get a certificate").
+  const { user } = useAuth();
+  const [credits, setCredits] = useState(0);
+  const [redeeming, setRedeeming] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,6 +60,38 @@ const ProofRecordPage: React.FC = () => {
     }, 2000);
     return () => clearInterval(timer);
   }, [record]);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    claimPendingInvite()
+      .then(() => getMyReferralSummary())
+      .then((sum) => { if (!cancelled) setCredits(sum.credits); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [user]);
+
+  const applyFreeCertificate = async () => {
+    if (!record) return;
+    setRedeeming(true);
+    setPayError(null);
+    try {
+      const result = await redeemCertificateCredit(record.id);
+      if (result === 'ok' || result === 'already_issued') {
+        const paidAt = await getProofPaidAt(record.id).catch(() => null);
+        setRecord({ ...record, paid_at: paidAt ?? new Date().toISOString() });
+        setCredits((c) => Math.max(0, c - (result === 'ok' ? 1 : 0)));
+      } else if (result === 'not_yours') {
+        setPayError('Free certificates work on checks you ran while signed in to this account.');
+      } else {
+        setPayError('Your free certificate could not be applied. You can still get the certificate below.');
+      }
+    } catch {
+      setPayError('Your free certificate could not be applied. You can still get the certificate below.');
+    } finally {
+      setRedeeming(false);
+    }
+  };
 
   const pay = async () => {
     if (!record) return;
@@ -127,6 +165,11 @@ const ProofRecordPage: React.FC = () => {
                         A SafeOrStolen check was run on {created?.toLocaleDateString()}. Get the verification certificate
                         for $4.99 to show the full result, the records searched and the tamper-evident hash at this link.
                       </p>
+                      {credits > 0 && (
+                        <Button onClick={applyFreeCertificate} disabled={redeeming} variant="secondary" className="w-full">
+                          {redeeming ? <Loader2 className="w-4 h-4 animate-spin" /> : `Use a free certificate (${credits} left)`}
+                        </Button>
+                      )}
                       <Button onClick={pay} disabled={paying} className="w-full">
                         {paying ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Get the certificate — $4.99'}
                       </Button>

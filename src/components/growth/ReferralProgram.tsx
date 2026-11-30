@@ -1,75 +1,75 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Gift, Copy, Check, Users, Award, Share2 } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Gift, Copy, Check, Users, Award, Share2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/lib/auth';
+import { claimPendingInvite, getMyInviteCode, getMyReferralSummary, INVITE_BASE } from '@/features/referrals/api';
 
+/**
+ * Nov 30 2026: "Give a certificate, get a certificate". Each member gets a personal invite link.
+ * When a friend signs up with it, both get a free $4.99 verification certificate (up to 25 friends).
+ * Replaces the earlier card that promised "both benefit" without any reward behind it.
+ */
 export const ReferralProgram = () => {
   const { user } = useAuth();
+  const [code, setCode] = useState<string | null>(null);
+  const [friends, setFriends] = useState(0);
+  const [credits, setCredits] = useState(0);
+  const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [referralCode, setReferralCode] = useState('');
-  
+
   useEffect(() => {
-    // Generate unique referral code from user ID or random string
-    if (user?.id) {
-      setReferralCode(user.id.slice(0, 8).toUpperCase());
-    } else {
-      // For non-logged in users, use session storage
-      let code = sessionStorage.getItem('referral_code');
-      if (!code) {
-        code = Math.random().toString(36).substring(2, 10).toUpperCase();
-        sessionStorage.setItem('referral_code', code);
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        // A member who signed up through someone's invite collects their gift here too.
+        await claimPendingInvite();
+        const c = await getMyInviteCode();
+        const s = await getMyReferralSummary();
+        if (cancelled) return;
+        setCode(c);
+        setFriends(s.friendsJoined);
+        setCredits(s.credits);
+      } catch {
+        /* the card still shows how it works */
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-      setReferralCode(code);
-    }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [user]);
 
-  const referralLink = `https://safeorstolen.com/?ref=${referralCode}`;
-  const shareText = "🔍 Found this tool that checks if secondhand items are stolen before you buy. Already helped me avoid a sketchy phone deal! Check it:";
+  const link = code ? `${INVITE_BASE}${code}` : '';
+  const shareText = "I check used stuff on SafeOrStolen before I buy it. Here's a free verification certificate for your first check:";
 
-  const handleCopy = async () => {
+  const copy = async () => {
+    if (!link) return;
     try {
-      await navigator.clipboard.writeText(referralLink);
+      await navigator.clipboard.writeText(link);
       setCopied(true);
-      toast.success('Referral link copied!');
+      toast.success('Invite link copied');
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error('Failed to copy');
+      toast.error('Select the link and copy it');
     }
   };
 
-  const handleShare = async () => {
+  const share = async () => {
+    if (!link) return;
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: 'SafeOrStolen - Check Before You Buy or Sell',
-          text: shareText,
-          url: referralLink,
-        });
-        toast.success('Thanks for sharing!');
+        await navigator.share({ title: 'A free SafeOrStolen certificate', text: shareText, url: link });
+        return;
       } catch {
-        handleCopy();
+        /* closed */
       }
-    } else {
-      handleCopy();
     }
-  };
-
-  const shareTwitter = () => {
-    window.open(
-      `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(referralLink)}`,
-      '_blank',
-      'width=600,height=400'
-    );
-  };
-
-  const shareWhatsApp = () => {
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(`${shareText} ${referralLink}`)}`,
-      '_blank'
-    );
+    copy();
   };
 
   return (
@@ -80,73 +80,58 @@ export const ReferralProgram = () => {
             <Gift className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h3 className="font-bold text-lg">Invite & Earn Rewards</h3>
+            <h3 className="font-bold text-lg">Give a certificate, get a certificate</h3>
             <p className="text-sm text-muted-foreground">
-              Share SafeOrStolen with friends
+              When a friend signs up with your link, you both get a free $4.99 verification certificate.
             </p>
           </div>
         </div>
       </div>
-      
+
       <CardContent className="pt-6 space-y-6">
-        {/* How it works */}
         <div className="grid grid-cols-3 gap-4 text-center">
-          <div className="space-y-2">
-            <div className="mx-auto w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-              1
+          {['Send your link', 'Your friend signs up', 'You each get a free certificate'].map((step, i) => (
+            <div key={step} className="space-y-2">
+              <div className="mx-auto w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                {i + 1}
+              </div>
+              <p className="text-xs text-muted-foreground">{step}</p>
             </div>
-            <p className="text-xs text-muted-foreground">Share your link</p>
-          </div>
-          <div className="space-y-2">
-            <div className="mx-auto w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-              2
-            </div>
-            <p className="text-xs text-muted-foreground">Friend signs up</p>
-          </div>
-          <div className="space-y-2">
-            <div className="mx-auto w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-              3
-            </div>
-            <p className="text-xs text-muted-foreground">Both benefit</p>
-          </div>
+          ))}
         </div>
 
-        {/* Referral link */}
         <div className="space-y-2">
-          <label className="text-sm font-medium">Your Referral Link</label>
+          <label className="text-sm font-medium" htmlFor="invite-link">Your invite link</label>
           <div className="flex gap-2">
-            <Input 
-              value={referralLink} 
-              readOnly 
-              className="bg-muted/50 text-sm"
-            />
-            <Button onClick={handleCopy} variant="outline" size="icon">
-              {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+            <Input id="invite-link" value={loading ? 'Making your link…' : link} readOnly className="bg-muted/50 text-sm" />
+            <Button onClick={copy} variant="outline" size="icon" disabled={!link} aria-label="Copy invite link">
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
             </Button>
           </div>
         </div>
 
-        {/* Share buttons */}
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={handleShare} className="flex-1">
-            <Share2 className="mr-2 h-4 w-4" />
-            Share Link
-          </Button>
-          <Button onClick={shareTwitter} variant="outline">
-            Twitter
-          </Button>
-          <Button onClick={shareWhatsApp} variant="outline">
-            WhatsApp
-          </Button>
-        </div>
+        <Button onClick={share} className="w-full" disabled={!link}>
+          <Share2 className="mr-2 h-4 w-4" />
+          Share my link
+        </Button>
 
-        {/* Stats placeholder */}
-        <div className="bg-muted/30 rounded-lg p-4 text-center">
-          <div className="flex items-center justify-center gap-2 text-muted-foreground">
-            <Users className="h-4 w-4" />
-            <span className="text-sm">Referral stats available after sign up</span>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="bg-muted/30 rounded-lg p-4 text-center">
+            <Users className="h-4 w-4 mx-auto text-muted-foreground" aria-hidden="true" />
+            <div className="text-2xl font-bold tabular-nums mt-1">{friends}</div>
+            <div className="text-xs text-muted-foreground">friends joined</div>
+          </div>
+          <div className="bg-muted/30 rounded-lg p-4 text-center">
+            <Award className="h-4 w-4 mx-auto text-muted-foreground" aria-hidden="true" />
+            <div className="text-2xl font-bold tabular-nums mt-1">{credits}</div>
+            <div className="text-xs text-muted-foreground">free certificates ready</div>
           </div>
         </div>
+
+        <p className="text-xs text-muted-foreground text-center">
+          Use a free certificate on any check you ran while signed in: open the check's record and choose "Use a free certificate".
+          Up to 25 friends.
+        </p>
       </CardContent>
     </Card>
   );
