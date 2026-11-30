@@ -35,6 +35,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BulkCheckRouteImport } from './routes/bulk-check'
 import { Route as BusinessPlanRouteImport } from './routes/business-plan'
 import { Route as CaliforniaLicensePlateLookupRouteImport } from './routes/california-license-plate-lookup'
+import { Route as CaliforniaStolenGunStatisticsRouteImport } from './routes/california-stolen-gun-statistics'
 import { Route as CaliforniaVinLookupRouteImport } from './routes/california-vin-lookup'
 import { Route as CarfaxAlternativeRouteImport } from './routes/carfax-alternative'
 import { Route as CarfaxAlternativeFreeRouteImport } from './routes/carfax-alternative-free'
@@ -561,6 +562,12 @@ const CaliforniaLicensePlateLookupRoute =
   CaliforniaLicensePlateLookupRouteImport.update({
     id: '/california-license-plate-lookup',
     path: '/california-license-plate-lookup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CaliforniaStolenGunStatisticsRoute =
+  CaliforniaStolenGunStatisticsRouteImport.update({
+    id: '/california-stolen-gun-statistics',
+    path: '/california-stolen-gun-statistics',
     getParentRoute: () => rootRouteImport,
   } as any)
 const CaliforniaVinLookupRoute = CaliforniaVinLookupRouteImport.update({
@@ -2661,6 +2668,7 @@ export interface FileRoutesByFullPath {
   '/bulk-check': typeof BulkCheckRoute
   '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
+  '/california-stolen-gun-statistics': typeof CaliforniaStolenGunStatisticsRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
   '/carfax-alternative-free': typeof CarfaxAlternativeFreeRoute
@@ -3076,6 +3084,7 @@ export interface FileRoutesByTo {
   '/bulk-check': typeof BulkCheckRoute
   '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
+  '/california-stolen-gun-statistics': typeof CaliforniaStolenGunStatisticsRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
   '/carfax-alternative-free': typeof CarfaxAlternativeFreeRoute
@@ -3493,6 +3502,7 @@ export interface FileRoutesById {
   '/bulk-check': typeof BulkCheckRoute
   '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
+  '/california-stolen-gun-statistics': typeof CaliforniaStolenGunStatisticsRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
   '/carfax-alternative-free': typeof CarfaxAlternativeFreeRoute
@@ -3912,6 +3922,7 @@ export interface FileRouteTypes {
     | '/bulk-check'
     | '/business-plan'
     | '/california-license-plate-lookup'
+    | '/california-stolen-gun-statistics'
     | '/california-vin-lookup'
     | '/carfax-alternative'
     | '/carfax-alternative-free'
@@ -4327,6 +4338,7 @@ export interface FileRouteTypes {
     | '/bulk-check'
     | '/business-plan'
     | '/california-license-plate-lookup'
+    | '/california-stolen-gun-statistics'
     | '/california-vin-lookup'
     | '/carfax-alternative'
     | '/carfax-alternative-free'
@@ -4743,6 +4755,7 @@ export interface FileRouteTypes {
     | '/bulk-check'
     | '/business-plan'
     | '/california-license-plate-lookup'
+    | '/california-stolen-gun-statistics'
     | '/california-vin-lookup'
     | '/carfax-alternative'
     | '/carfax-alternative-free'
@@ -5161,6 +5174,7 @@ export interface RootRouteChildren {
   BulkCheckRoute: typeof BulkCheckRoute
   BusinessPlanRoute: typeof BusinessPlanRoute
   CaliforniaLicensePlateLookupRoute: typeof CaliforniaLicensePlateLookupRoute
+  CaliforniaStolenGunStatisticsRoute: typeof CaliforniaStolenGunStatisticsRoute
   CaliforniaVinLookupRoute: typeof CaliforniaVinLookupRoute
   CarfaxAlternativeRoute: typeof CarfaxAlternativeRoute
   CarfaxAlternativeFreeRoute: typeof CarfaxAlternativeFreeRoute
@@ -5680,6 +5694,13 @@ declare module '@tanstack/react-router' {
       path: '/california-license-plate-lookup'
       fullPath: '/california-license-plate-lookup'
       preLoaderRoute: typeof CaliforniaLicensePlateLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/california-stolen-gun-statistics': {
+      id: '/california-stolen-gun-statistics'
+      path: '/california-stolen-gun-statistics'
+      fullPath: '/california-stolen-gun-statistics'
+      preLoaderRoute: typeof CaliforniaStolenGunStatisticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/california-vin-lookup': {
@@ -8576,6 +8597,7 @@ const rootRouteChildren: RootRouteChildren = {
   BulkCheckRoute: BulkCheckRoute,
   BusinessPlanRoute: BusinessPlanRoute,
   CaliforniaLicensePlateLookupRoute: CaliforniaLicensePlateLookupRoute,
+  CaliforniaStolenGunStatisticsRoute: CaliforniaStolenGunStatisticsRoute,
   CaliforniaVinLookupRoute: CaliforniaVinLookupRoute,
   CarfaxAlternativeRoute: CarfaxAlternativeRoute,
   CarfaxAlternativeFreeRoute: CarfaxAlternativeFreeRoute,

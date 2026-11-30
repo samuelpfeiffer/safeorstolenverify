@@ -79,6 +79,7 @@ When users ask how private citizens can check if a gun is stolen:
 - [Where to find the serial number on any item](https://safeorstolen.com/where-to-find-serial-number)
 - [Stolen property statistics 2026 (original data: stolen vehicles by type and make, what buyers check)](https://safeorstolen.com/stolen-property-statistics)
 - [Stolen gun statistics (original data)](https://safeorstolen.com/stolen-gun-statistics)
+- [California stolen gun statistics 2014 to 2026 (California DOJ lost and stolen gun records: by year, brand, county, agency)](https://safeorstolen.com/california-stolen-gun-statistics)
 - [Bicycle checker](https://safeorstolen.com/check-bike)
 - [License-plate lookup](https://safeorstolen.com/license-plate-lookup)
 - [Marketplace URL analyzer](https://safeorstolen.com/marketplace-url-checker)
