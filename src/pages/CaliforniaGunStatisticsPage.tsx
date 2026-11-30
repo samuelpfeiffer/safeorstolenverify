@@ -131,7 +131,7 @@ export default function CaliforniaGunStatisticsPage() {
               Buying a gun? Check its serial number first.
             </p>
             <InlineSerialCheck type="firearm" placeholder="Enter a gun's serial number" />
-            <p className="text-sm text-muted-foreground mt-3">1 free check · No credit card · Updated {UPDATED}</p>
+            <p className="text-sm text-muted-foreground mt-3">1 free check when you sign up · No credit card · Updated {UPDATED}</p>
           </div>
         </section>
 
