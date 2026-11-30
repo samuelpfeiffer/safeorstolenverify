@@ -139,7 +139,7 @@ const FloridaLicensePlateLookupPage = () => {
  },
  {
  question: "Can I check if a car is stolen in Florida by license plate?",
- answer: "Yes. Search the plate on SafeOrStolen; your first check is free with no account. Because plates can be swapped between cars, also check the VIN before you buy."
+ answer: "Yes. Search the plate on SafeOrStolen; your first check is free when you sign up. Because plates can be swapped between cars, also check the VIN before you buy."
  },
  {
  question: "Can a license plate lookup tell me who owns the car?",

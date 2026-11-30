@@ -67,7 +67,7 @@ const MetaQuestSerialCheck = () => {
         whyCheck: "VR headsets are valuable and easy to resell. If you buy a stolen headset, police can return it to its owner and you lose what you paid. Checking the serial and making sure the seller removes their account takes a few minutes.",
         benefits: [
           "Works for Meta Quest headsets and controllers",
-          "1 free check, no account or credit card needed",
+          "1 free check when you sign up, no credit card needed",
           "Searches SafeOrStolen's stolen-item reports",
           "Every result lists the sources searched",
           "Dated record of each check saved to your account",
@@ -91,7 +91,7 @@ const MetaQuestSerialCheck = () => {
           },
           {
             question: "Is the Meta Quest serial number check free?",
-            answer: "Yes. SafeOrStolen gives you 1 free check with no account or credit card. After that it is $4.99 for 1 check or $10 a month for unlimited checks."
+            answer: "Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks."
           },
           {
             question: "What if the headset comes back as reported stolen?",

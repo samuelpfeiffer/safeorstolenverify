@@ -54,7 +54,7 @@ const NewYorkLicensePlateLookupPage = () => {
  },
  {
  question: "Is the New York license plate lookup free?",
- answer: "Your first check on SafeOrStolen is free, and no account or credit card is needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime."
+ answer: "Your first check on SafeOrStolen is free when you sign up, and no credit card is needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime."
  },
  {
  question: "What if the name on the title doesn't match the seller?",

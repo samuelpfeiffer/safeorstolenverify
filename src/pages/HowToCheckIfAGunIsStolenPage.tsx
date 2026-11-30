@@ -31,7 +31,7 @@ const STEPS = [
   },
   {
     name: 'Run the serial on SafeOrStolen',
-    text: 'Enter the serial at safeorstolen.com/firearms-check. It searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC (filed 1973 to 2017), live Ohio law-enforcement records and SafeOrStolen theft reports, and flags serials that look altered. Your first check is free with no account.',
+    text: 'Enter the serial at safeorstolen.com/firearms-check. It searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC (filed 1973 to 2017), live Ohio law-enforcement records and SafeOrStolen theft reports, and flags serials that look altered. Your first check is free when you sign up.',
   },
   {
     name: "Check your state's public stolen-gun search",

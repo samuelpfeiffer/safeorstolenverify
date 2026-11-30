@@ -140,7 +140,7 @@ const PressPage = () => (
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl font-bold mb-4">Pricing, for reference</h2>
           <ul className="space-y-2 text-muted-foreground list-disc pl-6">
-            <li>1 free check, no account or credit card needed.</li>
+            <li>1 free check when you sign up, no credit card needed.</li>
             <li>$4.99 for 1 check.</li>
             <li>$10 a month for unlimited checks (phone blacklist checks capped at 20 a month), cancel anytime, 30-day refund on the monthly plan.</li>
             <li>An optional $4.99 verification certificate: a dated record with its own link showing the buyer checked before the sale. Free for monthly members.</li>

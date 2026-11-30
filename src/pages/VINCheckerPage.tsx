@@ -42,7 +42,7 @@ const VINCheckerPage = () => {
  benefits: [
  "Results in a few seconds: VIN decode, open recalls, SafeOrStolen theft reports and public web listings",
  "Arizona VINs also searched against Arizona, Alaska and Chicago police stolen-vehicle records",
- "1 free check, no account or credit card needed",
+ "1 free check when you sign up, no credit card needed",
  "Check by VIN or license plate",
  "Every source searched is listed with the result",
  "Each check saved to your account with the date; optional $4.99 verification certificate",
@@ -67,7 +67,7 @@ const VINCheckerPage = () => {
  },
  {
  question: "Is there a free stolen vehicle check?",
- answer: "Yes. SafeOrStolen includes 1 free check, no account or credit card needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks across every item type, cancel anytime."
+ answer: "Yes. SafeOrStolen includes 1 free check when you sign up, no credit card needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks across every item type, cancel anytime."
  },
  {
  question: "How is SafeOrStolen different from a vehicle history report?",

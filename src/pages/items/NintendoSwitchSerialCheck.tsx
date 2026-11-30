@@ -72,7 +72,7 @@ const NintendoSwitchSerialCheck = () => {
         whyCheck: "Game consoles are easy to carry and quick to resell, which makes them a common target for theft. If you buy a stolen Switch, police can return it to its owner and you lose what you paid. Checking the serial and matching it on screen takes a few minutes.",
         benefits: [
           "Works for Switch, Switch Lite, Switch OLED and Switch 2",
-          "1 free check, no account or credit card needed",
+          "1 free check when you sign up, no credit card needed",
           "Searches SafeOrStolen's stolen-item reports",
           "Every result lists the sources searched",
           "Dated record of each check saved to your account",
@@ -92,7 +92,7 @@ const NintendoSwitchSerialCheck = () => {
           },
           {
             question: "Is the Nintendo Switch serial number check free?",
-            answer: "Yes. SafeOrStolen gives you 1 free check with no account or credit card. After that it is $4.99 for 1 check or $10 a month for unlimited checks."
+            answer: "Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks."
           },
           {
             question: "Can Nintendo tell me if a Switch is stolen?",
