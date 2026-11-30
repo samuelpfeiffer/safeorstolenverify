@@ -134,7 +134,7 @@ export default function BusinessPlanPage() {
               to keep with your tickets.
             </p>
             <p className="text-3xl font-bold mb-1">{PRICE} <span className="text-base font-normal text-muted-foreground">a month per location</span></p>
-            <p className="text-sm text-muted-foreground mb-6">No contract. Cancel anytime.</p>
+            <p className="text-sm text-muted-foreground mb-6">No contract. Cancel anytime. Updated November 30, 2026.</p>
             <div className="flex flex-wrap gap-3">
               <Button size="lg" asChild><a href="#start">Set up my store</a></Button>
               <Button size="lg" variant="outline" asChild><Link to="/bulk-check">See the bulk check</Link></Button>
