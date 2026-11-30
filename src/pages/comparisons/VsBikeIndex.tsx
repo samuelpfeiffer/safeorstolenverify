@@ -310,47 +310,7 @@ const VsBikeIndex = () => {
           </div>
         </section>
 
-        {/* When to Use Bike Index */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-8">
-                When Is Bike Index Better?
-              </h2>
-              <p className="text-center text-muted-foreground mb-8">
-                We believe in honesty. Here's when Bike Index might be the better choice:
-              </p>
-              
-              <Card>
-                <CardContent className="pt-6">
-                  <ul className="space-y-4">
-                    <li className="flex items-start gap-3">
-                      <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <strong>You only buy/sell bicycles:</strong> If bicycles are your only 
-                        secondhand purchases, Bike Index is free to search.
-                      </div>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <strong>You want to register your own bike:</strong> Bike Index lets you 
-                        register your bicycle for free, creating a recovery record if it's ever stolen.
-                      </div>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <strong>Budget is critical:</strong> Bike Index is free.
-                        SafeOrStolen gives you 1 free check, then $4.99 for 1 check or $10 a month.
-                      </div>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
+        {/* Nov 30 2026 (owner): removed the "when another site is better" section; customers stay on SafeOrStolen. */}
 
         {/* FAQs */}
         <section className="py-16 bg-muted/30">

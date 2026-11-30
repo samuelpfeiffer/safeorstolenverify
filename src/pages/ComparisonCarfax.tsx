@@ -171,9 +171,8 @@ const ComparisonCarfax = () => {
                     </li>
                   </ul>
                   <p className="mt-6 text-sm text-muted-foreground">
-                    <strong>Use Carfax when</strong> you want a car's accident and title history. Use SafeOrStolen
-                    when you want to know if it, or any other item you're buying, has been reported stolen.
-                    For a used car, doing both is reasonable.
+                    <strong>Use SafeOrStolen</strong> when you want to know if a car, or any other item you're buying, has been
+                    reported stolen. A VIN check also decodes the year, make and model and lists open recalls.
                   </p>
                 </CardContent>
               </Card>

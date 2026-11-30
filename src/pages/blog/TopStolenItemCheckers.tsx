@@ -614,15 +614,15 @@ const TopStolenItemCheckers = () => {
               <div className="space-y-4">
                 <div className="p-4 bg-card rounded-lg border border-border">
                   <h3 className="font-bold mb-1">Checking phones only?</h3>
-                  <p className="text-sm text-muted-foreground">IMEI.info is a free device lookup. To also search SafeOrStolen's own theft reports, with a paid carrier blacklist check available, use <Link to="/imei-checker" className="text-primary hover:underline">SafeOrStolen</Link> ($10/mo unlimited).</p>
+                  <p className="text-sm text-muted-foreground">Use <Link to="/imei-checker" className="text-primary hover:underline">SafeOrStolen's IMEI checker</Link>. It confirms the make and model, searches theft reports, and the paid check adds the lost and stolen phone blacklist. Your first check is free.</p>
                 </div>
                 <div className="p-4 bg-card rounded-lg border border-border">
                   <h3 className="font-bold mb-1">Need full vehicle history?</h3>
-                  <p className="text-sm text-muted-foreground">Use Carfax for detailed accident, service and ownership history. For a quick VIN decode, recall list and theft-report search, <Link to="/vin-checker" className="text-primary hover:underline">SafeOrStolen's VIN checker</Link> costs $4.99 for 1 check or $10 a month.</p>
+                  <p className="text-sm text-muted-foreground"><Link to="/vin-checker" className="text-primary hover:underline">SafeOrStolen's VIN checker</Link> decodes the VIN, lists open recalls and searches theft reports in a few seconds. Your first check is free, then $4.99 for 1 check or $10 a month.</p>
                 </div>
                 <div className="p-4 bg-card rounded-lg border border-border">
                   <h3 className="font-bold mb-1">Checking firearms?</h3>
-                  <p className="text-sm text-muted-foreground"><Link to="/firearms-check" className="text-primary hover:underline">SafeOrStolen</Link> (police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records, and an altered-serial check) or HotGunz (free, owner-reported thefts only).</p>
+                  <p className="text-sm text-muted-foreground"><Link to="/firearms-check" className="text-primary hover:underline">SafeOrStolen</Link> (police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records, and an altered-serial check). Your first check is free.</p>
                 </div>
                 <div className="p-4 bg-card rounded-lg border border-border">
                   <h3 className="font-bold mb-1">Need multiple item types?</h3>
