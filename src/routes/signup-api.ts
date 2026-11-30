@@ -12,7 +12,8 @@
  *      returns its confirmation link, without Supabase sending any email.
  *   2. The link goes out through Resend. The person confirms, lands back on their check signed in.
  *   A second call with the same email and password sends a fresh link (the "Resend email" button).
- *   3. If Resend can't send (for example the sending domain isn't verified yet), the account is
+ *   3. If Resend can't send, the backend's mailer tries the business mailbox (see
+ *      supabase/functions/_shared/mailer.ts). If that can't send either, the account is
  *      confirmed here so the person can start right away instead of being turned away.
  * The answer says which happened: { status: 'check_email' } or { status: 'ready' }.
  *
@@ -54,10 +55,7 @@ function esc(v: string) {
   return v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
-async function sendConfirmation(to: string, link: string, firstName: string | null): Promise<boolean> {
-  const apiKey = process.env['RESEND_API_KEY'];
-  if (!apiKey) return false;
-  const from = process.env['RESEND_FROM'] || RESEND_FROM_DEFAULT;
+function confirmationEmail(link: string, firstName: string | null) {
   const hi = firstName ? `Hi ${esc(firstName)},` : 'Hi,';
   const html = `<p>${hi}</p>
 <p>Tap the button below to confirm your email and finish setting up your SafeOrStolen account. You'll go straight back to your check, signed in.</p>
@@ -66,18 +64,18 @@ async function sendConfirmation(to: string, link: string, firstName: string | nu
 <p>If you didn't sign up for SafeOrStolen, you can ignore this email.</p>
 <p>SafeOrStolen<br/>Peoria, AZ</p>`;
   const text = `${hi.replace(/&#\d+;/g, '')}\n\nConfirm your email to finish setting up your SafeOrStolen account:\n${link}\n\nIf you didn't sign up for SafeOrStolen, you can ignore this email.\n\nSafeOrStolen, Peoria, AZ`;
+  return { subject: 'Confirm your SafeOrStolen account', html, text };
+}
+
+async function sendViaResend(to: string, mail: { subject: string; html: string; text: string }): Promise<boolean> {
+  const apiKey = process.env['RESEND_API_KEY'];
+  if (!apiKey) return false;
+  const from = process.env['RESEND_FROM'] || RESEND_FROM_DEFAULT;
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: 'safeorstolenmail@gmail.com',
-        subject: 'Confirm your SafeOrStolen account',
-        html,
-        text,
-      }),
+      body: JSON.stringify({ from, to: [to], reply_to: 'safeorstolenmail@gmail.com', ...mail }),
     });
     if (!res.ok) {
       const detail = await res.text().catch(() => '');
@@ -87,6 +85,35 @@ async function sendConfirmation(to: string, link: string, firstName: string | nu
     return true;
   } catch (err) {
     console.error('[signup-api] Resend request failed:', err instanceof Error ? err.message : String(err));
+    return false;
+  }
+}
+
+/**
+ * Nov 30 2026: if Resend can't send, hand the email to the backend's shared mailer, which can send
+ * from the business mailbox (info@safeorstolen.com) once that is set up and switched on. It only
+ * accepts known kinds of email, and only with the private key kept in app_config.
+ */
+async function sendViaMailbox(
+  admin: any,
+  to: string,
+  mail: { subject: string; html: string; text: string },
+): Promise<boolean> {
+  const url = process.env['SUPABASE_URL'];
+  if (!url) return false;
+  try {
+    const { data: cfg } = await admin.from('app_config').select('value').eq('key', 'watchlist_cron_secret').maybeSingle();
+    if (!cfg?.value) return false;
+    const res = await fetch(`${url}/functions/v1/check-watchlist-matches`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-watch-secret': cfg.value },
+      body: JSON.stringify({ mode: 'send-mail', mail: { kind: 'signup-confirmation', to, ...mail } }),
+    });
+    const out = (await res.json().catch(() => null)) as { ok?: boolean; errors?: string[] } | null;
+    if (!out?.ok) console.error('[signup-api] mailbox send failed:', (out?.errors ?? []).join(' | ') || res.status);
+    return Boolean(out?.ok);
+  } catch (err) {
+    console.error('[signup-api] mailbox send request failed:', err instanceof Error ? err.message : String(err));
     return false;
   }
 }
@@ -159,7 +186,9 @@ export const Route = createFileRoute('/signup-api')({
             return json({ error: 'Sign up failed. Please try again, or continue with Google.' }, 500);
           }
 
-          const sent = await sendConfirmation(body.email, link.properties.action_link, firstName);
+          const mail = confirmationEmail(link.properties.action_link, firstName);
+          const sent =
+            (await sendViaResend(body.email, mail)) || (await sendViaMailbox(supabaseAdmin, body.email, mail));
           if (sent) return json({ status: 'check_email' });
 
           // The email couldn't go out. Don't turn the person away: confirm the account now.

@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { getCorsHeaders, handleCorsPreFlight } from '../_shared/cors.ts';
+import { sendMail, viaSmtp, probeSmtp, smtpSettings } from '../_shared/mailer.ts';
 
 interface CheckMatchesRequest {
   stolenItemId: string;
@@ -23,15 +24,54 @@ serve(async (req: Request): Promise<Response> => {
     // Called by pg_cron with the private watchlist secret. Re-checks each watched item
     // against real sources and emails the owner ONCE if it is reported stolen.
     const peek = await req.clone().json().catch(() => ({}));
-    if (peek?.mode === 'sweep') {
+    if (['sweep', 'send-mail', 'mail-test', 'smtp-probe'].includes(peek?.mode)) {
       const admin = createClient(supabaseUrl, supabaseServiceKey);
       const { data: cfg } = await admin.from('app_config').select('value').eq('key', 'watchlist_cron_secret').maybeSingle();
       const given = req.headers.get('x-watch-secret') ?? '';
       if (!cfg?.value || given !== cfg.value) {
         return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: jsonHeaders });
       }
-      const summary = await runSweep(admin, supabaseUrl, supabaseAnonKey, resendApiKey);
-      return new Response(JSON.stringify({ success: true, ...summary }), { status: 200, headers: jsonHeaders });
+      if (peek.mode === 'sweep') {
+        const summary = await runSweep(admin, supabaseUrl, supabaseAnonKey);
+        return new Response(JSON.stringify({ success: true, ...summary }), { status: 200, headers: jsonHeaders });
+      }
+      if (peek.mode === 'smtp-probe') {
+        return new Response(JSON.stringify(await probeSmtp(Number(peek.port) || undefined)), { status: 200, headers: jsonHeaders });
+      }
+      if (peek.mode === 'mail-test') {
+        // Nov 30 2026: sends one note through the business mailbox to that same mailbox, to prove the
+        // settings work before the site is switched over to it.
+        const cfg = smtpSettings();
+        if (!cfg.configured) {
+          return new Response(JSON.stringify({ ok: false, error: 'SMTP_USER and SMTP_PASSWORD are not set yet' }), { status: 200, headers: jsonHeaders });
+        }
+        const err = await viaSmtp(admin, {
+          kind: 'mail-test',
+          to: cfg.user,
+          subject: 'SafeOrStolen email test',
+          html: '<p>This is a test from SafeOrStolen. If you can read it, the site can send email from this mailbox.</p>',
+          text: 'This is a test from SafeOrStolen. If you can read it, the site can send email from this mailbox.',
+          resendFrom: 'SafeOrStolen <support@safeorstolen.com>',
+        });
+        return new Response(JSON.stringify({ ok: !err, host: cfg.host, port: cfg.port, error: err ?? undefined }), { status: 200, headers: jsonHeaders });
+      }
+      // mode 'send-mail': the website's server sends the sign-up confirmation through here so it can
+      // use the same mailbox fallback. Only known kinds are accepted, and only with the private secret.
+      const ALLOWED = new Set(['signup-confirmation']);
+      const m = peek.mail ?? {};
+      if (!ALLOWED.has(m.kind) || typeof m.to !== 'string' || !m.to.includes('@') || typeof m.subject !== 'string' || typeof m.html !== 'string') {
+        return new Response(JSON.stringify({ error: 'Bad request' }), { status: 400, headers: jsonHeaders });
+      }
+      const result = await sendMail(admin, {
+        kind: m.kind,
+        to: m.to,
+        subject: m.subject.slice(0, 200),
+        html: m.html.slice(0, 20000),
+        text: typeof m.text === 'string' ? m.text.slice(0, 20000) : undefined,
+        resendFrom: typeof m.resendFrom === 'string' ? m.resendFrom : 'SafeOrStolen <noreply@safeorstolen.com>',
+        replyTo: 'safeorstolenmail@gmail.com',
+      });
+      return new Response(JSON.stringify(result), { status: 200, headers: jsonHeaders });
     }
 
     // --- Authentication: require signed-in caller ---
@@ -260,7 +300,7 @@ async function alertToken(admin: any, watchId: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 
-async function runSweep(admin: any, supabaseUrl: string, anonKey: string, resendApiKey?: string) {
+async function runSweep(admin: any, supabaseUrl: string, anonKey: string) {
   const nowIso = new Date().toISOString();
   const since = new Date(Date.now() - 20 * 60 * 60 * 1000).toISOString(); // at most once per ~day
   const { data: watches, error } = await admin
@@ -278,7 +318,6 @@ async function runSweep(admin: any, supabaseUrl: string, anonKey: string, resend
   }
 
   let checked = 0, stolen = 0, emailed = 0, errors = 0;
-  const resend = resendApiKey ? new Resend(resendApiKey) : null;
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   const queue = [...(watches ?? [])];
@@ -303,13 +342,14 @@ async function runSweep(admin: any, supabaseUrl: string, anonKey: string, resend
         const { data: subs } = await admin
           .from('subscriptions').select('plan').eq('user_id', w.user_id).eq('status', 'active');
         const subscribed = (subs ?? []).some((r: any) => !['single', 'complete', 'free', ''].includes(String(r.plan ?? '')));
-        if (resend && subscribed && profile?.email && profile.email_notifications_enabled !== false) {
+        if (subscribed && profile?.email && profile.email_notifications_enabled !== false) {
           const idSafe = esc(String(w.identifier));
           const offLink = `https://safeorstolen.com/stolen-alerts/off?w=${encodeURIComponent(w.id)}&t=${await alertToken(admin, w.id)}`;
-          const { error: sendErr } = await resend.emails.send({
-            from: 'SafeOrStolen <support@safeorstolen.com>',
-            to: [profile.email],
-            reply_to: 'safeorstolenmail@gmail.com',
+          const sent = await sendMail(admin, {
+            kind: 'stolen-alert',
+            resendFrom: 'SafeOrStolen <support@safeorstolen.com>',
+            to: profile.email,
+            replyTo: 'safeorstolenmail@gmail.com',
             subject: 'An item you saved was just reported stolen',
             headers: { 'List-Unsubscribe': `<${offLink}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
             html: `
@@ -335,8 +375,9 @@ async function runSweep(admin: any, supabaseUrl: string, anonKey: string, resend
                 </p>
               </div>`,
           });
-          if (sendErr) {
-            console.error('[watch] email failed', sendErr);
+          if (!sent.ok) {
+            // Not marked as alerted, so tomorrow's re-check tries the email again.
+            console.error('[watch] email not sent; will retry tomorrow');
           } else {
             emailed++;
             update.alerted_at = new Date().toISOString();
