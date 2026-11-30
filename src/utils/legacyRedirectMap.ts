@@ -1064,6 +1064,9 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
 /** Resolve a legacy path to its destination, handling trailing slashes and wildcard entries. */
 export function resolveLegacyRedirect(pathname: string): string | null {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  // Nov 30 2026: /Verified/<id> (any letter case) slipped past the wildcard below and showed a fake
+  // clean result. Match this one case-insensitively.
+  if (/^\/verified(\/|$)/i.test(p)) return "/verify";
   const direct = LEGACY_REDIRECT_MAP[p];
   if (direct) return direct;
   for (const [from, to] of Object.entries(LEGACY_REDIRECT_MAP)) {
