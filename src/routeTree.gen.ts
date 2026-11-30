@@ -394,6 +394,8 @@ import { Route as BlogUltimateMarketplaceBuyersGuideRouteImport } from './routes
 import { Route as BlogVerificationMethodologyRouteImport } from './routes/blog/verification-methodology'
 import { Route as BlogVerifyItemBeforeMeetupRouteImport } from './routes/blog/verify-item-before-meetup'
 import { Route as BlogWhatIsABlacklistedImeiRouteImport } from './routes/blog/what-is-a-blacklisted-imei'
+import { Route as CaliforniaStolenGunStatisticsCountyRouteImport } from './routes/california-stolen-gun-statistics_.$county'
+import { Route as CaliforniaStolenGunStatisticsCountiesRouteImport } from './routes/california-stolen-gun-statistics_.counties'
 import { Route as CompareSafeorstolenVsAskingPoliceRouteImport } from './routes/compare_.safeorstolen-vs-asking-police'
 import { Route as CompareSafeorstolenVsBikeindexRouteImport } from './routes/compare_.safeorstolen-vs-bikeindex'
 import { Route as CompareSafeorstolenVsNicbVincheckRouteImport } from './routes/compare_.safeorstolen-vs-nicb-vincheck'
@@ -2467,6 +2469,18 @@ const BlogWhatIsABlacklistedImeiRoute =
     path: '/what-is-a-blacklisted-imei',
     getParentRoute: () => BlogRoute,
   } as any)
+const CaliforniaStolenGunStatisticsCountyRoute =
+  CaliforniaStolenGunStatisticsCountyRouteImport.update({
+    id: '/california-stolen-gun-statistics_/$county',
+    path: '/california-stolen-gun-statistics/$county',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CaliforniaStolenGunStatisticsCountiesRoute =
+  CaliforniaStolenGunStatisticsCountiesRouteImport.update({
+    id: '/california-stolen-gun-statistics_/counties',
+    path: '/california-stolen-gun-statistics/counties',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CompareSafeorstolenVsAskingPoliceRoute =
   CompareSafeorstolenVsAskingPoliceRouteImport.update({
     id: '/compare_/safeorstolen-vs-asking-police',
@@ -3025,6 +3039,8 @@ export interface FileRoutesByFullPath {
   '/blog/verification-methodology': typeof BlogVerificationMethodologyRoute
   '/blog/verify-item-before-meetup': typeof BlogVerifyItemBeforeMeetupRoute
   '/blog/what-is-a-blacklisted-imei': typeof BlogWhatIsABlacklistedImeiRoute
+  '/california-stolen-gun-statistics/$county': typeof CaliforniaStolenGunStatisticsCountyRoute
+  '/california-stolen-gun-statistics/counties': typeof CaliforniaStolenGunStatisticsCountiesRoute
   '/compare/safeorstolen-vs-asking-police': typeof CompareSafeorstolenVsAskingPoliceRoute
   '/compare/safeorstolen-vs-bikeindex': typeof CompareSafeorstolenVsBikeindexRoute
   '/compare/safeorstolen-vs-nicb-vincheck': typeof CompareSafeorstolenVsNicbVincheckRoute
@@ -3440,6 +3456,8 @@ export interface FileRoutesByTo {
   '/blog/verification-methodology': typeof BlogVerificationMethodologyRoute
   '/blog/verify-item-before-meetup': typeof BlogVerifyItemBeforeMeetupRoute
   '/blog/what-is-a-blacklisted-imei': typeof BlogWhatIsABlacklistedImeiRoute
+  '/california-stolen-gun-statistics/$county': typeof CaliforniaStolenGunStatisticsCountyRoute
+  '/california-stolen-gun-statistics/counties': typeof CaliforniaStolenGunStatisticsCountiesRoute
   '/compare/safeorstolen-vs-asking-police': typeof CompareSafeorstolenVsAskingPoliceRoute
   '/compare/safeorstolen-vs-bikeindex': typeof CompareSafeorstolenVsBikeindexRoute
   '/compare/safeorstolen-vs-nicb-vincheck': typeof CompareSafeorstolenVsNicbVincheckRoute
@@ -3859,6 +3877,8 @@ export interface FileRoutesById {
   '/blog/verification-methodology': typeof BlogVerificationMethodologyRoute
   '/blog/verify-item-before-meetup': typeof BlogVerifyItemBeforeMeetupRoute
   '/blog/what-is-a-blacklisted-imei': typeof BlogWhatIsABlacklistedImeiRoute
+  '/california-stolen-gun-statistics_/$county': typeof CaliforniaStolenGunStatisticsCountyRoute
+  '/california-stolen-gun-statistics_/counties': typeof CaliforniaStolenGunStatisticsCountiesRoute
   '/compare_/safeorstolen-vs-asking-police': typeof CompareSafeorstolenVsAskingPoliceRoute
   '/compare_/safeorstolen-vs-bikeindex': typeof CompareSafeorstolenVsBikeindexRoute
   '/compare_/safeorstolen-vs-nicb-vincheck': typeof CompareSafeorstolenVsNicbVincheckRoute
@@ -4279,6 +4299,8 @@ export interface FileRouteTypes {
     | '/blog/verification-methodology'
     | '/blog/verify-item-before-meetup'
     | '/blog/what-is-a-blacklisted-imei'
+    | '/california-stolen-gun-statistics/$county'
+    | '/california-stolen-gun-statistics/counties'
     | '/compare/safeorstolen-vs-asking-police'
     | '/compare/safeorstolen-vs-bikeindex'
     | '/compare/safeorstolen-vs-nicb-vincheck'
@@ -4694,6 +4716,8 @@ export interface FileRouteTypes {
     | '/blog/verification-methodology'
     | '/blog/verify-item-before-meetup'
     | '/blog/what-is-a-blacklisted-imei'
+    | '/california-stolen-gun-statistics/$county'
+    | '/california-stolen-gun-statistics/counties'
     | '/compare/safeorstolen-vs-asking-police'
     | '/compare/safeorstolen-vs-bikeindex'
     | '/compare/safeorstolen-vs-nicb-vincheck'
@@ -5112,6 +5136,8 @@ export interface FileRouteTypes {
     | '/blog/verification-methodology'
     | '/blog/verify-item-before-meetup'
     | '/blog/what-is-a-blacklisted-imei'
+    | '/california-stolen-gun-statistics_/$county'
+    | '/california-stolen-gun-statistics_/counties'
     | '/compare_/safeorstolen-vs-asking-police'
     | '/compare_/safeorstolen-vs-bikeindex'
     | '/compare_/safeorstolen-vs-nicb-vincheck'
@@ -5482,6 +5508,8 @@ export interface RootRouteChildren {
   AdminMarketingRoute: typeof AdminMarketingRoute
   AdminReportsRoute: typeof AdminReportsRoute
   AdminStripeRoute: typeof AdminStripeRoute
+  CaliforniaStolenGunStatisticsCountyRoute: typeof CaliforniaStolenGunStatisticsCountyRoute
+  CaliforniaStolenGunStatisticsCountiesRoute: typeof CaliforniaStolenGunStatisticsCountiesRoute
   CompareSafeorstolenVsAskingPoliceRoute: typeof CompareSafeorstolenVsAskingPoliceRoute
   CompareSafeorstolenVsBikeindexRoute: typeof CompareSafeorstolenVsBikeindexRoute
   CompareSafeorstolenVsNicbVincheckRoute: typeof CompareSafeorstolenVsNicbVincheckRoute
@@ -8209,6 +8237,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogWhatIsABlacklistedImeiRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/california-stolen-gun-statistics_/$county': {
+      id: '/california-stolen-gun-statistics_/$county'
+      path: '/california-stolen-gun-statistics/$county'
+      fullPath: '/california-stolen-gun-statistics/$county'
+      preLoaderRoute: typeof CaliforniaStolenGunStatisticsCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/california-stolen-gun-statistics_/counties': {
+      id: '/california-stolen-gun-statistics_/counties'
+      path: '/california-stolen-gun-statistics/counties'
+      fullPath: '/california-stolen-gun-statistics/counties'
+      preLoaderRoute: typeof CaliforniaStolenGunStatisticsCountiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/compare_/safeorstolen-vs-asking-police': {
       id: '/compare_/safeorstolen-vs-asking-police'
       path: '/compare/safeorstolen-vs-asking-police'
@@ -8907,6 +8949,10 @@ const rootRouteChildren: RootRouteChildren = {
   AdminMarketingRoute: AdminMarketingRoute,
   AdminReportsRoute: AdminReportsRoute,
   AdminStripeRoute: AdminStripeRoute,
+  CaliforniaStolenGunStatisticsCountyRoute:
+    CaliforniaStolenGunStatisticsCountyRoute,
+  CaliforniaStolenGunStatisticsCountiesRoute:
+    CaliforniaStolenGunStatisticsCountiesRoute,
   CompareSafeorstolenVsAskingPoliceRoute:
     CompareSafeorstolenVsAskingPoliceRoute,
   CompareSafeorstolenVsBikeindexRoute: CompareSafeorstolenVsBikeindexRoute,

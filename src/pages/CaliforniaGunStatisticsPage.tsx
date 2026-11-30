@@ -227,6 +227,11 @@ export default function CaliforniaGunStatisticsPage() {
               <h2 className="text-2xl md:text-3xl font-bold mb-2">Counties with the most reports</h2>
               <p className="text-muted-foreground mb-6">Counted by the county where the reporting police agency is based.</p>
               <Bars rows={CA_DOJ_TOP_COUNTIES} max={CA_DOJ_TOP_COUNTIES[0][1]} label="California counties with the most gun reports" />
+              <p className="mt-4 text-sm">
+                <Link to="/california-stolen-gun-statistics/counties" className="text-primary hover:underline">
+                  See all 58 California counties, with a free spreadsheet
+                </Link>
+              </p>
             </section>
 
             <section>
