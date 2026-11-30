@@ -48,7 +48,7 @@ export function isPrivateNoIndexPath(pathname: string): boolean {
   // /verified/<id> shows "No Report Found" for every id and badges on other sites keep feeding Google
   // new ids; /item, /shared and /go come back from the server with an empty body. They are per-user
   // results or click-through links, not search pages, so keep them out of the index.
-  if (/^\/(verified|item|shared|go|stolen-alerts)\//i.test(path)) {
+  if (/^\/(verified|item|shared|go)\//i.test(path) || /^\/stolen-alerts\/off(\/|$)/i.test(path)) {
     return true;
   }
 

@@ -157,7 +157,7 @@ export default function BusinessPlanPage() {
             <p className="text-sm text-muted-foreground mt-6">
               Guns are searched against more than 220,000 police firearm theft and loss reports from 33 states and DC, plus live
               Ohio records, and flagged if the serial looks altered. Every item is also searched against SafeOrStolen's own
-              theft reports. See how a shop uses it day to day on the <Link to="/for-pawn-shops" className="text-primary underline">pawn shop page</Link>.
+              theft reports. Read more about <Link to="/stolen-alerts" className="text-primary underline">stolen alerts</Link>. See how a shop uses it day to day on the <Link to="/for-pawn-shops" className="text-primary underline">pawn shop page</Link>.
             </p>
           </div>
         </section>
