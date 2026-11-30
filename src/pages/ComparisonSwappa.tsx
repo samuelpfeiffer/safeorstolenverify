@@ -300,33 +300,7 @@ const ComparisonSwappa = () => {
  </CardContent>
  </Card>
 
- <Card>
- <CardHeader>
- <CardTitle className="flex items-center gap-2">
- <Globe className="w-6 h-6 text-muted-foreground" />
- Use Swappa when...
- </CardTitle>
- </CardHeader>
- <CardContent>
- <ul className="space-y-3 text-sm">
- <li className="flex items-start gap-2">
- <Star className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
- <span>You want to <strong>buy or sell</strong> a used phone on a marketplace</span>
- </li>
- <li className="flex items-start gap-2">
- <Star className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
- <span>You want to <strong>compare listing prices</strong> before you buy or sell</span>
- </li>
- <li className="flex items-start gap-2">
- <Star className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
- <span>You prefer buying from sellers with <strong>feedback</strong> on one platform</span>
- </li>
- </ul>
- <p className="text-xs text-muted-foreground mt-4">
- You can use both: find a phone on Swappa, then run its IMEI through SafeOrStolen too.
- </p>
- </CardContent>
- </Card>
+ {/* Nov 30 2026 (owner): no "use another site" advice; customers stay on SafeOrStolen. */}
  </div>
  </section>
 

@@ -1,25 +1,32 @@
 import { useEffect } from "react";
-import { isPublicPoliceSearch } from '@/lib/publicPoliceSearches';
-
 /**
- * OWNER RULE (Sept 30 2026): never send users to another website.
+ * OWNER RULE (Sept 30 2026, repeated Nov 30 2026): never send customers to another website.
+ * "Make sure there's no links that direct people off of the site. Make sure all the customers stay on the site."
  * Any link to an outside site becomes plain text, on every page, including content added later.
- * Allowed: our own site, our own public profiles (reviews, press, social), and payment checkout.
- * Admin pages are left alone.
+ * Allowed: our own site, Stripe checkout, and share buttons that post a SafeOrStolen link somewhere.
+ * Our social and press profile links and the public police search links are no longer clickable.
+ * Admin pages are left alone. Page HTML is unchanged, so search engines still see the same pages.
  */
-const ALLOWED_HOSTS = [
-  "safeorstolen.com",
-  "trustpilot.com", "crunchbase.com", "prlog.org", "issuewire.com",
-  "youtube.com", "youtu.be", "facebook.com", "x.com", "twitter.com", "linkedin.com",
-  "stripe.com",
-  // share buttons (people sharing OUR pages)
-  "reddit.com", "whatsapp.com", "wa.me", "pinterest.com", "t.me", "threads.net", "instagram.com", "tiktok.com",
+const ALLOWED_HOSTS = ["safeorstolen.com", "stripe.com"];
+
+/** Share buttons send a SafeOrStolen link out, so the people who tap it come back to us. */
+const SHARE_INTENTS: RegExp[] = [
+  /^(www\.)?(twitter|x)\.com\/intent\//i,
+  /^(www\.|m\.)?facebook\.com\/(sharer|dialog\/share)/i,
+  /^(www\.)?linkedin\.com\/(sharing|shareArticle)/i,
+  /^(www\.)?reddit\.com\/(r\/[^/]+\/)?submit/i,
+  /^(wa\.me|api\.whatsapp\.com\/send|(www\.)?whatsapp\.com\/send)/i,
+  /^(www\.)?pinterest\.com\/pin\/create/i,
+  /^t\.me\/share/i,
+  /^(www\.)?threads\.net\/intent\//i,
 ];
 
-function isAllowed(host: string): boolean {
-  const h = host.replace(/^www\./, "").toLowerCase();
+function isAllowedUrl(u: URL): boolean {
+  const h = u.host.replace(/^www\./, "").toLowerCase();
   if (h === window.location.host.replace(/^www\./, "")) return true;
-  return ALLOWED_HOSTS.some((d) => h === d || h.endsWith("." + d));
+  if (ALLOWED_HOSTS.some((d) => h === d || h.endsWith("." + d))) return true;
+  const hostPath = u.host + u.pathname;
+  return SHARE_INTENTS.some((re) => re.test(hostPath));
 }
 
 function neutralize(root: ParentNode | null) {
@@ -29,7 +36,7 @@ function neutralize(root: ParentNode | null) {
     const raw = a.getAttribute("href") || "";
     if (!/^https?:\/\//i.test(raw)) continue;
     try {
-      if (isAllowed(new URL(raw).host) || isPublicPoliceSearch(raw)) continue;
+      if (isAllowedUrl(new URL(raw))) continue;
     } catch {
       continue;
     }
@@ -61,7 +68,7 @@ export function OffsiteLinkGuard() {
       try {
         if (url && !window.location.pathname.startsWith("/admin")) {
           const u = new URL(String(url), window.location.href);
-          if (/^https?:$/.test(u.protocol) && !isAllowed(u.host) && !isPublicPoliceSearch(u.href)) return null;
+          if (/^https?:$/.test(u.protocol) && !isAllowedUrl(u)) return null;
         }
       } catch { /* fall through */ }
       return origOpen.call(window, url as any, ...rest);
