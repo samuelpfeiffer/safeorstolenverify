@@ -28,7 +28,7 @@ const CHECKER_TYPES: CheckerType[] = [
     name: 'SafeOrStolen',
     description:
       'Shows the make and model from the IMEI, then searches SafeOrStolen theft reports filed by owners and public web listings that mention the IMEI.',
-    freePart: '1 free check, no account or credit card needed',
+    freePart: '1 free check when you sign up, no credit card needed',
     blacklist: 'Paid add-on; monthly members ($10/mo) get up to 20 blacklist checks a month',
     goodFor: [
       'Seeing whether an owner has reported the phone stolen on SafeOrStolen',

@@ -80,7 +80,7 @@ const APP_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is the SafeOrStolen app free?',
-    a: 'Installing it is free, and your first check is free, no account or credit card needed. After that, $4.99 gets you 1 more check, or $10 a month gets unlimited checks. The monthly plan can be canceled anytime and has a 30-day refund.',
+    a: 'Installing it is free, and your first check is free when you sign up, and no credit card is needed. After that, $4.99 gets you 1 more check, or $10 a month gets unlimited checks. The monthly plan can be canceled anytime and has a 30-day refund.',
   },
   {
     q: 'Does the SafeOrStolen app work offline?',

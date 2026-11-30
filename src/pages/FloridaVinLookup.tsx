@@ -102,7 +102,7 @@ const FloridaVinLookup = () => (
           {
             question: 'Is there a free Florida VIN check?',
             answer:
-              "Yes. SafeOrStolen's Florida VIN check is free for your first check, with no account or credit card. It searches theft reports, police stolen-vehicle records and web results, and decodes the VIN with recalls.",
+              "Yes. SafeOrStolen's Florida VIN check is free for your first check when you sign up, no credit card needed. It searches theft reports, police stolen-vehicle records and web results, and decodes the VIN with recalls.",
           },
           {
             question: 'What is an FDLE VIN check?',

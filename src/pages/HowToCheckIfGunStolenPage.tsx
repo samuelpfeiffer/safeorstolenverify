@@ -145,7 +145,7 @@ const HowToCheckIfGunStolenPage = () => (
         {
           question: 'How can I check if a gun is stolen for free?',
           answer:
-            "Enter or scan the serial number on SafeOrStolen. Your first check is free, with no account or credit card. It searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and owner reports. Then ask your local police non-emergency line whether they will run the serial through the FBI’s NCIC stolen-gun file.",
+            "Enter or scan the serial number on SafeOrStolen. Your first check is free when you sign up, with no credit card. It searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and owner reports. Then ask your local police non-emergency line whether they will run the serial through the FBI’s NCIC stolen-gun file.",
         },
         {
           question: 'Can I scan the serial number instead of typing it?',

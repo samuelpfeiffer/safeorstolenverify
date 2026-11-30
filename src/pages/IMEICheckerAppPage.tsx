@@ -59,7 +59,7 @@ const IMEICheckerAppPage = () => {
  {
  "@type": "Question",
  "name": "Is the IMEI checker app free?",
- "acceptedAnswer": { "@type": "Answer", "text": "Installing the SafeOrStolen web app is free, and your first check is free, no account or credit card needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime. The carrier blacklist check is a paid add-on; monthly members get up to 20 a month." }
+ "acceptedAnswer": { "@type": "Answer", "text": "Installing the SafeOrStolen web app is free, and your first check is free when you sign up, and no credit card is needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime. The carrier blacklist check is a paid add-on; monthly members get up to 20 a month." }
  }
  ]
  };

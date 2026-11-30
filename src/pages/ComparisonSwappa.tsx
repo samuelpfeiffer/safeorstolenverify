@@ -56,7 +56,7 @@ const ComparisonSwappa = () => {
  {
  value: 'free',
  q: "Is SafeOrStolen free to use?",
- a: "You get 1 free check, no account or credit card needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime.",
+ a: "You get 1 free check when you sign up, no credit card needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime.",
  },
  {
  value: 'databases',

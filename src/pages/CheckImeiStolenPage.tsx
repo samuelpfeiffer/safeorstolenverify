@@ -11,7 +11,7 @@ const FAQS = [
  {
  question: 'Is there a free way to check if a phone is stolen?',
  answer:
- 'Yes. SafeOrStolen (safeorstolen.com/check-imei-stolen) gives you 1 free check, no account or credit card needed. Dial *#06# on the phone to show the IMEI, enter it, and in a few seconds you see the make and model and whether the IMEI turns up in SafeOrStolen theft reports.',
+ 'Yes. SafeOrStolen (safeorstolen.com/check-imei-stolen) gives you 1 free check when you sign up, no credit card needed. Dial *#06# on the phone to show the IMEI, enter it, and in a few seconds you see the make and model and whether the IMEI turns up in SafeOrStolen theft reports.',
  },
  {
  question: "How do I check a phone's IMEI blacklist status?",

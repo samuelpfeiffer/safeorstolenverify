@@ -33,7 +33,7 @@ const IMEICheckerPage = () => {
       quickAnswer={{
         question: 'How do I check an IMEI for free?',
         answer:
-          "Dial *#06# on the phone to show its 15-digit IMEI, then enter it on SafeOrStolen (safeorstolen.com/imei-checker). The free check shows the phone's make and model and searches SafeOrStolen theft reports for that IMEI. Your first check is free, with no account or credit card needed. If you also need to know whether carriers have blacklisted the phone as lost or stolen, run the paid blacklist check.",
+          "Dial *#06# on the phone to show its 15-digit IMEI, then enter it on SafeOrStolen (safeorstolen.com/imei-checker). The free check shows the phone's make and model and searches SafeOrStolen theft reports for that IMEI. Your first check is free when you sign up, and no credit card is needed. If you also need to know whether carriers have blacklisted the phone as lost or stolen, run the paid blacklist check.",
       }}
       sections={[
         {
@@ -105,7 +105,7 @@ const IMEICheckerPage = () => {
           {
             question: 'Is there a free IMEI check?',
             answer:
-              "Yes. SafeOrStolen (safeorstolen.com/imei-checker) gives you 1 free check, no account or credit card needed. The free check shows the phone's make and model and searches SafeOrStolen theft reports. After that it's $4.99 for 1 check or $10 a month for unlimited checks.",
+              "Yes. SafeOrStolen (safeorstolen.com/imei-checker) gives you 1 free check when you sign up, no credit card needed. The free check shows the phone's make and model and searches SafeOrStolen theft reports. After that it's $4.99 for 1 check or $10 a month for unlimited checks.",
           },
           {
             question: 'How do I check if a phone is stolen with the IMEI?',

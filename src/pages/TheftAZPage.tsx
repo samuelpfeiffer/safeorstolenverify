@@ -10,7 +10,7 @@ const TheftAZPage = () => {
  return (
  <ItemLandingPageTemplate
  title="TheftAZ Search: Free Arizona Stolen Car & Plate Check"
- metaDescription="Check an Arizona VIN or plate free: Arizona, Alaska and Chicago police stolen-vehicle records, VIN decode and recalls in one search. Any state, no account."
+ metaDescription="Check an Arizona VIN or plate free: Arizona, Alaska and Chicago police stolen-vehicle records, VIN decode and recalls in one search. Any state, first check free."
  h1="TheftAZ Search: Check an Arizona VIN or Plate for Theft"
  itemType="Arizona Stolen Vehicle"
  searchType="plate"
@@ -40,7 +40,7 @@ const TheftAZPage = () => {
  "Open safety recalls for the vehicle",
  "SafeOrStolen theft reports in the same check",
  "Optional $4.99 verification certificate: a dated record showing you checked before the sale",
- "1 free check, no account or credit card needed",
+ "1 free check when you sign up, no credit card needed",
  ],
 
  process: [

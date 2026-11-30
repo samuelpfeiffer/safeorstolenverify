@@ -50,7 +50,7 @@ const FAQS = [
   {
     question: 'How much does it cost an insurance company?',
     answer:
-      'The same as everyone: 1 free check, no account or credit card needed, then $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime, with a 30-day refund on the monthly plan. There is no separate enterprise price list. Ask at safeorstolenmail@gmail.com if you need something else.',
+      'The same as everyone: 1 free check when you sign up, no credit card needed, then $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime, with a 30-day refund on the monthly plan. There is no separate enterprise price list. Ask at safeorstolenmail@gmail.com if you need something else.',
   },
 ];
 

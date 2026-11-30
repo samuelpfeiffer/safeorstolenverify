@@ -25,7 +25,7 @@ export default function GunBrandLookupPage({ brand: b }: { brand: GunBrandStats 
     { q: `How do I check if a ${b.name} is stolen?`, a: quickAnswer },
     {
       q: `Is there a free ${b.name} serial number lookup?`,
-      a: `Yes. Your first check on SafeOrStolen is free, with no account or credit card. After that it is $4.99 for one check or $10 a month for unlimited checks.`,
+      a: `Yes. Your first check on SafeOrStolen is free when you sign up, with no credit card. After that it is $4.99 for one check or $10 a month for unlimited checks.`,
     },
     {
       q: `How many ${b.name} guns have been reported stolen or lost?`,

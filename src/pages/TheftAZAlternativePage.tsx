@@ -29,7 +29,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How much does SafeOrStolen cost?',
-    a: 'Your first check is free, with no account or credit card needed. After that, $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime. An optional $4.99 verification certificate gives you a dated record showing you checked before the sale.',
+    a: 'Your first check is free when you sign up, and no credit card is needed. After that, $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime. An optional $4.99 verification certificate gives you a dated record showing you checked before the sale.',
   },
 ];
 

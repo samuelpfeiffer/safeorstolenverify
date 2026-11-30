@@ -227,7 +227,7 @@ export const HomeAIHero: React.FC = () => {
  Anyone can check if an item was reported stolen
  </div>
  <div className="inline-flex items-center rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs sm:text-sm font-semibold text-primary">
- 1 free check · No account
+ 1 free check · Free account
  </div>
  </div>
 

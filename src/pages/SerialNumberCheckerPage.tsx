@@ -84,7 +84,7 @@ const SerialNumberCheckerPage = () => {
  "Searches SafeOrStolen theft reports on every check",
  "Gun serials: police theft and loss reports from 33 states and DC plus live Ohio records",
  "Results in a few seconds, with every source listed",
- "1 free check, no account or credit card needed",
+ "1 free check when you sign up, no credit card needed",
  "Dated record of every check saved to your account",
  "Optional $4.99 verification certificate to share with the buyer or seller",
  "Install the free web app and check from your phone at the meetup"
@@ -99,7 +99,7 @@ const SerialNumberCheckerPage = () => {
  faqs: [
  {
   question: "How do I search by serial number?",
-  answer: "Type or paste the serial number into the search box at safeorstolen.com/serial-number-checker and press search. SafeOrStolen checks it against its stolen-item reports and, for guns, bikes and phones, police and registry records, and shows the result in seconds. Your first check is free with no account.",
+  answer: "Type or paste the serial number into the search box at safeorstolen.com/serial-number-checker and press search. SafeOrStolen checks it against its stolen-item reports and, for guns, bikes and phones, police and registry records, and shows the result in seconds. Your first check is free when you sign up.",
  },
  {
   question: "Is there a serial number lookup database I can search online?",
@@ -107,7 +107,7 @@ const SerialNumberCheckerPage = () => {
  },
  {
  question: "Is the serial number search really free?",
- answer: "Yes. SafeOrStolen gives you 1 free check, no account or credit card needed. After that it is $4.99 for 1 check, or $10 a month for unlimited checks (phone blacklist searches are limited to 20 a month)."
+ answer: "Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check, or $10 a month for unlimited checks (phone blacklist searches are limited to 20 a month)."
  },
  {
  question: "Is there a national database of stolen serial numbers?",

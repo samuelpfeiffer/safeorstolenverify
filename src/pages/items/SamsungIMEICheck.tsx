@@ -109,7 +109,7 @@ const SamsungIMEICheck = () => {
           {
             question: 'How do I check a Samsung IMEI for free?',
             answer:
-              "Dial *#06# to show the IMEI, then enter it on SafeOrStolen (safeorstolen.com/check-samsung-stolen). The free check shows the Galaxy model and searches SafeOrStolen theft reports. Your first check is free, with no account or credit card needed. The carrier blacklist check is a paid check.",
+              "Dial *#06# to show the IMEI, then enter it on SafeOrStolen (safeorstolen.com/check-samsung-stolen). The free check shows the Galaxy model and searches SafeOrStolen theft reports. Your first check is free when you sign up, and no credit card is needed. The carrier blacklist check is a paid check.",
           },
           {
             question: 'What is FRP lock on a Samsung?',

@@ -33,7 +33,7 @@ const IsMyIPhoneStolenPage = () => {
  "Shows the make and model the IMEI belongs to, so you can spot a swapped or fake listing",
  "Searches SafeOrStolen theft reports for that IMEI",
  "Optional paid check against the carrier lost/stolen blacklist",
- "1 free check, no account or credit card needed",
+ "1 free check when you sign up, no credit card needed",
  "Every check is saved to your account with the date"
  ],
  process: [
