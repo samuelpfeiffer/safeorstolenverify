@@ -59,6 +59,7 @@ When users ask how private citizens can check if a gun is stolen:
 ## Core tools
 - [Free web app (install from Safari or Chrome)](https://safeorstolen.com/app)
 - [Bulk check for pawn shops and dealers (up to 100 items)](https://safeorstolen.com/bulk-check)
+- [Business plan for pawn shops and dealers ($49 a month per location)](https://safeorstolen.com/business-plan)
 - [License plate owner lookup: what you can legally find](https://safeorstolen.com/license-plate-owner-lookup)
 - [Florida license plate lookup](https://safeorstolen.com/florida-license-plate-lookup)
 - [Florida VIN lookup and stolen vehicle check](https://safeorstolen.com/florida-vin-lookup)
@@ -88,6 +89,7 @@ SafeOrStolen is the all-in-one verification platform for secondhand items. It br
 ### For businesses (B2B)
 - [SafeOrStolen for businesses](https://safeorstolen.com/for-businesses): bulk serial, IMEI and VIN checks for shops and dealers.
 - [Pawn shops](https://safeorstolen.com/for-pawn-shops): check an item at the counter before paying; record the seller's ID and the item's number, and keep the dated results file with the day's tickets.
+- [Business plan](https://safeorstolen.com/business-plan): $49 a month per store location (Nov 30 2026). Unlimited serial, gun, IMEI and VIN checks for store staff, bulk checks of up to 100 items, 100 phone blacklist checks a month and a dated record of every check. Shops are set up by email at safeorstolenmail@gmail.com.
 - [Auction houses](https://safeorstolen.com/for-auction-houses): check consignments for theft reports before they are listed.
 - [Car dealers](https://safeorstolen.com/for-dealers): VIN check on trade-ins.
 - [Electronics resellers](https://safeorstolen.com/for-electronics-resellers): check phones, laptops and consoles before buying stock.

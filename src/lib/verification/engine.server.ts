@@ -632,6 +632,8 @@ async function anonymousGate(
 
 /** Monthly plan includes 20 phone blacklist searches a month; a single check includes one. */
 const MONTHLY_PHONE_BLACKLIST_LIMIT = 20;
+/** Nov 30 2026: the $49 Business plan (pawn shops, dealers) includes 100 a month. */
+const BUSINESS_PHONE_BLACKLIST_LIMIT = 100;
 
 async function phoneBlacklistAllowed(
   admin: AdminClient,
@@ -651,11 +653,12 @@ async function phoneBlacklistAllowed(
       .select('id');
     return !!claimed && claimed.length > 0;
   }
+  const monthlyLimit = gate.plan === 'business' ? BUSINESS_PHONE_BLACKLIST_LIMIT : MONTHLY_PHONE_BLACKLIST_LIMIT;
   if (!userId) {
     if (!gate.singleSubId) return false;
     const { data: row } = await admin.from('subscriptions').select('phone_lookups_used').eq('id', gate.singleSubId).maybeSingle();
     const used = row?.phone_lookups_used ?? 0;
-    if (used >= MONTHLY_PHONE_BLACKLIST_LIMIT) return false;
+    if (used >= monthlyLimit) return false;
     const { data: claimed } = await admin.from('subscriptions')
       .update({ phone_lookups_used: used + 1, updated_at: new Date().toISOString() })
       .eq('id', gate.singleSubId).eq('phone_lookups_used', used).select('id');
@@ -670,7 +673,7 @@ async function phoneBlacklistAllowed(
     .eq('user_id', userId)
     .in('item_type', ['phone', 'imei'])
     .gte('created_at', monthStart.toISOString());
-  return (count ?? 0) < MONTHLY_PHONE_BLACKLIST_LIMIT;
+  return (count ?? 0) < monthlyLimit;
 }
 
 /**

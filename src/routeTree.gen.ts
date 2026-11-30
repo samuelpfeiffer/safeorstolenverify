@@ -33,6 +33,7 @@ import { Route as BerettaSerialNumberLookupRouteImport } from './routes/beretta-
 import { Route as BestStolenItemCheckers2026RouteImport } from './routes/best-stolen-item-checkers-2026'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BulkCheckRouteImport } from './routes/bulk-check'
+import { Route as BusinessPlanRouteImport } from './routes/business-plan'
 import { Route as CaliforniaLicensePlateLookupRouteImport } from './routes/california-license-plate-lookup'
 import { Route as CaliforniaVinLookupRouteImport } from './routes/california-vin-lookup'
 import { Route as CarfaxAlternativeRouteImport } from './routes/carfax-alternative'
@@ -545,6 +546,11 @@ const BlogRoute = BlogRouteImport.update({
 const BulkCheckRoute = BulkCheckRouteImport.update({
   id: '/bulk-check',
   path: '/bulk-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessPlanRoute = BusinessPlanRouteImport.update({
+  id: '/business-plan',
+  path: '/business-plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CaliforniaLicensePlateLookupRoute =
@@ -2629,6 +2635,7 @@ export interface FileRoutesByFullPath {
   '/best-stolen-item-checkers-2026': typeof BestStolenItemCheckers2026Route
   '/blog': typeof BlogRouteWithChildren
   '/bulk-check': typeof BulkCheckRoute
+  '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
@@ -3039,6 +3046,7 @@ export interface FileRoutesByTo {
   '/beretta-serial-number-lookup': typeof BerettaSerialNumberLookupRoute
   '/best-stolen-item-checkers-2026': typeof BestStolenItemCheckers2026Route
   '/bulk-check': typeof BulkCheckRoute
+  '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
@@ -3451,6 +3459,7 @@ export interface FileRoutesById {
   '/best-stolen-item-checkers-2026': typeof BestStolenItemCheckers2026Route
   '/blog': typeof BlogRouteWithChildren
   '/bulk-check': typeof BulkCheckRoute
+  '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
@@ -3865,6 +3874,7 @@ export interface FileRouteTypes {
     | '/best-stolen-item-checkers-2026'
     | '/blog'
     | '/bulk-check'
+    | '/business-plan'
     | '/california-license-plate-lookup'
     | '/california-vin-lookup'
     | '/carfax-alternative'
@@ -4275,6 +4285,7 @@ export interface FileRouteTypes {
     | '/beretta-serial-number-lookup'
     | '/best-stolen-item-checkers-2026'
     | '/bulk-check'
+    | '/business-plan'
     | '/california-license-plate-lookup'
     | '/california-vin-lookup'
     | '/carfax-alternative'
@@ -4686,6 +4697,7 @@ export interface FileRouteTypes {
     | '/best-stolen-item-checkers-2026'
     | '/blog'
     | '/bulk-check'
+    | '/business-plan'
     | '/california-license-plate-lookup'
     | '/california-vin-lookup'
     | '/carfax-alternative'
@@ -5099,6 +5111,7 @@ export interface RootRouteChildren {
   BestStolenItemCheckers2026Route: typeof BestStolenItemCheckers2026Route
   BlogRoute: typeof BlogRouteWithChildren
   BulkCheckRoute: typeof BulkCheckRoute
+  BusinessPlanRoute: typeof BusinessPlanRoute
   CaliforniaLicensePlateLookupRoute: typeof CaliforniaLicensePlateLookupRoute
   CaliforniaVinLookupRoute: typeof CaliforniaVinLookupRoute
   CarfaxAlternativeRoute: typeof CarfaxAlternativeRoute
@@ -5601,6 +5614,13 @@ declare module '@tanstack/react-router' {
       path: '/bulk-check'
       fullPath: '/bulk-check'
       preLoaderRoute: typeof BulkCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business-plan': {
+      id: '/business-plan'
+      path: '/business-plan'
+      fullPath: '/business-plan'
+      preLoaderRoute: typeof BusinessPlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/california-license-plate-lookup': {
@@ -8474,6 +8494,7 @@ const rootRouteChildren: RootRouteChildren = {
   BestStolenItemCheckers2026Route: BestStolenItemCheckers2026Route,
   BlogRoute: BlogRouteWithChildren,
   BulkCheckRoute: BulkCheckRoute,
+  BusinessPlanRoute: BusinessPlanRoute,
   CaliforniaLicensePlateLookupRoute: CaliforniaLicensePlateLookupRoute,
   CaliforniaVinLookupRoute: CaliforniaVinLookupRoute,
   CarfaxAlternativeRoute: CarfaxAlternativeRoute,
