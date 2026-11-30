@@ -211,7 +211,7 @@ export const WatchlistSection = () => {
             <div>
               <p className="text-sm font-medium">Stolen alerts come with the monthly plan.</p>
               <p className="text-sm text-muted-foreground mt-1">Subscribe and we'll keep an eye on the items you care about for you.</p>
-              <Button asChild size="sm" variant="secondary" className="mt-3"><Link to="/pricing">See plans</Link></Button>
+              <div className="mt-3 flex flex-wrap items-center gap-3"><Button asChild size="sm" variant="secondary"><Link to="/pricing">See plans</Link></Button><Link to="/stolen-alerts" className="text-sm text-primary underline">How stolen alerts work</Link></div>
             </div>
           </div>
         )}

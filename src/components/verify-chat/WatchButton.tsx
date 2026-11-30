@@ -39,9 +39,12 @@ export const WatchButton: React.FC<WatchButtonProps> = ({ identifier, itemType }
             Stolen alerts come with the monthly plan. We re-check a saved item every morning for 30 days and email you
             if it's reported stolen.
           </p>
-          <Button asChild size="sm" variant="secondary" className="mt-3">
-            <Link to="/pricing">See plans</Link>
-          </Button>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <Button asChild size="sm" variant="secondary">
+              <Link to="/pricing">See plans</Link>
+            </Button>
+            <Link to="/stolen-alerts" className="text-sm text-primary underline">How stolen alerts work</Link>
+          </div>
         </div>
       </section>
     );
