@@ -52,7 +52,7 @@ const FAQS = [
   {
     question: 'How much does SafeOrStolen cost for a pawn shop?',
     answer:
-      'Every account gets 1 free check with no credit card. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, which is the plan the bulk check is built for. Phone blacklist checks are capped at 20 a month on that plan. Cancel anytime; the monthly plan has a 30-day refund.',
+      'Every account gets 1 free check with no credit card. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, which is the plan the bulk check is built for. Phone blacklist checks are capped at 20 a month on that plan. Shops that take in a lot of phones can use the Business plan at safeorstolen.com/business-plan: $49 a month per location with 100 phone blacklist checks a month and setup help. Cancel anytime; the monthly plan has a 30-day refund.',
   },
   {
     question: 'Does SafeOrStolen work with our pawn software?',
@@ -224,6 +224,7 @@ export default function ForPawnShops() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button size="lg" asChild><Link to="/bulk-check">Open the bulk check</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/firearms-check">Check a gun serial</Link></Button>
+              <Button size="lg" variant="outline" asChild><Link to="/business-plan">Business plan</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/pricing">See pricing</Link></Button>
             </div>
           </div>

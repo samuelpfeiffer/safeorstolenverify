@@ -29,9 +29,11 @@ import { Route as ArkansasLicensePlateLookupRouteImport } from './routes/arkansa
 import { Route as ArkansasVinLookupRouteImport } from './routes/arkansas-vin-lookup'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BarcodeScannerRouteImport } from './routes/barcode-scanner'
+import { Route as BerettaSerialNumberLookupRouteImport } from './routes/beretta-serial-number-lookup'
 import { Route as BestStolenItemCheckers2026RouteImport } from './routes/best-stolen-item-checkers-2026'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BulkCheckRouteImport } from './routes/bulk-check'
+import { Route as BusinessPlanRouteImport } from './routes/business-plan'
 import { Route as CaliforniaLicensePlateLookupRouteImport } from './routes/california-license-plate-lookup'
 import { Route as CaliforniaVinLookupRouteImport } from './routes/california-vin-lookup'
 import { Route as CarfaxAlternativeRouteImport } from './routes/carfax-alternative'
@@ -72,6 +74,7 @@ import { Route as CheckXboxRouteImport } from './routes/check-xbox'
 import { Route as CheckoutRedirectRouteImport } from './routes/checkout-redirect'
 import { Route as ColoradoLicensePlateLookupRouteImport } from './routes/colorado-license-plate-lookup'
 import { Route as ColoradoVinLookupRouteImport } from './routes/colorado-vin-lookup'
+import { Route as ColtSerialNumberLookupRouteImport } from './routes/colt-serial-number-lookup'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ComprehensiveGuideRouteImport } from './routes/comprehensive-guide'
@@ -112,9 +115,11 @@ import { Route as FreeToolsRouteImport } from './routes/free-tools'
 import { Route as GeorgiaLicensePlateLookupRouteImport } from './routes/georgia-license-plate-lookup'
 import { Route as GeorgiaVinLookupRouteImport } from './routes/georgia-vin-lookup'
 import { Route as GetAppRouteImport } from './routes/get-app'
+import { Route as GlockSerialNumberLookupRouteImport } from './routes/glock-serial-number-lookup'
 import { Route as GunSerialNumberLookupRouteImport } from './routes/gun-serial-number-lookup'
 import { Route as HawaiiLicensePlateLookupRouteImport } from './routes/hawaii-license-plate-lookup'
 import { Route as HawaiiVinLookupRouteImport } from './routes/hawaii-vin-lookup'
+import { Route as HiPointSerialNumberLookupRouteImport } from './routes/hi-point-serial-number-lookup'
 import { Route as HotgunzAlternativeRouteImport } from './routes/hotgunz-alternative'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as HowToCheckIfAGunIsStolenRouteImport } from './routes/how-to-check-if-a-gun-is-stolen'
@@ -238,22 +243,27 @@ import { Route as ProductHuntRouteImport } from './routes/product-hunt'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProofOfPurchaseRouteImport } from './routes/proof-of-purchase'
 import { Route as RealTimeVerificationRouteImport } from './routes/real-time-verification'
+import { Route as RemingtonSerialNumberLookupRouteImport } from './routes/remington-serial-number-lookup'
 import { Route as ReportStolenRouteImport } from './routes/report-stolen'
 import { Route as ReportStolenGunRouteImport } from './routes/report-stolen-gun'
 import { Route as ReportsApiRouteImport } from './routes/reports-api'
 import { Route as ResourceCenterRouteImport } from './routes/resource-center'
 import { Route as RhodeIslandLicensePlateLookupRouteImport } from './routes/rhode-island-license-plate-lookup'
 import { Route as RhodeIslandVinLookupRouteImport } from './routes/rhode-island-vin-lookup'
+import { Route as RugerSerialNumberLookupRouteImport } from './routes/ruger-serial-number-lookup'
 import { Route as ScamCheckerRouteImport } from './routes/scam-checker'
 import { Route as SellerBadgeRouteImport } from './routes/seller-badge'
 import { Route as SerialNumberCheckerRouteImport } from './routes/serial-number-checker'
 import { Route as SerialNumberStolenCheckRouteImport } from './routes/serial-number-stolen-check'
+import { Route as SigSauerSerialNumberLookupRouteImport } from './routes/sig-sauer-serial-number-lookup'
 import { Route as SitemapRouteImport } from './routes/sitemap'
+import { Route as SmithWessonSerialNumberLookupRouteImport } from './routes/smith-wesson-serial-number-lookup'
 import { Route as SmsVerifyRouteImport } from './routes/sms-verify'
 import { Route as SouthCarolinaLicensePlateLookupRouteImport } from './routes/south-carolina-license-plate-lookup'
 import { Route as SouthCarolinaVinLookupRouteImport } from './routes/south-carolina-vin-lookup'
 import { Route as SouthDakotaLicensePlateLookupRouteImport } from './routes/south-dakota-license-plate-lookup'
 import { Route as SouthDakotaVinLookupRouteImport } from './routes/south-dakota-vin-lookup'
+import { Route as SpringfieldSerialNumberLookupRouteImport } from './routes/springfield-serial-number-lookup'
 import { Route as StateFirearmTransferLawsRouteImport } from './routes/state-firearm-transfer-laws'
 import { Route as StatePawnshopLawsRouteImport } from './routes/state-pawnshop-laws'
 import { Route as StockxVerificationRouteImport } from './routes/stockx-verification'
@@ -273,6 +283,7 @@ import { Route as StolenGunDatabaseRouteImport } from './routes/stolen-gun-datab
 import { Route as StolenGunStatisticsRouteImport } from './routes/stolen-gun-statistics'
 import { Route as StolenPhoneCheckerRouteImport } from './routes/stolen-phone-checker'
 import { Route as StolenPropertyStatisticsRouteImport } from './routes/stolen-property-statistics'
+import { Route as TaurusSerialNumberLookupRouteImport } from './routes/taurus-serial-number-lookup'
 import { Route as TennesseeLicensePlateLookupRouteImport } from './routes/tennessee-license-plate-lookup'
 import { Route as TennesseeVinLookupRouteImport } from './routes/tennessee-vin-lookup'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -515,6 +526,12 @@ const BarcodeScannerRoute = BarcodeScannerRouteImport.update({
   path: '/barcode-scanner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BerettaSerialNumberLookupRoute =
+  BerettaSerialNumberLookupRouteImport.update({
+    id: '/beretta-serial-number-lookup',
+    path: '/beretta-serial-number-lookup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BestStolenItemCheckers2026Route =
   BestStolenItemCheckers2026RouteImport.update({
     id: '/best-stolen-item-checkers-2026',
@@ -529,6 +546,11 @@ const BlogRoute = BlogRouteImport.update({
 const BulkCheckRoute = BulkCheckRouteImport.update({
   id: '/bulk-check',
   path: '/bulk-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessPlanRoute = BusinessPlanRouteImport.update({
+  id: '/business-plan',
+  path: '/business-plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CaliforniaLicensePlateLookupRoute =
@@ -734,6 +756,11 @@ const ColoradoLicensePlateLookupRoute =
 const ColoradoVinLookupRoute = ColoradoVinLookupRouteImport.update({
   id: '/colorado-vin-lookup',
   path: '/colorado-vin-lookup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColtSerialNumberLookupRoute = ColtSerialNumberLookupRouteImport.update({
+  id: '/colt-serial-number-lookup',
+  path: '/colt-serial-number-lookup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -944,6 +971,11 @@ const GetAppRoute = GetAppRouteImport.update({
   path: '/get-app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GlockSerialNumberLookupRoute = GlockSerialNumberLookupRouteImport.update({
+  id: '/glock-serial-number-lookup',
+  path: '/glock-serial-number-lookup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GunSerialNumberLookupRoute = GunSerialNumberLookupRouteImport.update({
   id: '/gun-serial-number-lookup',
   path: '/gun-serial-number-lookup',
@@ -960,6 +992,12 @@ const HawaiiVinLookupRoute = HawaiiVinLookupRouteImport.update({
   path: '/hawaii-vin-lookup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HiPointSerialNumberLookupRoute =
+  HiPointSerialNumberLookupRouteImport.update({
+    id: '/hi-point-serial-number-lookup',
+    path: '/hi-point-serial-number-lookup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const HotgunzAlternativeRoute = HotgunzAlternativeRouteImport.update({
   id: '/hotgunz-alternative',
   path: '/hotgunz-alternative',
@@ -1610,6 +1648,12 @@ const RealTimeVerificationRoute = RealTimeVerificationRouteImport.update({
   path: '/real-time-verification',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RemingtonSerialNumberLookupRoute =
+  RemingtonSerialNumberLookupRouteImport.update({
+    id: '/remington-serial-number-lookup',
+    path: '/remington-serial-number-lookup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ReportStolenRoute = ReportStolenRouteImport.update({
   id: '/report-stolen',
   path: '/report-stolen',
@@ -1641,6 +1685,11 @@ const RhodeIslandVinLookupRoute = RhodeIslandVinLookupRouteImport.update({
   path: '/rhode-island-vin-lookup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RugerSerialNumberLookupRoute = RugerSerialNumberLookupRouteImport.update({
+  id: '/ruger-serial-number-lookup',
+  path: '/ruger-serial-number-lookup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScamCheckerRoute = ScamCheckerRouteImport.update({
   id: '/scam-checker',
   path: '/scam-checker',
@@ -1661,11 +1710,23 @@ const SerialNumberStolenCheckRoute = SerialNumberStolenCheckRouteImport.update({
   path: '/serial-number-stolen-check',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SigSauerSerialNumberLookupRoute =
+  SigSauerSerialNumberLookupRouteImport.update({
+    id: '/sig-sauer-serial-number-lookup',
+    path: '/sig-sauer-serial-number-lookup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SitemapRoute = SitemapRouteImport.update({
   id: '/sitemap',
   path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SmithWessonSerialNumberLookupRoute =
+  SmithWessonSerialNumberLookupRouteImport.update({
+    id: '/smith-wesson-serial-number-lookup',
+    path: '/smith-wesson-serial-number-lookup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SmsVerifyRoute = SmsVerifyRouteImport.update({
   id: '/sms-verify',
   path: '/sms-verify',
@@ -1693,6 +1754,12 @@ const SouthDakotaVinLookupRoute = SouthDakotaVinLookupRouteImport.update({
   path: '/south-dakota-vin-lookup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpringfieldSerialNumberLookupRoute =
+  SpringfieldSerialNumberLookupRouteImport.update({
+    id: '/springfield-serial-number-lookup',
+    path: '/springfield-serial-number-lookup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const StateFirearmTransferLawsRoute =
   StateFirearmTransferLawsRouteImport.update({
     id: '/state-firearm-transfer-laws',
@@ -1788,6 +1855,12 @@ const StolenPropertyStatisticsRoute =
   StolenPropertyStatisticsRouteImport.update({
     id: '/stolen-property-statistics',
     path: '/stolen-property-statistics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TaurusSerialNumberLookupRoute =
+  TaurusSerialNumberLookupRouteImport.update({
+    id: '/taurus-serial-number-lookup',
+    path: '/taurus-serial-number-lookup',
     getParentRoute: () => rootRouteImport,
   } as any)
 const TennesseeLicensePlateLookupRoute =
@@ -2558,9 +2631,11 @@ export interface FileRoutesByFullPath {
   '/arkansas-vin-lookup': typeof ArkansasVinLookupRoute
   '/auth': typeof AuthRoute
   '/barcode-scanner': typeof BarcodeScannerRoute
+  '/beretta-serial-number-lookup': typeof BerettaSerialNumberLookupRoute
   '/best-stolen-item-checkers-2026': typeof BestStolenItemCheckers2026Route
   '/blog': typeof BlogRouteWithChildren
   '/bulk-check': typeof BulkCheckRoute
+  '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
@@ -2601,6 +2676,7 @@ export interface FileRoutesByFullPath {
   '/checkout-redirect': typeof CheckoutRedirectRoute
   '/colorado-license-plate-lookup': typeof ColoradoLicensePlateLookupRoute
   '/colorado-vin-lookup': typeof ColoradoVinLookupRoute
+  '/colt-serial-number-lookup': typeof ColtSerialNumberLookupRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/comprehensive-guide': typeof ComprehensiveGuideRoute
@@ -2641,9 +2717,11 @@ export interface FileRoutesByFullPath {
   '/georgia-license-plate-lookup': typeof GeorgiaLicensePlateLookupRoute
   '/georgia-vin-lookup': typeof GeorgiaVinLookupRoute
   '/get-app': typeof GetAppRoute
+  '/glock-serial-number-lookup': typeof GlockSerialNumberLookupRoute
   '/gun-serial-number-lookup': typeof GunSerialNumberLookupRoute
   '/hawaii-license-plate-lookup': typeof HawaiiLicensePlateLookupRoute
   '/hawaii-vin-lookup': typeof HawaiiVinLookupRoute
+  '/hi-point-serial-number-lookup': typeof HiPointSerialNumberLookupRoute
   '/hotgunz-alternative': typeof HotgunzAlternativeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/how-to-check-if-a-gun-is-stolen': typeof HowToCheckIfAGunIsStolenRoute
@@ -2767,22 +2845,27 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/proof-of-purchase': typeof ProofOfPurchaseRoute
   '/real-time-verification': typeof RealTimeVerificationRoute
+  '/remington-serial-number-lookup': typeof RemingtonSerialNumberLookupRoute
   '/report-stolen': typeof ReportStolenRoute
   '/report-stolen-gun': typeof ReportStolenGunRoute
   '/reports-api': typeof ReportsApiRoute
   '/resource-center': typeof ResourceCenterRoute
   '/rhode-island-license-plate-lookup': typeof RhodeIslandLicensePlateLookupRoute
   '/rhode-island-vin-lookup': typeof RhodeIslandVinLookupRoute
+  '/ruger-serial-number-lookup': typeof RugerSerialNumberLookupRoute
   '/scam-checker': typeof ScamCheckerRoute
   '/seller-badge': typeof SellerBadgeRoute
   '/serial-number-checker': typeof SerialNumberCheckerRoute
   '/serial-number-stolen-check': typeof SerialNumberStolenCheckRoute
+  '/sig-sauer-serial-number-lookup': typeof SigSauerSerialNumberLookupRoute
   '/sitemap': typeof SitemapRoute
+  '/smith-wesson-serial-number-lookup': typeof SmithWessonSerialNumberLookupRoute
   '/sms-verify': typeof SmsVerifyRoute
   '/south-carolina-license-plate-lookup': typeof SouthCarolinaLicensePlateLookupRoute
   '/south-carolina-vin-lookup': typeof SouthCarolinaVinLookupRoute
   '/south-dakota-license-plate-lookup': typeof SouthDakotaLicensePlateLookupRoute
   '/south-dakota-vin-lookup': typeof SouthDakotaVinLookupRoute
+  '/springfield-serial-number-lookup': typeof SpringfieldSerialNumberLookupRoute
   '/state-firearm-transfer-laws': typeof StateFirearmTransferLawsRoute
   '/state-pawnshop-laws': typeof StatePawnshopLawsRoute
   '/stockx-verification': typeof StockxVerificationRoute
@@ -2802,6 +2885,7 @@ export interface FileRoutesByFullPath {
   '/stolen-gun-statistics': typeof StolenGunStatisticsRoute
   '/stolen-phone-checker': typeof StolenPhoneCheckerRoute
   '/stolen-property-statistics': typeof StolenPropertyStatisticsRoute
+  '/taurus-serial-number-lookup': typeof TaurusSerialNumberLookupRoute
   '/tennessee-license-plate-lookup': typeof TennesseeLicensePlateLookupRoute
   '/tennessee-vin-lookup': typeof TennesseeVinLookupRoute
   '/terms': typeof TermsRoute
@@ -2959,8 +3043,10 @@ export interface FileRoutesByTo {
   '/arkansas-vin-lookup': typeof ArkansasVinLookupRoute
   '/auth': typeof AuthRoute
   '/barcode-scanner': typeof BarcodeScannerRoute
+  '/beretta-serial-number-lookup': typeof BerettaSerialNumberLookupRoute
   '/best-stolen-item-checkers-2026': typeof BestStolenItemCheckers2026Route
   '/bulk-check': typeof BulkCheckRoute
+  '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
@@ -3001,6 +3087,7 @@ export interface FileRoutesByTo {
   '/checkout-redirect': typeof CheckoutRedirectRoute
   '/colorado-license-plate-lookup': typeof ColoradoLicensePlateLookupRoute
   '/colorado-vin-lookup': typeof ColoradoVinLookupRoute
+  '/colt-serial-number-lookup': typeof ColtSerialNumberLookupRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/comprehensive-guide': typeof ComprehensiveGuideRoute
@@ -3041,9 +3128,11 @@ export interface FileRoutesByTo {
   '/georgia-license-plate-lookup': typeof GeorgiaLicensePlateLookupRoute
   '/georgia-vin-lookup': typeof GeorgiaVinLookupRoute
   '/get-app': typeof GetAppRoute
+  '/glock-serial-number-lookup': typeof GlockSerialNumberLookupRoute
   '/gun-serial-number-lookup': typeof GunSerialNumberLookupRoute
   '/hawaii-license-plate-lookup': typeof HawaiiLicensePlateLookupRoute
   '/hawaii-vin-lookup': typeof HawaiiVinLookupRoute
+  '/hi-point-serial-number-lookup': typeof HiPointSerialNumberLookupRoute
   '/hotgunz-alternative': typeof HotgunzAlternativeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/how-to-check-if-a-gun-is-stolen': typeof HowToCheckIfAGunIsStolenRoute
@@ -3167,22 +3256,27 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/proof-of-purchase': typeof ProofOfPurchaseRoute
   '/real-time-verification': typeof RealTimeVerificationRoute
+  '/remington-serial-number-lookup': typeof RemingtonSerialNumberLookupRoute
   '/report-stolen': typeof ReportStolenRoute
   '/report-stolen-gun': typeof ReportStolenGunRoute
   '/reports-api': typeof ReportsApiRoute
   '/resource-center': typeof ResourceCenterRoute
   '/rhode-island-license-plate-lookup': typeof RhodeIslandLicensePlateLookupRoute
   '/rhode-island-vin-lookup': typeof RhodeIslandVinLookupRoute
+  '/ruger-serial-number-lookup': typeof RugerSerialNumberLookupRoute
   '/scam-checker': typeof ScamCheckerRoute
   '/seller-badge': typeof SellerBadgeRoute
   '/serial-number-checker': typeof SerialNumberCheckerRoute
   '/serial-number-stolen-check': typeof SerialNumberStolenCheckRoute
+  '/sig-sauer-serial-number-lookup': typeof SigSauerSerialNumberLookupRoute
   '/sitemap': typeof SitemapRoute
+  '/smith-wesson-serial-number-lookup': typeof SmithWessonSerialNumberLookupRoute
   '/sms-verify': typeof SmsVerifyRoute
   '/south-carolina-license-plate-lookup': typeof SouthCarolinaLicensePlateLookupRoute
   '/south-carolina-vin-lookup': typeof SouthCarolinaVinLookupRoute
   '/south-dakota-license-plate-lookup': typeof SouthDakotaLicensePlateLookupRoute
   '/south-dakota-vin-lookup': typeof SouthDakotaVinLookupRoute
+  '/springfield-serial-number-lookup': typeof SpringfieldSerialNumberLookupRoute
   '/state-firearm-transfer-laws': typeof StateFirearmTransferLawsRoute
   '/state-pawnshop-laws': typeof StatePawnshopLawsRoute
   '/stockx-verification': typeof StockxVerificationRoute
@@ -3202,6 +3296,7 @@ export interface FileRoutesByTo {
   '/stolen-gun-statistics': typeof StolenGunStatisticsRoute
   '/stolen-phone-checker': typeof StolenPhoneCheckerRoute
   '/stolen-property-statistics': typeof StolenPropertyStatisticsRoute
+  '/taurus-serial-number-lookup': typeof TaurusSerialNumberLookupRoute
   '/tennessee-license-plate-lookup': typeof TennesseeLicensePlateLookupRoute
   '/tennessee-vin-lookup': typeof TennesseeVinLookupRoute
   '/terms': typeof TermsRoute
@@ -3360,9 +3455,11 @@ export interface FileRoutesById {
   '/arkansas-vin-lookup': typeof ArkansasVinLookupRoute
   '/auth': typeof AuthRoute
   '/barcode-scanner': typeof BarcodeScannerRoute
+  '/beretta-serial-number-lookup': typeof BerettaSerialNumberLookupRoute
   '/best-stolen-item-checkers-2026': typeof BestStolenItemCheckers2026Route
   '/blog': typeof BlogRouteWithChildren
   '/bulk-check': typeof BulkCheckRoute
+  '/business-plan': typeof BusinessPlanRoute
   '/california-license-plate-lookup': typeof CaliforniaLicensePlateLookupRoute
   '/california-vin-lookup': typeof CaliforniaVinLookupRoute
   '/carfax-alternative': typeof CarfaxAlternativeRoute
@@ -3403,6 +3500,7 @@ export interface FileRoutesById {
   '/checkout-redirect': typeof CheckoutRedirectRoute
   '/colorado-license-plate-lookup': typeof ColoradoLicensePlateLookupRoute
   '/colorado-vin-lookup': typeof ColoradoVinLookupRoute
+  '/colt-serial-number-lookup': typeof ColtSerialNumberLookupRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/comprehensive-guide': typeof ComprehensiveGuideRoute
@@ -3443,9 +3541,11 @@ export interface FileRoutesById {
   '/georgia-license-plate-lookup': typeof GeorgiaLicensePlateLookupRoute
   '/georgia-vin-lookup': typeof GeorgiaVinLookupRoute
   '/get-app': typeof GetAppRoute
+  '/glock-serial-number-lookup': typeof GlockSerialNumberLookupRoute
   '/gun-serial-number-lookup': typeof GunSerialNumberLookupRoute
   '/hawaii-license-plate-lookup': typeof HawaiiLicensePlateLookupRoute
   '/hawaii-vin-lookup': typeof HawaiiVinLookupRoute
+  '/hi-point-serial-number-lookup': typeof HiPointSerialNumberLookupRoute
   '/hotgunz-alternative': typeof HotgunzAlternativeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/how-to-check-if-a-gun-is-stolen': typeof HowToCheckIfAGunIsStolenRoute
@@ -3569,22 +3669,27 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/proof-of-purchase': typeof ProofOfPurchaseRoute
   '/real-time-verification': typeof RealTimeVerificationRoute
+  '/remington-serial-number-lookup': typeof RemingtonSerialNumberLookupRoute
   '/report-stolen': typeof ReportStolenRoute
   '/report-stolen-gun': typeof ReportStolenGunRoute
   '/reports-api': typeof ReportsApiRoute
   '/resource-center': typeof ResourceCenterRoute
   '/rhode-island-license-plate-lookup': typeof RhodeIslandLicensePlateLookupRoute
   '/rhode-island-vin-lookup': typeof RhodeIslandVinLookupRoute
+  '/ruger-serial-number-lookup': typeof RugerSerialNumberLookupRoute
   '/scam-checker': typeof ScamCheckerRoute
   '/seller-badge': typeof SellerBadgeRoute
   '/serial-number-checker': typeof SerialNumberCheckerRoute
   '/serial-number-stolen-check': typeof SerialNumberStolenCheckRoute
+  '/sig-sauer-serial-number-lookup': typeof SigSauerSerialNumberLookupRoute
   '/sitemap': typeof SitemapRoute
+  '/smith-wesson-serial-number-lookup': typeof SmithWessonSerialNumberLookupRoute
   '/sms-verify': typeof SmsVerifyRoute
   '/south-carolina-license-plate-lookup': typeof SouthCarolinaLicensePlateLookupRoute
   '/south-carolina-vin-lookup': typeof SouthCarolinaVinLookupRoute
   '/south-dakota-license-plate-lookup': typeof SouthDakotaLicensePlateLookupRoute
   '/south-dakota-vin-lookup': typeof SouthDakotaVinLookupRoute
+  '/springfield-serial-number-lookup': typeof SpringfieldSerialNumberLookupRoute
   '/state-firearm-transfer-laws': typeof StateFirearmTransferLawsRoute
   '/state-pawnshop-laws': typeof StatePawnshopLawsRoute
   '/stockx-verification': typeof StockxVerificationRoute
@@ -3604,6 +3709,7 @@ export interface FileRoutesById {
   '/stolen-gun-statistics': typeof StolenGunStatisticsRoute
   '/stolen-phone-checker': typeof StolenPhoneCheckerRoute
   '/stolen-property-statistics': typeof StolenPropertyStatisticsRoute
+  '/taurus-serial-number-lookup': typeof TaurusSerialNumberLookupRoute
   '/tennessee-license-plate-lookup': typeof TennesseeLicensePlateLookupRoute
   '/tennessee-vin-lookup': typeof TennesseeVinLookupRoute
   '/terms': typeof TermsRoute
@@ -3764,9 +3870,11 @@ export interface FileRouteTypes {
     | '/arkansas-vin-lookup'
     | '/auth'
     | '/barcode-scanner'
+    | '/beretta-serial-number-lookup'
     | '/best-stolen-item-checkers-2026'
     | '/blog'
     | '/bulk-check'
+    | '/business-plan'
     | '/california-license-plate-lookup'
     | '/california-vin-lookup'
     | '/carfax-alternative'
@@ -3807,6 +3915,7 @@ export interface FileRouteTypes {
     | '/checkout-redirect'
     | '/colorado-license-plate-lookup'
     | '/colorado-vin-lookup'
+    | '/colt-serial-number-lookup'
     | '/community'
     | '/compare'
     | '/comprehensive-guide'
@@ -3847,9 +3956,11 @@ export interface FileRouteTypes {
     | '/georgia-license-plate-lookup'
     | '/georgia-vin-lookup'
     | '/get-app'
+    | '/glock-serial-number-lookup'
     | '/gun-serial-number-lookup'
     | '/hawaii-license-plate-lookup'
     | '/hawaii-vin-lookup'
+    | '/hi-point-serial-number-lookup'
     | '/hotgunz-alternative'
     | '/how-it-works'
     | '/how-to-check-if-a-gun-is-stolen'
@@ -3973,22 +4084,27 @@ export interface FileRouteTypes {
     | '/profile'
     | '/proof-of-purchase'
     | '/real-time-verification'
+    | '/remington-serial-number-lookup'
     | '/report-stolen'
     | '/report-stolen-gun'
     | '/reports-api'
     | '/resource-center'
     | '/rhode-island-license-plate-lookup'
     | '/rhode-island-vin-lookup'
+    | '/ruger-serial-number-lookup'
     | '/scam-checker'
     | '/seller-badge'
     | '/serial-number-checker'
     | '/serial-number-stolen-check'
+    | '/sig-sauer-serial-number-lookup'
     | '/sitemap'
+    | '/smith-wesson-serial-number-lookup'
     | '/sms-verify'
     | '/south-carolina-license-plate-lookup'
     | '/south-carolina-vin-lookup'
     | '/south-dakota-license-plate-lookup'
     | '/south-dakota-vin-lookup'
+    | '/springfield-serial-number-lookup'
     | '/state-firearm-transfer-laws'
     | '/state-pawnshop-laws'
     | '/stockx-verification'
@@ -4008,6 +4124,7 @@ export interface FileRouteTypes {
     | '/stolen-gun-statistics'
     | '/stolen-phone-checker'
     | '/stolen-property-statistics'
+    | '/taurus-serial-number-lookup'
     | '/tennessee-license-plate-lookup'
     | '/tennessee-vin-lookup'
     | '/terms'
@@ -4165,8 +4282,10 @@ export interface FileRouteTypes {
     | '/arkansas-vin-lookup'
     | '/auth'
     | '/barcode-scanner'
+    | '/beretta-serial-number-lookup'
     | '/best-stolen-item-checkers-2026'
     | '/bulk-check'
+    | '/business-plan'
     | '/california-license-plate-lookup'
     | '/california-vin-lookup'
     | '/carfax-alternative'
@@ -4207,6 +4326,7 @@ export interface FileRouteTypes {
     | '/checkout-redirect'
     | '/colorado-license-plate-lookup'
     | '/colorado-vin-lookup'
+    | '/colt-serial-number-lookup'
     | '/community'
     | '/compare'
     | '/comprehensive-guide'
@@ -4247,9 +4367,11 @@ export interface FileRouteTypes {
     | '/georgia-license-plate-lookup'
     | '/georgia-vin-lookup'
     | '/get-app'
+    | '/glock-serial-number-lookup'
     | '/gun-serial-number-lookup'
     | '/hawaii-license-plate-lookup'
     | '/hawaii-vin-lookup'
+    | '/hi-point-serial-number-lookup'
     | '/hotgunz-alternative'
     | '/how-it-works'
     | '/how-to-check-if-a-gun-is-stolen'
@@ -4373,22 +4495,27 @@ export interface FileRouteTypes {
     | '/profile'
     | '/proof-of-purchase'
     | '/real-time-verification'
+    | '/remington-serial-number-lookup'
     | '/report-stolen'
     | '/report-stolen-gun'
     | '/reports-api'
     | '/resource-center'
     | '/rhode-island-license-plate-lookup'
     | '/rhode-island-vin-lookup'
+    | '/ruger-serial-number-lookup'
     | '/scam-checker'
     | '/seller-badge'
     | '/serial-number-checker'
     | '/serial-number-stolen-check'
+    | '/sig-sauer-serial-number-lookup'
     | '/sitemap'
+    | '/smith-wesson-serial-number-lookup'
     | '/sms-verify'
     | '/south-carolina-license-plate-lookup'
     | '/south-carolina-vin-lookup'
     | '/south-dakota-license-plate-lookup'
     | '/south-dakota-vin-lookup'
+    | '/springfield-serial-number-lookup'
     | '/state-firearm-transfer-laws'
     | '/state-pawnshop-laws'
     | '/stockx-verification'
@@ -4408,6 +4535,7 @@ export interface FileRouteTypes {
     | '/stolen-gun-statistics'
     | '/stolen-phone-checker'
     | '/stolen-property-statistics'
+    | '/taurus-serial-number-lookup'
     | '/tennessee-license-plate-lookup'
     | '/tennessee-vin-lookup'
     | '/terms'
@@ -4565,9 +4693,11 @@ export interface FileRouteTypes {
     | '/arkansas-vin-lookup'
     | '/auth'
     | '/barcode-scanner'
+    | '/beretta-serial-number-lookup'
     | '/best-stolen-item-checkers-2026'
     | '/blog'
     | '/bulk-check'
+    | '/business-plan'
     | '/california-license-plate-lookup'
     | '/california-vin-lookup'
     | '/carfax-alternative'
@@ -4608,6 +4738,7 @@ export interface FileRouteTypes {
     | '/checkout-redirect'
     | '/colorado-license-plate-lookup'
     | '/colorado-vin-lookup'
+    | '/colt-serial-number-lookup'
     | '/community'
     | '/compare'
     | '/comprehensive-guide'
@@ -4648,9 +4779,11 @@ export interface FileRouteTypes {
     | '/georgia-license-plate-lookup'
     | '/georgia-vin-lookup'
     | '/get-app'
+    | '/glock-serial-number-lookup'
     | '/gun-serial-number-lookup'
     | '/hawaii-license-plate-lookup'
     | '/hawaii-vin-lookup'
+    | '/hi-point-serial-number-lookup'
     | '/hotgunz-alternative'
     | '/how-it-works'
     | '/how-to-check-if-a-gun-is-stolen'
@@ -4774,22 +4907,27 @@ export interface FileRouteTypes {
     | '/profile'
     | '/proof-of-purchase'
     | '/real-time-verification'
+    | '/remington-serial-number-lookup'
     | '/report-stolen'
     | '/report-stolen-gun'
     | '/reports-api'
     | '/resource-center'
     | '/rhode-island-license-plate-lookup'
     | '/rhode-island-vin-lookup'
+    | '/ruger-serial-number-lookup'
     | '/scam-checker'
     | '/seller-badge'
     | '/serial-number-checker'
     | '/serial-number-stolen-check'
+    | '/sig-sauer-serial-number-lookup'
     | '/sitemap'
+    | '/smith-wesson-serial-number-lookup'
     | '/sms-verify'
     | '/south-carolina-license-plate-lookup'
     | '/south-carolina-vin-lookup'
     | '/south-dakota-license-plate-lookup'
     | '/south-dakota-vin-lookup'
+    | '/springfield-serial-number-lookup'
     | '/state-firearm-transfer-laws'
     | '/state-pawnshop-laws'
     | '/stockx-verification'
@@ -4809,6 +4947,7 @@ export interface FileRouteTypes {
     | '/stolen-gun-statistics'
     | '/stolen-phone-checker'
     | '/stolen-property-statistics'
+    | '/taurus-serial-number-lookup'
     | '/tennessee-license-plate-lookup'
     | '/tennessee-vin-lookup'
     | '/terms'
@@ -4968,9 +5107,11 @@ export interface RootRouteChildren {
   ArkansasVinLookupRoute: typeof ArkansasVinLookupRoute
   AuthRoute: typeof AuthRoute
   BarcodeScannerRoute: typeof BarcodeScannerRoute
+  BerettaSerialNumberLookupRoute: typeof BerettaSerialNumberLookupRoute
   BestStolenItemCheckers2026Route: typeof BestStolenItemCheckers2026Route
   BlogRoute: typeof BlogRouteWithChildren
   BulkCheckRoute: typeof BulkCheckRoute
+  BusinessPlanRoute: typeof BusinessPlanRoute
   CaliforniaLicensePlateLookupRoute: typeof CaliforniaLicensePlateLookupRoute
   CaliforniaVinLookupRoute: typeof CaliforniaVinLookupRoute
   CarfaxAlternativeRoute: typeof CarfaxAlternativeRoute
@@ -5011,6 +5152,7 @@ export interface RootRouteChildren {
   CheckoutRedirectRoute: typeof CheckoutRedirectRoute
   ColoradoLicensePlateLookupRoute: typeof ColoradoLicensePlateLookupRoute
   ColoradoVinLookupRoute: typeof ColoradoVinLookupRoute
+  ColtSerialNumberLookupRoute: typeof ColtSerialNumberLookupRoute
   CommunityRoute: typeof CommunityRoute
   CompareRoute: typeof CompareRoute
   ComprehensiveGuideRoute: typeof ComprehensiveGuideRoute
@@ -5051,9 +5193,11 @@ export interface RootRouteChildren {
   GeorgiaLicensePlateLookupRoute: typeof GeorgiaLicensePlateLookupRoute
   GeorgiaVinLookupRoute: typeof GeorgiaVinLookupRoute
   GetAppRoute: typeof GetAppRoute
+  GlockSerialNumberLookupRoute: typeof GlockSerialNumberLookupRoute
   GunSerialNumberLookupRoute: typeof GunSerialNumberLookupRoute
   HawaiiLicensePlateLookupRoute: typeof HawaiiLicensePlateLookupRoute
   HawaiiVinLookupRoute: typeof HawaiiVinLookupRoute
+  HiPointSerialNumberLookupRoute: typeof HiPointSerialNumberLookupRoute
   HotgunzAlternativeRoute: typeof HotgunzAlternativeRoute
   HowItWorksRoute: typeof HowItWorksRoute
   HowToCheckIfAGunIsStolenRoute: typeof HowToCheckIfAGunIsStolenRoute
@@ -5177,22 +5321,27 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   ProofOfPurchaseRoute: typeof ProofOfPurchaseRoute
   RealTimeVerificationRoute: typeof RealTimeVerificationRoute
+  RemingtonSerialNumberLookupRoute: typeof RemingtonSerialNumberLookupRoute
   ReportStolenRoute: typeof ReportStolenRoute
   ReportStolenGunRoute: typeof ReportStolenGunRoute
   ReportsApiRoute: typeof ReportsApiRoute
   ResourceCenterRoute: typeof ResourceCenterRoute
   RhodeIslandLicensePlateLookupRoute: typeof RhodeIslandLicensePlateLookupRoute
   RhodeIslandVinLookupRoute: typeof RhodeIslandVinLookupRoute
+  RugerSerialNumberLookupRoute: typeof RugerSerialNumberLookupRoute
   ScamCheckerRoute: typeof ScamCheckerRoute
   SellerBadgeRoute: typeof SellerBadgeRoute
   SerialNumberCheckerRoute: typeof SerialNumberCheckerRoute
   SerialNumberStolenCheckRoute: typeof SerialNumberStolenCheckRoute
+  SigSauerSerialNumberLookupRoute: typeof SigSauerSerialNumberLookupRoute
   SitemapRoute: typeof SitemapRoute
+  SmithWessonSerialNumberLookupRoute: typeof SmithWessonSerialNumberLookupRoute
   SmsVerifyRoute: typeof SmsVerifyRoute
   SouthCarolinaLicensePlateLookupRoute: typeof SouthCarolinaLicensePlateLookupRoute
   SouthCarolinaVinLookupRoute: typeof SouthCarolinaVinLookupRoute
   SouthDakotaLicensePlateLookupRoute: typeof SouthDakotaLicensePlateLookupRoute
   SouthDakotaVinLookupRoute: typeof SouthDakotaVinLookupRoute
+  SpringfieldSerialNumberLookupRoute: typeof SpringfieldSerialNumberLookupRoute
   StateFirearmTransferLawsRoute: typeof StateFirearmTransferLawsRoute
   StatePawnshopLawsRoute: typeof StatePawnshopLawsRoute
   StockxVerificationRoute: typeof StockxVerificationRoute
@@ -5212,6 +5361,7 @@ export interface RootRouteChildren {
   StolenGunStatisticsRoute: typeof StolenGunStatisticsRoute
   StolenPhoneCheckerRoute: typeof StolenPhoneCheckerRoute
   StolenPropertyStatisticsRoute: typeof StolenPropertyStatisticsRoute
+  TaurusSerialNumberLookupRoute: typeof TaurusSerialNumberLookupRoute
   TennesseeLicensePlateLookupRoute: typeof TennesseeLicensePlateLookupRoute
   TennesseeVinLookupRoute: typeof TennesseeVinLookupRoute
   TermsRoute: typeof TermsRoute
@@ -5438,6 +5588,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BarcodeScannerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/beretta-serial-number-lookup': {
+      id: '/beretta-serial-number-lookup'
+      path: '/beretta-serial-number-lookup'
+      fullPath: '/beretta-serial-number-lookup'
+      preLoaderRoute: typeof BerettaSerialNumberLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/best-stolen-item-checkers-2026': {
       id: '/best-stolen-item-checkers-2026'
       path: '/best-stolen-item-checkers-2026'
@@ -5457,6 +5614,13 @@ declare module '@tanstack/react-router' {
       path: '/bulk-check'
       fullPath: '/bulk-check'
       preLoaderRoute: typeof BulkCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business-plan': {
+      id: '/business-plan'
+      path: '/business-plan'
+      fullPath: '/business-plan'
+      preLoaderRoute: typeof BusinessPlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/california-license-plate-lookup': {
@@ -5739,6 +5903,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ColoradoVinLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/colt-serial-number-lookup': {
+      id: '/colt-serial-number-lookup'
+      path: '/colt-serial-number-lookup'
+      fullPath: '/colt-serial-number-lookup'
+      preLoaderRoute: typeof ColtSerialNumberLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community': {
       id: '/community'
       path: '/community'
@@ -6019,6 +6190,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GetAppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/glock-serial-number-lookup': {
+      id: '/glock-serial-number-lookup'
+      path: '/glock-serial-number-lookup'
+      fullPath: '/glock-serial-number-lookup'
+      preLoaderRoute: typeof GlockSerialNumberLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gun-serial-number-lookup': {
       id: '/gun-serial-number-lookup'
       path: '/gun-serial-number-lookup'
@@ -6038,6 +6216,13 @@ declare module '@tanstack/react-router' {
       path: '/hawaii-vin-lookup'
       fullPath: '/hawaii-vin-lookup'
       preLoaderRoute: typeof HawaiiVinLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi-point-serial-number-lookup': {
+      id: '/hi-point-serial-number-lookup'
+      path: '/hi-point-serial-number-lookup'
+      fullPath: '/hi-point-serial-number-lookup'
+      preLoaderRoute: typeof HiPointSerialNumberLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hotgunz-alternative': {
@@ -6901,6 +7086,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RealTimeVerificationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/remington-serial-number-lookup': {
+      id: '/remington-serial-number-lookup'
+      path: '/remington-serial-number-lookup'
+      fullPath: '/remington-serial-number-lookup'
+      preLoaderRoute: typeof RemingtonSerialNumberLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/report-stolen': {
       id: '/report-stolen'
       path: '/report-stolen'
@@ -6943,6 +7135,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RhodeIslandVinLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ruger-serial-number-lookup': {
+      id: '/ruger-serial-number-lookup'
+      path: '/ruger-serial-number-lookup'
+      fullPath: '/ruger-serial-number-lookup'
+      preLoaderRoute: typeof RugerSerialNumberLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scam-checker': {
       id: '/scam-checker'
       path: '/scam-checker'
@@ -6971,11 +7170,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SerialNumberStolenCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sig-sauer-serial-number-lookup': {
+      id: '/sig-sauer-serial-number-lookup'
+      path: '/sig-sauer-serial-number-lookup'
+      fullPath: '/sig-sauer-serial-number-lookup'
+      preLoaderRoute: typeof SigSauerSerialNumberLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap': {
       id: '/sitemap'
       path: '/sitemap'
       fullPath: '/sitemap'
       preLoaderRoute: typeof SitemapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/smith-wesson-serial-number-lookup': {
+      id: '/smith-wesson-serial-number-lookup'
+      path: '/smith-wesson-serial-number-lookup'
+      fullPath: '/smith-wesson-serial-number-lookup'
+      preLoaderRoute: typeof SmithWessonSerialNumberLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sms-verify': {
@@ -7011,6 +7224,13 @@ declare module '@tanstack/react-router' {
       path: '/south-dakota-vin-lookup'
       fullPath: '/south-dakota-vin-lookup'
       preLoaderRoute: typeof SouthDakotaVinLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/springfield-serial-number-lookup': {
+      id: '/springfield-serial-number-lookup'
+      path: '/springfield-serial-number-lookup'
+      fullPath: '/springfield-serial-number-lookup'
+      preLoaderRoute: typeof SpringfieldSerialNumberLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/state-firearm-transfer-laws': {
@@ -7144,6 +7364,13 @@ declare module '@tanstack/react-router' {
       path: '/stolen-property-statistics'
       fullPath: '/stolen-property-statistics'
       preLoaderRoute: typeof StolenPropertyStatisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/taurus-serial-number-lookup': {
+      id: '/taurus-serial-number-lookup'
+      path: '/taurus-serial-number-lookup'
+      fullPath: '/taurus-serial-number-lookup'
+      preLoaderRoute: typeof TaurusSerialNumberLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tennessee-license-plate-lookup': {
@@ -8263,9 +8490,11 @@ const rootRouteChildren: RootRouteChildren = {
   ArkansasVinLookupRoute: ArkansasVinLookupRoute,
   AuthRoute: AuthRoute,
   BarcodeScannerRoute: BarcodeScannerRoute,
+  BerettaSerialNumberLookupRoute: BerettaSerialNumberLookupRoute,
   BestStolenItemCheckers2026Route: BestStolenItemCheckers2026Route,
   BlogRoute: BlogRouteWithChildren,
   BulkCheckRoute: BulkCheckRoute,
+  BusinessPlanRoute: BusinessPlanRoute,
   CaliforniaLicensePlateLookupRoute: CaliforniaLicensePlateLookupRoute,
   CaliforniaVinLookupRoute: CaliforniaVinLookupRoute,
   CarfaxAlternativeRoute: CarfaxAlternativeRoute,
@@ -8306,6 +8535,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRedirectRoute: CheckoutRedirectRoute,
   ColoradoLicensePlateLookupRoute: ColoradoLicensePlateLookupRoute,
   ColoradoVinLookupRoute: ColoradoVinLookupRoute,
+  ColtSerialNumberLookupRoute: ColtSerialNumberLookupRoute,
   CommunityRoute: CommunityRoute,
   CompareRoute: CompareRoute,
   ComprehensiveGuideRoute: ComprehensiveGuideRoute,
@@ -8346,9 +8576,11 @@ const rootRouteChildren: RootRouteChildren = {
   GeorgiaLicensePlateLookupRoute: GeorgiaLicensePlateLookupRoute,
   GeorgiaVinLookupRoute: GeorgiaVinLookupRoute,
   GetAppRoute: GetAppRoute,
+  GlockSerialNumberLookupRoute: GlockSerialNumberLookupRoute,
   GunSerialNumberLookupRoute: GunSerialNumberLookupRoute,
   HawaiiLicensePlateLookupRoute: HawaiiLicensePlateLookupRoute,
   HawaiiVinLookupRoute: HawaiiVinLookupRoute,
+  HiPointSerialNumberLookupRoute: HiPointSerialNumberLookupRoute,
   HotgunzAlternativeRoute: HotgunzAlternativeRoute,
   HowItWorksRoute: HowItWorksRoute,
   HowToCheckIfAGunIsStolenRoute: HowToCheckIfAGunIsStolenRoute,
@@ -8473,22 +8705,27 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   ProofOfPurchaseRoute: ProofOfPurchaseRoute,
   RealTimeVerificationRoute: RealTimeVerificationRoute,
+  RemingtonSerialNumberLookupRoute: RemingtonSerialNumberLookupRoute,
   ReportStolenRoute: ReportStolenRoute,
   ReportStolenGunRoute: ReportStolenGunRoute,
   ReportsApiRoute: ReportsApiRoute,
   ResourceCenterRoute: ResourceCenterRoute,
   RhodeIslandLicensePlateLookupRoute: RhodeIslandLicensePlateLookupRoute,
   RhodeIslandVinLookupRoute: RhodeIslandVinLookupRoute,
+  RugerSerialNumberLookupRoute: RugerSerialNumberLookupRoute,
   ScamCheckerRoute: ScamCheckerRoute,
   SellerBadgeRoute: SellerBadgeRoute,
   SerialNumberCheckerRoute: SerialNumberCheckerRoute,
   SerialNumberStolenCheckRoute: SerialNumberStolenCheckRoute,
+  SigSauerSerialNumberLookupRoute: SigSauerSerialNumberLookupRoute,
   SitemapRoute: SitemapRoute,
+  SmithWessonSerialNumberLookupRoute: SmithWessonSerialNumberLookupRoute,
   SmsVerifyRoute: SmsVerifyRoute,
   SouthCarolinaLicensePlateLookupRoute: SouthCarolinaLicensePlateLookupRoute,
   SouthCarolinaVinLookupRoute: SouthCarolinaVinLookupRoute,
   SouthDakotaLicensePlateLookupRoute: SouthDakotaLicensePlateLookupRoute,
   SouthDakotaVinLookupRoute: SouthDakotaVinLookupRoute,
+  SpringfieldSerialNumberLookupRoute: SpringfieldSerialNumberLookupRoute,
   StateFirearmTransferLawsRoute: StateFirearmTransferLawsRoute,
   StatePawnshopLawsRoute: StatePawnshopLawsRoute,
   StockxVerificationRoute: StockxVerificationRoute,
@@ -8508,6 +8745,7 @@ const rootRouteChildren: RootRouteChildren = {
   StolenGunStatisticsRoute: StolenGunStatisticsRoute,
   StolenPhoneCheckerRoute: StolenPhoneCheckerRoute,
   StolenPropertyStatisticsRoute: StolenPropertyStatisticsRoute,
+  TaurusSerialNumberLookupRoute: TaurusSerialNumberLookupRoute,
   TennesseeLicensePlateLookupRoute: TennesseeLicensePlateLookupRoute,
   TennesseeVinLookupRoute: TennesseeVinLookupRoute,
   TermsRoute: TermsRoute,
