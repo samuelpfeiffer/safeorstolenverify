@@ -256,6 +256,7 @@ import { Route as SellerBadgeRouteImport } from './routes/seller-badge'
 import { Route as SerialNumberCheckerRouteImport } from './routes/serial-number-checker'
 import { Route as SerialNumberStolenCheckRouteImport } from './routes/serial-number-stolen-check'
 import { Route as SigSauerSerialNumberLookupRouteImport } from './routes/sig-sauer-serial-number-lookup'
+import { Route as SignupApiRouteImport } from './routes/signup-api'
 import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as SmithWessonSerialNumberLookupRouteImport } from './routes/smith-wesson-serial-number-lookup'
 import { Route as SmsVerifyRouteImport } from './routes/sms-verify'
@@ -1716,6 +1717,11 @@ const SigSauerSerialNumberLookupRoute =
     path: '/sig-sauer-serial-number-lookup',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SignupApiRoute = SignupApiRouteImport.update({
+  id: '/signup-api',
+  path: '/signup-api',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapRoute = SitemapRouteImport.update({
   id: '/sitemap',
   path: '/sitemap',
@@ -2858,6 +2864,7 @@ export interface FileRoutesByFullPath {
   '/serial-number-checker': typeof SerialNumberCheckerRoute
   '/serial-number-stolen-check': typeof SerialNumberStolenCheckRoute
   '/sig-sauer-serial-number-lookup': typeof SigSauerSerialNumberLookupRoute
+  '/signup-api': typeof SignupApiRoute
   '/sitemap': typeof SitemapRoute
   '/smith-wesson-serial-number-lookup': typeof SmithWessonSerialNumberLookupRoute
   '/sms-verify': typeof SmsVerifyRoute
@@ -3269,6 +3276,7 @@ export interface FileRoutesByTo {
   '/serial-number-checker': typeof SerialNumberCheckerRoute
   '/serial-number-stolen-check': typeof SerialNumberStolenCheckRoute
   '/sig-sauer-serial-number-lookup': typeof SigSauerSerialNumberLookupRoute
+  '/signup-api': typeof SignupApiRoute
   '/sitemap': typeof SitemapRoute
   '/smith-wesson-serial-number-lookup': typeof SmithWessonSerialNumberLookupRoute
   '/sms-verify': typeof SmsVerifyRoute
@@ -3682,6 +3690,7 @@ export interface FileRoutesById {
   '/serial-number-checker': typeof SerialNumberCheckerRoute
   '/serial-number-stolen-check': typeof SerialNumberStolenCheckRoute
   '/sig-sauer-serial-number-lookup': typeof SigSauerSerialNumberLookupRoute
+  '/signup-api': typeof SignupApiRoute
   '/sitemap': typeof SitemapRoute
   '/smith-wesson-serial-number-lookup': typeof SmithWessonSerialNumberLookupRoute
   '/sms-verify': typeof SmsVerifyRoute
@@ -4097,6 +4106,7 @@ export interface FileRouteTypes {
     | '/serial-number-checker'
     | '/serial-number-stolen-check'
     | '/sig-sauer-serial-number-lookup'
+    | '/signup-api'
     | '/sitemap'
     | '/smith-wesson-serial-number-lookup'
     | '/sms-verify'
@@ -4508,6 +4518,7 @@ export interface FileRouteTypes {
     | '/serial-number-checker'
     | '/serial-number-stolen-check'
     | '/sig-sauer-serial-number-lookup'
+    | '/signup-api'
     | '/sitemap'
     | '/smith-wesson-serial-number-lookup'
     | '/sms-verify'
@@ -4920,6 +4931,7 @@ export interface FileRouteTypes {
     | '/serial-number-checker'
     | '/serial-number-stolen-check'
     | '/sig-sauer-serial-number-lookup'
+    | '/signup-api'
     | '/sitemap'
     | '/smith-wesson-serial-number-lookup'
     | '/sms-verify'
@@ -5334,6 +5346,7 @@ export interface RootRouteChildren {
   SerialNumberCheckerRoute: typeof SerialNumberCheckerRoute
   SerialNumberStolenCheckRoute: typeof SerialNumberStolenCheckRoute
   SigSauerSerialNumberLookupRoute: typeof SigSauerSerialNumberLookupRoute
+  SignupApiRoute: typeof SignupApiRoute
   SitemapRoute: typeof SitemapRoute
   SmithWessonSerialNumberLookupRoute: typeof SmithWessonSerialNumberLookupRoute
   SmsVerifyRoute: typeof SmsVerifyRoute
@@ -7177,6 +7190,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SigSauerSerialNumberLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/signup-api': {
+      id: '/signup-api'
+      path: '/signup-api'
+      fullPath: '/signup-api'
+      preLoaderRoute: typeof SignupApiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap': {
       id: '/sitemap'
       path: '/sitemap'
@@ -8718,6 +8738,7 @@ const rootRouteChildren: RootRouteChildren = {
   SerialNumberCheckerRoute: SerialNumberCheckerRoute,
   SerialNumberStolenCheckRoute: SerialNumberStolenCheckRoute,
   SigSauerSerialNumberLookupRoute: SigSauerSerialNumberLookupRoute,
+  SignupApiRoute: SignupApiRoute,
   SitemapRoute: SitemapRoute,
   SmithWessonSerialNumberLookupRoute: SmithWessonSerialNumberLookupRoute,
   SmsVerifyRoute: SmsVerifyRoute,

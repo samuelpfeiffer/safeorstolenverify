@@ -22,7 +22,7 @@ export interface AuthState {
 
 export interface AuthActions {
   signIn: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
-  signUp: (email: string, password: string, fullName: string) => Promise<{ success: boolean; error?: string }>;
+  signUp: (email: string, password: string, fullName: string) => Promise<{ success: boolean; error?: string; needsEmailConfirmation?: boolean }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ success: boolean; error?: string }>;
 }
@@ -124,64 +124,58 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signUp = async (email: string, password: string, fullName: string) => {
+    // Nov 30 2026: sign-up goes through the app's own /signup-api. Supabase's built-in mail sender
+    // hit its hourly cap ("429: email rate limit exceeded") and dropped every new email account since
+    // late August. The route sends the confirmation through Resend, or, if that can't send,
+    // confirms the account so the person can start right away. See src/routes/signup-api.ts.
     try {
       setState(prev => ({ ...prev, loading: true }));
-      
-      const { data, error } = await supabase.auth.signUp({
-        email: email.trim().toLowerCase(),
-        password,
-        options: {
-          data: {
-            full_name: fullName.trim(),
-          },
-          emailRedirectTo: (() => {
-            // Preserve the ?redirect= target (e.g. the MCP OAuth consent URL) through email confirmation.
-            try {
-              const raw = new URLSearchParams(window.location.search).get('redirect');
-              if (raw) {
-                const decoded = decodeURIComponent(raw);
-                if (decoded.startsWith('/') && !decoded.startsWith('//')) {
-                  return `${window.location.origin}/auth?verified=true&redirect=${encodeURIComponent(decoded)}`;
-                }
-              }
-            } catch {
-              /* fall through */
-            }
-            return `${window.location.origin}/auth?verified=true`;
-          })(),
-        },
+      let redirect: string | undefined;
+      try {
+        redirect = new URLSearchParams(window.location.search).get('redirect') ?? undefined;
+      } catch {
+        /* no redirect */
+      }
+      const res = await fetch('/signup-api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'signup',
+          email: email.trim().toLowerCase(),
+          password,
+          fullName: fullName.trim(),
+          ...(redirect ? { redirect } : {}),
+        }),
       });
+      const body = (await res.json().catch(() => ({}))) as { status?: string; error?: string };
+
+      if (!res.ok || !body.status) {
+        setState(prev => ({ ...prev, loading: false }));
+        return { success: false, error: body.error || 'Sign up failed. Please try again, or continue with Google.' };
+      }
+
+      if (body.status === 'ready') {
+        // The account is confirmed already: sign straight in, and the auth page takes them back.
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: email.trim().toLowerCase(),
+          password,
+        });
+        setState(prev => ({ ...prev, loading: false }));
+        if (error) return { success: false, error: 'Your account is ready. Please sign in.' };
+        if (data.user) {
+          analytics.setIdentity(
+            data.user.id,
+            { email: data.user.email ?? email, name: fullName.trim() },
+            { signup_date: data.user.created_at },
+          );
+          analytics.trackEvent('signup_completed');
+        }
+        return { success: true, needsEmailConfirmation: false };
+      }
 
       setState(prev => ({ ...prev, loading: false }));
-
-      if (error) {
-        let errorMessage = 'Sign up failed';
-        if (error.message.includes('already registered') || error.message.includes('User already registered')) {
-          return { success: false, error: 'User already exists' };
-        } else if (error.message.includes('Password')) {
-          errorMessage = 'Password must be at least 6 characters';
-        } else if (error.message.toLowerCase().includes('rate limit') || (error as { status?: number }).status === 429) {
-          // Nov 1 2026: the confirmation email couldn't be sent, so no account was created.
-          errorMessage = "We couldn't send your confirmation email right now, so your account wasn't created yet. Tap \"Continue with Google\" above to sign up instantly, or try again in about an hour.";
-        } else {
-          errorMessage = error.message;
-        }
-
-        return { success: false, error: errorMessage };
-      }
-
-      // Welcome email removed - handled via database trigger
-
-      if (data.session && data.user) {
-        analytics.setIdentity(
-          data.user.id,
-          { email: data.user.email ?? email, name: fullName.trim() },
-          { signup_date: data.user.created_at },
-        );
-        analytics.trackEvent('signup_completed');
-      }
-
-      return { success: true };
+      analytics.trackEvent('signup_email_sent');
+      return { success: true, needsEmailConfirmation: true };
     } catch (error) {
       setState(prev => ({ ...prev, loading: false }));
       const errorMessage = error instanceof Error ? error.message : 'Sign up failed';
