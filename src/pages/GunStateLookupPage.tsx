@@ -202,6 +202,12 @@ export default function GunStateLookupPage({ stats: s }: { stats: GunStateStats 
                 outstanding only when its latest report is still stolen or lost. SafeOrStolen never publishes serial
                 numbers; the only way to look one up is to check it. <Link to="/stolen-gun-statistics" className="text-primary hover:underline">See the national stolen gun statistics</Link>.
               </p>
+              {s.slug === 'california' && (
+                <p className="text-muted-foreground leading-relaxed mt-4">
+                  For newer California numbers, see <Link to="/california-stolen-gun-statistics" className="text-primary hover:underline">California stolen gun statistics, 2014 to 2026</Link>,
+                  counted from the state Department of Justice's lost and stolen gun records.
+                </p>
+              )}
             </section>
 
             <section>
