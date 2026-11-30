@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getCorsHeaders, handleCorsPreFlight } from '../_shared/cors.ts';
 import { callClaude, parseJsonResponse, AnthropicError } from '../_shared/anthropic.ts';
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.7";
 
 serve(async (req) => {
   const corsPreFlight = handleCorsPreFlight(req);
@@ -9,6 +10,23 @@ serve(async (req) => {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
 
   try {
+    // Nov 30 2026 (owner): everyone signs in before using the checker. The page already asks
+    // signed-out visitors to sign in; this makes the server agree.
+    const jwt = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
+    let signedIn = false;
+    if (jwt && jwt.split('.').length === 3) {
+      const authClient = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const { data: userData } = await authClient.auth.getUser(jwt);
+      signedIn = !!userData?.user?.id;
+    }
+    if (!signedIn) {
+      return new Response(JSON.stringify({ code: 'AUTH_REQUIRED', error: 'Sign in or create a free account to continue.' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const { listingUrl, listingData, scrapedContent } = await req.json();
 
     if (!listingUrl && !listingData) {

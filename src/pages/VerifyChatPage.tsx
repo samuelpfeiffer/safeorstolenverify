@@ -86,7 +86,7 @@ const IN_PAGE_VIEWS: Record<string, { title: string; Comp: React.LazyExoticCompo
 const VerifyChatPage: React.FC = () => {
  // ─── ALL HOOKS DECLARED UP-FRONT, IN A STABLE ORDER ─────────────────
  const navigate = useNavigate();
- const { user } = useAuth();
+ const { user, initialized: authReady } = useAuth();
  const { checkGate, checksRemaining } = useVerifyGate();
  const [searchParams, setSearchParams] = useSearchParams();
 
@@ -598,6 +598,15 @@ const VerifyChatPage: React.FC = () => {
 
  const assistantId = addMessage({ role: 'assistant', content: '', loading: true });
 
+ // Nov 30 2026 (owner): "they have to have an account... the same way you have to sign in"
+ // on Claude. Signed-out visitors sign in before anything runs, questions included. What they
+ // typed is kept and runs as soon as they're in.
+ if (REQUIRE_ACCOUNT_FOR_CHECKS && !user) {
+ requireAccount(assistantId, currentAttachment ? '' : text);
+ setIsThinking(false);
+ return;
+ }
+
  try {
  if (currentAttachment?.kind === 'image') {
  await runImageVerification(assistantId, currentAttachment.dataUrl);
@@ -659,6 +668,8 @@ const VerifyChatPage: React.FC = () => {
  looksLikeVerifyIntent,
  updateMessage,
  startBulk,
+ user,
+ requireAccount,
  ]);
 
  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -686,6 +697,10 @@ const VerifyChatPage: React.FC = () => {
  // Inbound query-params: ?q= / ?url=
  useEffect(() => {
  if (consumedParamRef.current) return;
+ // Nov 30 2026: wait until we know whether the visitor is signed in. Coming back from Google
+ // sign-in, the session lands a moment after the page, and running ?q= before that showed a
+ // signed-in person the sign-in card again.
+ if (!authReady) return;
  const q = searchParams.get('q');
  const url = searchParams.get('url');
  // Accept every format our tool pages use (Oct 1 2026 fix: ?identifier=, ?serial=, ?plate=, ?value= were ignored,
@@ -707,7 +722,7 @@ const VerifyChatPage: React.FC = () => {
  setSearchParams(next, { replace: true });
  setTimeout(() => handleSend(incoming), 50);
  // eslint-disable-next-line react-hooks/exhaustive-deps
- }, [searchParams]);
+ }, [searchParams, authReady]);
 
  // ─── RENDER ────────────────────────────────────────────────────────
  return (
