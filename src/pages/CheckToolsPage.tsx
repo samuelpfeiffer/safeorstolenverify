@@ -60,7 +60,7 @@ const CheckToolsPage = () => {
           "Covers generators, compressors, welders and saws with a serial plate",
           "Searches SafeOrStolen theft reports",
           "Results in a few seconds, saved to your account with the date",
-          "1 free check, no account needed, then $4.99 for 1 check or $10 a month unlimited"
+          "1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited"
         ],
         process: [
           "Find the serial number on the tool's label: usually on the motor housing, near the battery mount or on the base plate.",

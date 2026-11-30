@@ -186,7 +186,7 @@ const StolenCheckLosAngeles = () => {
  Check before you buy in LA
  </h2>
  <p className="text-lg opacity-90 mb-8">
- 1 free check, no account needed. Results in a few seconds, with every source listed.
+ 1 free check when you sign up. Results in a few seconds, with every source listed.
  </p>
  <Button asChild size="lg" variant="secondary">
  <Link to="/verify">Run a free check</Link>

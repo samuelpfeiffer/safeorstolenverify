@@ -32,7 +32,7 @@ const buyerStolenSteps = [
 
 const sosCheck = (what: string) => ({
   name: `Run a SafeOrStolen ${what} check`,
-  cost: "Free to try, no account needed",
+  cost: "Free to try when you sign up",
   description:
     "SafeOrStolen checks its own stolen-item reports.",
   tellsYou:

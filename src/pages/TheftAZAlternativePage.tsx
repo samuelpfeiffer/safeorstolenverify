@@ -93,7 +93,7 @@ const TheftAZAlternativePage = () => {
                 Check a VIN or Arizona plate <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <p className="text-muted-foreground text-sm mt-3">1 free check, no account needed</p>
+            <p className="text-muted-foreground text-sm mt-3">1 free check when you sign up</p>
           </div>
         </section>
 

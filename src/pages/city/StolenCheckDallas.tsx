@@ -134,7 +134,7 @@ const StolenCheckDallas = () => {
  <section className="py-16 px-4 bg-primary text-primary-foreground">
  <div className="max-w-4xl mx-auto text-center">
  <h2 className="text-3xl font-bold mb-4">Check before you buy in Dallas</h2>
- <p className="mb-6 opacity-90">Your first check is free, no account needed. Results come back in a few seconds.</p>
+ <p className="mb-6 opacity-90">Your first check is free when you sign up. Results come back in a few seconds.</p>
  <Button asChild size="lg" variant="secondary">
  <Link to="/verify">Start a Free Check</Link>
  </Button>

@@ -72,7 +72,7 @@ export default function NcicGunSerialNumberCheck() {
           'Search 220,000+ police reports of stolen and lost guns from 33 states and DC',
           'Live Ohio law-enforcement records on every gun check',
           'Every result lists the sources searched',
-          'First check free, no account needed',
+          'First check free when you sign up',
         ],
         process: [
           'Find the serial number stamped on the frame or receiver.',

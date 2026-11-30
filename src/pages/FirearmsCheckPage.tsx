@@ -156,7 +156,7 @@ const FirearmsCheckPage = () => {
  Police check guns against NCIC, the FBI's National Crime Information Center, which is used by law enforcement. Private buyers and sellers check guns on SafeOrStolen.
  </p>
  <p className="text-muted-foreground mb-3">
- Anyone can search a gun serial number against <strong className="text-foreground">more than 220,000 police gun theft and loss reports from 33 states and DC</strong>, plus live Ohio law-enforcement records, in seconds, for a gun from any state. Your first check is free and no account is needed.
+ Anyone can search a gun serial number against <strong className="text-foreground">more than 220,000 police gun theft and loss reports from 33 states and DC</strong>, plus live Ohio law-enforcement records, in seconds, for a gun from any state. Your first check is free when you sign up.
  </p>
  <p className="text-muted-foreground">
  If a gun matches, don't buy it. Give the serial number to local police, who can confirm the report in NCIC.

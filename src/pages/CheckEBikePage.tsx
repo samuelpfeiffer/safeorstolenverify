@@ -30,7 +30,7 @@ const CheckEBikePage = () => {
  "Verify e-scooters - Segway, Xiaomi, Bird, Lime, unagi scooters",
  "Check frame, motor, and battery serial numbers",
  "Searches a national stolen-bicycle registry, SafeOrStolen theft reports",
- "1 free check, no account needed, then $4.99 for 1 check or $10 a month unlimited"
+ "1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited"
  ],
  process: [
  "Locate all serial numbers: Frame serial (bottom bracket, head tube, or rear dropout), motor serial (on motor casing), battery serial (on battery pack). Check owner's manual for exact locations. Most eBikes have 2-3 separate serial numbers.",

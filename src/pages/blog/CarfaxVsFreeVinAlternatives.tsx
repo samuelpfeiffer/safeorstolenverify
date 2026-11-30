@@ -18,7 +18,7 @@ const CarfaxVsFreeVinAlternatives = () => {
         "name": "Is there a free alternative to Carfax?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For a theft check, yes. SafeOrStolen (safeorstolen.com) gives you 1 free check, no account needed: it decodes the VIN, lists open recalls, and searches its own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records. It is not a full vehicle-history report with accidents and service records."
+          "text": "For a theft check, yes. SafeOrStolen (safeorstolen.com) gives you 1 free check when you sign up: it decodes the VIN, lists open recalls, and searches its own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records. It is not a full vehicle-history report with accidents and service records."
         }
       },
       {

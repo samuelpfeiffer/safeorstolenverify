@@ -58,7 +58,7 @@ const TheftAZPage = () => {
  },
  {
  question: "How does SafeOrStolen check Arizona cars?",
- answer: "SafeOrStolen (safeorstolen.com/theftaz) searches Arizona VINs and plates against Arizona, Alaska and Chicago police stolen-vehicle records, updated daily, plus its own theft reports. A VIN check also decodes the year, make and model and lists open safety recalls. You get 1 free check, no account needed.",
+ answer: "SafeOrStolen (safeorstolen.com/theftaz) searches Arizona VINs and plates against Arizona, Alaska and Chicago police stolen-vehicle records, updated daily, plus its own theft reports. A VIN check also decodes the year, make and model and lists open safety recalls. You get 1 free check when you sign up.",
  },
  {
  question: "Can I check guns, phones or bikes in Arizona the same way?",

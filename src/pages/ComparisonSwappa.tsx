@@ -372,7 +372,7 @@ const ComparisonSwappa = () => {
  <CardContent className="pt-8 text-center">
  <h2 className="text-3xl font-bold mb-4">Check a phone from any seller</h2>
  <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
- 1 free check, no account needed, then $4.99 for 1 check or $10 a month unlimited. Results come back in a few seconds.
+ 1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited. Results come back in a few seconds.
  </p>
  <div className="flex flex-wrap justify-center gap-4">
  <Button size="lg" asChild>

@@ -3,7 +3,7 @@
  * 
  * THREE-TIER MODEL (March 2026):
  *   Free  — 1 check, no credit card
- *   $4.99 — 1 check, one-time, no account required
+ *   $4.99 — 1 check, one-time (free account required since Nov 30 2026)
  *   $10/month — unlimited everything + seller badges
  */
 
@@ -57,7 +57,7 @@ export const SUBSCRIPTION_TIERS: Record<SubscriptionTierKey, SubscriptionTier> =
     tier: "payPerCheck",
     features: [
       "1 verification check",
-      "No account needed",
+      "Saved to your dashboard",
       "Instant results",
       "PDF verification receipt",
     ],

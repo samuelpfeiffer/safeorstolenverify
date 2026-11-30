@@ -151,7 +151,7 @@ const FirearmsSerialNumberCheckPage = () => {
  </Button>
  </div>
  <p className="text-sm text-muted-foreground">
- 1 free check, no account needed • Results in a few seconds
+ 1 free check when you sign up • Results in a few seconds
  </p>
  </div>
 

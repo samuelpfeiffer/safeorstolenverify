@@ -130,7 +130,7 @@ export const SEOLandingPageTemplate = ({
     "description": metaDescription,
     "dateModified": "2026-10-07",
     "offers": [
-      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "1 free check, no account needed" },
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "1 free check when you sign up" },
       { "@type": "Offer", "price": "4.99", "priceCurrency": "USD", "description": "1 check" },
       { "@type": "Offer", "price": "10.00", "priceCurrency": "USD", "description": "Unlimited checks per month" }
     ]
