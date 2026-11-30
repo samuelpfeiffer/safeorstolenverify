@@ -323,16 +323,15 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
  <RegistryReportNotice providers={current.providers as any} />
  <LookupActivityNotice activity={current.lookupActivity} />
 
- {/* Watch this — daily re-check for items with a real outside source */}
+ {/* Stolen alert — daily re-check (Nov 30 2026: every item type; subscribers only, see WatchButton) */}
  {current.status !== 'stolen' &&
  (() => {
  const kind = toCanonicalItemType(current.itemType);
- const ok = kind === 'vehicle' || kind === 'plate' || kind === 'firearm' || kind === 'bicycle';
  const invalid = current.providers?.some(
  (p) => (p as { details?: { invalidInput?: boolean } }).details?.invalidInput,
  );
- return ok && !invalid ? (
- <WatchButton key={`watch-${current.identifier}`} identifier={current.identifier} itemType={kind as 'vehicle' | 'plate' | 'firearm' | 'bicycle'} />
+ return !invalid ? (
+ <WatchButton key={`watch-${current.identifier}`} identifier={current.identifier} itemType={String(kind || current.itemType || 'other')} />
  ) : null;
  })()}
 

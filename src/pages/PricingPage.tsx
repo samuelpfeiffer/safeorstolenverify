@@ -21,7 +21,8 @@ const FAQS = [
  { q: 'How much does SafeOrStolen cost?', a: 'Your first check is free. After that, one verification check costs $4.99, or unlimited checks cost $10 per month. Applicable tax is calculated at checkout.' },
  { q: 'Do firearms or other categories cost extra?', a: 'No. One chat handles every supported item type. The same price applies to phones, vehicles, firearms, bikes, electronics, tools and other serial-numbered items.' },
  { q: 'What does a paid check include?', a: 'One item identifier is checked against the sources available for its category, with the sources listed in the result. The paid check includes a verification certificate and one phone blacklist search if the item is a phone. A no-match result is not proof of ownership or a guarantee.' },
- { q: 'What does unlimited mean?', a: 'The $10 monthly plan includes unlimited standard item checks and certificates. Phone carrier blacklist searches are limited to 20 per month. The plan renews monthly; cancel anytime.' },
+ { q: 'What does unlimited mean?', a: 'The $10 monthly plan includes unlimited standard item checks, certificates and stolen alerts. Phone carrier blacklist searches are limited to 20 per month. The plan renews monthly; cancel anytime.' },
+ { q: 'What are stolen alerts?', a: 'With the $10 monthly plan or the Business plan, tap "Alert me if this is reported stolen" after a check. SafeOrStolen re-checks that item every morning for 30 days and emails you if it is reported stolen. Stolen alerts come with a subscription; one-time checks and the free check do not include them.' },
  { q: 'When is monthly better value?', a: 'Three separate paid checks cost $14.97. If you need three or more checks in a month, the $10 monthly plan costs less, before applicable tax.' },
  { q: 'Is there a plan for pawn shops and dealers?', a: 'Yes. The Business plan is $49 a month per store location, with unlimited checks for your staff, bulk checks of 100 items, 100 phone blacklist checks a month and setup help. See safeorstolen.com/business-plan.' },
  { q: 'What happens to checks I already purchased?', a: 'Existing two-check packs keep their original allowance. Existing subscriptions keep their current billing terms. The $4.99 price applies to new one-check purchases.' },
@@ -95,7 +96,7 @@ const PricingPage = () => {
  <section className="rounded-2xl border border-border bg-card p-6 flex flex-col">
  <h2 className="text-xl font-bold">Unlimited</h2><p className="text-4xl font-black my-4">$10<span className="text-base font-normal">/month</span></p>
  <p className="text-muted-foreground mb-4">For people checking several items.</p>
- <ul className="space-y-2 text-sm mb-6"><li>Unlimited standard checks across all categories</li><li>Verification certificates included</li><li>Renews monthly. Cancel anytime.</li></ul>
+ <ul className="space-y-2 text-sm mb-6"><li>Unlimited standard checks across all categories</li><li>Verification certificates included</li><li>Stolen alerts: we re-check saved items every morning and email you if one is reported stolen</li><li>Renews monthly. Cancel anytime.</li></ul>
  <button onClick={() => handleCheckout(UNLIMITED_PRICE_ID, 'Unlimited', true)} disabled={loading !== null} className="mt-auto rounded-xl bg-muted px-4 py-3 font-bold disabled:opacity-60">{loading === UNLIMITED_PRICE_ID ? 'Opening checkout…' : 'Get unlimited — $10/month'}</button>
  </section>
  </div>
