@@ -6,7 +6,7 @@ import { savePendingCheck } from '@/lib/pendingCheck';
 import { trackCheckout, trackFunnelStage } from '@/lib/funnelAnalytics';
 
 /**
- * Shown when a visitor has used their 1 free check. No account needed: tap an option, pay,
+ * Shown when a signed-in visitor has used their 1 free check: tap an option, pay,
  * and /payment-success runs the same item.
  * One all-item check pack or monthly plan. No category surcharge or separate enhanced tier.
  */
@@ -80,7 +80,7 @@ export function LimitPayOffer({ identifier, itemType }: { identifier: string; it
         ))}
       </div>
 
-      <p className="text-xs text-muted-foreground mt-3">No account needed for a one-time purchase. Results list the sources searched.</p>
+      <p className="text-xs text-muted-foreground mt-3">Your check is saved to your dashboard. Results list the sources searched.</p>
       {error && <p className="text-sm text-red-500 mt-3">{error}</p>}
     </div>
   );

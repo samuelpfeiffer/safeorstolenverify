@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMarketplaceUrlAnalyzer } from '@/hooks/useMarketplaceUrlAnalyzer';
+import { useAuth } from '@/lib/auth';
+import { REQUIRE_ACCOUNT_FOR_CHECKS } from '@/lib/checkAccess';
 import { analyzeListingForScams, type ScamAnalysisResult } from '@/lib/scamAnalyzer';
 import { ScamAnalysisResultCard } from '@/components/scam/ScamAnalysisResult';
 
@@ -39,6 +41,7 @@ const MarketplaceUrlAnalyzerComponent = ({
     detectMarketplaceFromUrl,
     supportedMarketplaces
   } = useMarketplaceUrlAnalyzer();
+  const { user } = useAuth();
 
   const [showSupported, setShowSupported] = useState(false);
   const detectedPlatform = detectMarketplaceFromUrl(urlInput);
@@ -76,6 +79,12 @@ const MarketplaceUrlAnalyzerComponent = ({
 
   const handleAnalyze = async () => {
     if (!urlInput.trim()) return;
+    // Nov 30 2026 (owner): sign in before using the checker. Signed-out visitors go to the chat,
+    // which asks them to sign in and then reads this listing as soon as they're in.
+    if (REQUIRE_ACCOUNT_FOR_CHECKS && !user) {
+      window.location.href = `/verify?q=${encodeURIComponent(urlInput.trim())}`;
+      return;
+    }
     await analyzeUrl(urlInput.trim());
   };
 

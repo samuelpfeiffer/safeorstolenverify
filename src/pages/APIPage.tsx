@@ -4,15 +4,15 @@ import { PageSEO } from "@/components/seo/PageSEO";
 const FAQS = [
   {
     question: "Does SafeOrStolen have an API?",
-    answer: "Yes. POST https://safeorstolen.com/verify-api runs the same check as the website. Send an identifier and an optional item type. A signed-in account uses a Bearer token. The first check can run without an account when a browser fingerprint is included.",
+    answer: "Yes. POST https://safeorstolen.com/verify-api runs the same check as the website. Send an identifier and an optional item type. Every call needs a signed-in SafeOrStolen account, sent as a Bearer token. A free account works.",
   },
   {
     question: "What does a request look like?",
-    answer: "POST /verify-api with JSON: { identifier, itemType, fingerprint }. identifier is the IMEI, VIN, plate, or serial. itemType is optional, such as phone, vehicle, gun, bike, or plate. Authenticated calls send Authorization: Bearer YOUR_SESSION_TOKEN.",
+    answer: "POST /verify-api with JSON: { identifier, itemType }. identifier is the IMEI, VIN, plate, or serial. itemType is optional, such as phone, vehicle, gun, bike, or plate. Every call sends Authorization: Bearer YOUR_SESSION_TOKEN.",
   },
   {
     question: "What does it cost?",
-    answer: "1 free check, no account needed, then $4.99 for 1 check or $10 a month for unlimited checks.",
+    answer: "1 free check when you sign up, then $4.99 for 1 check or $10 a month for unlimited checks.",
   },
   {
     question: "What does a miss mean?",
@@ -39,23 +39,22 @@ export default function APIPage() {
         <section className="space-y-3">
           <h2 className="text-2xl font-bold">Endpoint</h2>
           <pre className="rounded-xl border border-border bg-card p-4 text-sm overflow-x-auto">POST https://safeorstolen.com/verify-api</pre>
-          <p className="text-muted-foreground">Header: Content-Type: application/json. Signed-in calls also send Authorization: Bearer YOUR_SESSION_TOKEN.</p>
+          <p className="text-muted-foreground">Header: Content-Type: application/json. Every call also sends Authorization: Bearer YOUR_SESSION_TOKEN from a signed-in account.</p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-2xl font-bold">Body</h2>
           <pre className="rounded-xl border border-border bg-card p-4 text-sm overflow-x-auto">{`{
   "identifier": "356789012345678",
-  "itemType": "phone",
-  "fingerprint": "browser-id"
+  "itemType": "phone"
 }`}</pre>
-          <p className="text-muted-foreground">identifier is required. itemType is optional. fingerprint is required only for the 1 free check without an account.</p>
+          <p className="text-muted-foreground">identifier is required. itemType is optional. A call without a signed-in account gets 401 AUTH_REQUIRED.</p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-2xl font-bold">Limits</h2>
           <ul className="list-disc pl-5 text-muted-foreground space-y-1">
-            <li>1 free check, no account needed</li>
+            <li>1 free check when you sign up</li>
             <li>Then $4.99 for 1 check, or $10 a month unlimited</li>
             <li>60 requests a minute per account</li>
           </ul>

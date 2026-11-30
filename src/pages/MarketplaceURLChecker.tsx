@@ -28,7 +28,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: 'Is the marketplace listing checker free?',
     answer:
-      'Reading a listing and getting the scam score is free and needs no account. Running a stolen check on a number it finds is a regular SafeOrStolen check: 1 free check when you sign up, no credit card needed, then $4.99 for 1 check or $10 a month for unlimited checks.',
+      'Reading a listing and getting the scam score is free with a free account. Running a stolen check on a number it finds is a regular SafeOrStolen check: 1 free check when you sign up, no credit card needed, then $4.99 for 1 check or $10 a month for unlimited checks.',
   },
   {
     question: 'Which marketplaces does it work with?',
@@ -133,7 +133,7 @@ const MarketplaceURLChecker: React.FC = () => {
                 Copy the link to a Facebook Marketplace, eBay, Craigslist, OfferUp, Mercari or Poshmark listing and paste it
                 below. SafeOrStolen reads the listing, lists the warning signs it finds, gives it a scam risk score from 0 to
                 100, and pulls out any IMEI, VIN or serial number the seller wrote in it so you can check whether the item is
-                reported stolen. Reading a listing is free and needs no account.
+                reported stolen. Reading a listing is free once you sign in.
               </p>
               <p className="text-xs text-muted-foreground mt-3">Updated October 7, 2026</p>
             </div>
