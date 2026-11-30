@@ -17,6 +17,7 @@ const INCLUDED: [string, string][] = [
   ['Unlimited checks', 'Serial numbers, gun serials, IMEIs, VINs and plates, for everyone at the counter.'],
   ['Bulk checks', 'Paste or upload up to 100 numbers at once, like the end of a day or a whole case.'],
   ['100 phone blacklist checks a month', 'Five times the $10 plan, for shops that take in a lot of phones.'],
+  ['Stolen alerts', "Save an item you took in and we re-check it every morning for 30 days, and email you if it's reported stolen."],
   ['A dated record of every check', 'Download a spreadsheet with each item, the result, the sources searched and the exact time, and keep it with your tickets.'],
   ['Certificates on request', 'Give a buyer a verification certificate for any item you sell.'],
   ['Setup help from the founder', 'We set up your account with you and answer by email, usually the same day.'],

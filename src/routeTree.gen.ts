@@ -415,6 +415,7 @@ import { Route as GunSerialNumberLookupTennesseeRouteImport } from './routes/gun
 import { Route as ItemSlugRouteImport } from './routes/item/$slug'
 import { Route as ProofIdRouteImport } from './routes/proof/$id'
 import { Route as SharedShareCodeRouteImport } from './routes/shared/$shareCode'
+import { Route as StolenAlertsOffRouteImport } from './routes/stolen-alerts/off'
 import { Route as VerifiedIdRouteImport } from './routes/verified/$id'
 import { Route as VerifyIndexRouteImport } from './routes/verify.index'
 import { Route as VerifyClassicRouteImport } from './routes/verify/classic'
@@ -2585,6 +2586,11 @@ const SharedShareCodeRoute = SharedShareCodeRouteImport.update({
   path: '/shared/$shareCode',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StolenAlertsOffRoute = StolenAlertsOffRouteImport.update({
+  id: '/stolen-alerts/off',
+  path: '/stolen-alerts/off',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerifiedIdRoute = VerifiedIdRouteImport.update({
   id: '/verified/$id',
   path: '/verified/$id',
@@ -3021,6 +3027,7 @@ export interface FileRoutesByFullPath {
   '/item/$slug': typeof ItemSlugRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
+  '/stolen-alerts/off': typeof StolenAlertsOffRoute
   '/verified/$id': typeof VerifiedIdRoute
   '/verify/classic': typeof VerifyClassicRoute
   '/verify/pawnshops': typeof VerifyPawnshopsRoute
@@ -3432,6 +3439,7 @@ export interface FileRoutesByTo {
   '/item/$slug': typeof ItemSlugRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
+  '/stolen-alerts/off': typeof StolenAlertsOffRoute
   '/verified/$id': typeof VerifiedIdRoute
   '/verify/classic': typeof VerifyClassicRoute
   '/verify/pawnshops': typeof VerifyPawnshopsRoute
@@ -3847,6 +3855,7 @@ export interface FileRoutesById {
   '/item/$slug': typeof ItemSlugRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
+  '/stolen-alerts/off': typeof StolenAlertsOffRoute
   '/verified/$id': typeof VerifiedIdRoute
   '/verify/classic': typeof VerifyClassicRoute
   '/verify/pawnshops': typeof VerifyPawnshopsRoute
@@ -4263,6 +4272,7 @@ export interface FileRouteTypes {
     | '/item/$slug'
     | '/proof/$id'
     | '/shared/$shareCode'
+    | '/stolen-alerts/off'
     | '/verified/$id'
     | '/verify/classic'
     | '/verify/pawnshops'
@@ -4674,6 +4684,7 @@ export interface FileRouteTypes {
     | '/item/$slug'
     | '/proof/$id'
     | '/shared/$shareCode'
+    | '/stolen-alerts/off'
     | '/verified/$id'
     | '/verify/classic'
     | '/verify/pawnshops'
@@ -5088,6 +5099,7 @@ export interface FileRouteTypes {
     | '/item/$slug'
     | '/proof/$id'
     | '/shared/$shareCode'
+    | '/stolen-alerts/off'
     | '/verified/$id'
     | '/verify/classic'
     | '/verify/pawnshops'
@@ -5454,6 +5466,7 @@ export interface RootRouteChildren {
   ItemSlugRoute: typeof ItemSlugRoute
   ProofIdRoute: typeof ProofIdRoute
   SharedShareCodeRoute: typeof SharedShareCodeRoute
+  StolenAlertsOffRoute: typeof StolenAlertsOffRoute
   VerifiedIdRoute: typeof VerifiedIdRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   VerificationSharedTokenRoute: typeof VerificationSharedTokenRoute
@@ -8303,6 +8316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SharedShareCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stolen-alerts/off': {
+      id: '/stolen-alerts/off'
+      path: '/stolen-alerts/off'
+      fullPath: '/stolen-alerts/off'
+      preLoaderRoute: typeof StolenAlertsOffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verified/$id': {
       id: '/verified/$id'
       path: '/verified/$id'
@@ -8854,6 +8874,7 @@ const rootRouteChildren: RootRouteChildren = {
   ItemSlugRoute: ItemSlugRoute,
   ProofIdRoute: ProofIdRoute,
   SharedShareCodeRoute: SharedShareCodeRoute,
+  StolenAlertsOffRoute: StolenAlertsOffRoute,
   VerifiedIdRoute: VerifiedIdRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   VerificationSharedTokenRoute: VerificationSharedTokenRoute,

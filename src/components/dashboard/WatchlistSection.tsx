@@ -13,7 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { supabase } from '@/integrations/supabase/client';
 import { useUnifiedAuth } from '@/hooks/useUnifiedAuth';
 import { useToast } from '@/hooks/use-toast';
-import { Bell, Plus, Trash2, Eye, Loader2 } from 'lucide-react';
+import { Bell, Plus, Trash2, Eye, Loader2, Lock } from 'lucide-react';
+import { Link } from '@/lib/router-compat';
+import { useStolenAlertsAccess } from '@/hooks/useStolenAlertsAccess';
 
 interface WatchlistItem {
   id: string;
@@ -41,6 +43,7 @@ const ITEM_TYPES = [
 export const WatchlistSection = () => {
   const { user } = useUnifiedAuth();
   const { toast } = useToast();
+  const { allowed: alertsAllowed } = useStolenAlertsAccess();
   const [items, setItems] = useState<WatchlistItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [adding, setAdding] = useState(false);
@@ -184,26 +187,36 @@ export const WatchlistSection = () => {
           <div>
             <CardTitle className="flex items-center gap-2">
               <Eye className="w-5 h-5" />
-              Watchlist
+              Stolen alerts
             </CardTitle>
             <CardDescription>
-              Get notified if items you're watching are reported stolen
+              We re-check your saved items every morning for 30 days and email you if one is reported stolen
             </CardDescription>
           </div>
-          <Button 
+          {alertsAllowed && <Button 
             onClick={() => setShowAddForm(!showAddForm)}
             variant={showAddForm ? 'outline' : 'default'}
             size="sm"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Item
-          </Button>
+          </Button>}
         </div>
       </CardHeader>
 
       <CardContent className="space-y-4">
+        {!alertsAllowed && (
+          <div className="flex items-start gap-3 rounded-lg border p-4 bg-muted/50">
+            <Lock className="w-5 h-5 mt-0.5 shrink-0 text-muted-foreground" aria-hidden />
+            <div>
+              <p className="text-sm font-medium">Stolen alerts come with the monthly plan.</p>
+              <p className="text-sm text-muted-foreground mt-1">Subscribe and we'll keep an eye on the items you care about for you.</p>
+              <Button asChild size="sm" variant="secondary" className="mt-3"><Link to="/pricing">See plans</Link></Button>
+            </div>
+          </div>
+        )}
         {/* Add Form */}
-        {showAddForm && (
+        {showAddForm && alertsAllowed && (
           <form onSubmit={handleAddItem} className="p-4 border rounded-lg bg-muted/50 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -262,8 +275,8 @@ export const WatchlistSection = () => {
         {items.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
             <Bell className="w-8 h-8 mx-auto mb-2 opacity-50" />
-            <p>No items in your watchlist yet.</p>
-            <p className="text-sm">Add items and we'll re-check them every morning for 30 days, and email you if they're reported stolen.</p>
+            <p>No stolen alerts yet.</p>
+            <p className="text-sm">{alertsAllowed ? "Add an item, or tap \"Alert me if this is reported stolen\" after a check." : 'Your saved alerts will show here.'}</p>
           </div>
         ) : (
           <div className="space-y-3">
