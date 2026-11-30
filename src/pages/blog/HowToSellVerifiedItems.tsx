@@ -227,7 +227,7 @@ const HowToSellVerifiedItems = () => {
                 {
                   step: "2",
                   title: "Run a Verification",
-                  desc: "Sign in at safeorstolen.com/verify and enter the identifier. Your first check is free, no account needed.",
+                  desc: "Sign in at safeorstolen.com/verify and enter the identifier. Your first check is free when you sign up.",
                 },
                 {
                   step: "3",
@@ -334,7 +334,7 @@ const HowToSellVerifiedItems = () => {
                 <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-1" />{" "}
                 <span>
                   <strong className="text-foreground">$4.99 for 1 check</strong> — Pay
-                  per verification with a free account.
+                  per verification when you sign up.
                 </span>
               </li>
               <li className="flex items-start gap-2 text-muted-foreground">

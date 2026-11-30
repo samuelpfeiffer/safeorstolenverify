@@ -44,7 +44,7 @@ const IMEICheckerAppDownload = () => {
   const faqs = [
     {
       question: "Is there an app to check if a phone is stolen?",
-      answer: "Yes. SafeOrStolen is a free web app you install from your phone's browser at safeorstolen.com/app, not from the App Store or Google Play. Enter or scan a phone's IMEI and it shows the make and model, then searches SafeOrStolen theft reports and public web listings for that IMEI. You get 1 free check, no account needed."
+      answer: "Yes. SafeOrStolen is a free web app you install from your phone's browser at safeorstolen.com/app, not from the App Store or Google Play. Enter or scan a phone's IMEI and it shows the make and model, then searches SafeOrStolen theft reports and public web listings for that IMEI. You get 1 free check when you sign up."
     },
     {
       question: "How do I install the SafeOrStolen IMEI checker app?",

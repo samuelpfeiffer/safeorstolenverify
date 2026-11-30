@@ -101,7 +101,7 @@ const WashingtonDCLicensePlateLookup = () => {
  </h1>
  <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
  Enter a DC plate to see in a few seconds whether it shows up in SafeOrStolen theft reports
-. 1 free check, no account needed.
+. 1 free check when you sign up.
  </p>
 
  {/* Search Form */}

@@ -30,7 +30,7 @@ const NewYorkLicensePlateLookupPage = () => {
  "Check a New York plate for SafeOrStolen theft reports",
  "No owner names or personal details shown",
  "Results in a few seconds, saved to your account with the date",
- "1 free check, no account needed, then $4.99 for 1 check or $10 a month unlimited"
+ "1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited"
  ],
  process: [
  "Write down the plate from the front and back of the car and make sure they match",

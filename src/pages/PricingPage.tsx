@@ -24,7 +24,7 @@ const FAQS = [
  { q: 'What does unlimited mean?', a: 'The $10 monthly plan includes unlimited standard item checks and certificates. Phone carrier blacklist searches are limited to 20 per month. The plan renews monthly; cancel anytime.' },
  { q: 'When is monthly better value?', a: 'Three separate paid checks cost $14.97. If you need three or more checks in a month, the $10 monthly plan costs less, before applicable tax.' },
  { q: 'What happens to checks I already purchased?', a: 'Existing two-check packs keep their original allowance. Existing subscriptions keep their current billing terms. The $4.99 price applies to new one-check purchases.' },
- { q: 'Do I need an account?', a: 'No account is required for your first free check or a one-time purchase. Use the same browser to access a guest purchase. A signed-in account saves your history across devices.' },
+ { q: 'Do I need an account?', a: 'Yes, a free account. Sign up with Google or email in a few seconds and your first check is free. Every check you run is saved to your dashboard, and you stay signed in on your device.' },
  { q: 'Can I cancel or request a refund?', a: 'Cancel monthly billing from your account. Access continues until the end of the paid period. For the monthly plan’s 30-day refund, contact safeorstolenmail@gmail.com. One-time checks do not renew.' },
 ];
 

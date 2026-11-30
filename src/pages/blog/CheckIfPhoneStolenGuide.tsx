@@ -105,7 +105,7 @@ const CheckIfPhoneStolenGuide = () => {
 
         <div className="bg-card border border-border rounded-2xl p-6 mb-10 text-center">
           <p className="text-foreground font-bold text-lg mb-3">Got an IMEI number? Check it now.</p>
-          <p className="text-muted-foreground mb-4">1 free check, no account needed. Results in a few seconds.</p>
+          <p className="text-muted-foreground mb-4">1 free check when you sign up. Results in a few seconds.</p>
           <Link to="/verify" className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-bold px-8 py-3 rounded-xl hover:bg-primary/90 transition-all">
             Check an IMEI →
           </Link>
@@ -196,7 +196,7 @@ const CheckIfPhoneStolenGuide = () => {
 
           <div className="bg-primary/10 border border-primary/30 rounded-2xl p-8 text-center mt-12">
             <h2 className="text-2xl font-black text-foreground mb-3">Check a phone in a few seconds</h2>
-            <p className="text-muted-foreground mb-6">1 free check, no account needed, then $4.99 for 1 check or $10 a month unlimited.</p>
+            <p className="text-muted-foreground mb-6">1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/verify" className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-bold px-8 py-4 rounded-xl hover:bg-primary/90 transition-all">
                 Check an IMEI →

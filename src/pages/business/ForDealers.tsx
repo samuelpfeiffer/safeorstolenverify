@@ -40,7 +40,7 @@ const FAQS = [
   {
     question: 'What does it cost a dealership?',
     answer:
-      "The same as anyone else. 1 free check, no account needed, then $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime, with a 30-day refund on the monthly plan. There are no per-rooftop plans or overage fees. If you need something different for several stores, email safeorstolenmail@gmail.com.",
+      "The same as anyone else. 1 free check when you sign up, then $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime, with a 30-day refund on the monthly plan. There are no per-rooftop plans or overage fees. If you need something different for several stores, email safeorstolenmail@gmail.com.",
   },
   {
     question: 'Can we give a buyer proof that we checked the car?',

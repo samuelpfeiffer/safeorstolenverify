@@ -92,7 +92,7 @@ const FAQS = [
   },
   {
     q: 'How do I check if a car is stolen for free?',
-    a: "Enter the VIN at SafeOrStolen (safeorstolen.com). The first check is free, with no account needed: it decodes the VIN, lists open recalls, and checks SafeOrStolen's own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, for a car from any state. You can also call your local police non-emergency line with the VIN and plate.",
+    a: "Enter the VIN at SafeOrStolen (safeorstolen.com). The first check is free when you sign up: it decodes the VIN, lists open recalls, and checks SafeOrStolen's own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, for a car from any state. You can also call your local police non-emergency line with the VIN and plate.",
   },
   {
     q: 'Where is the VIN on a car?',

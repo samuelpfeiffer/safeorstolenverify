@@ -159,7 +159,7 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  
  <h2>Frequently Asked Questions</h2>
  <h3>How much does the {stateData.name} license plate lookup cost?</h3>
- <p>1 free check, no account needed, then $4.99 for 1 check or $10 a month for unlimited checks.</p>
+ <p>1 free check when you sign up, then $4.99 for 1 check or $10 a month for unlimited checks.</p>
  <h3>Can I check if a car is stolen in {stateData.majorCities[0]} using the license plate?</h3>
  <p>Yes. The plate lookup works the same in {stateData.majorCities.join(', ')} and anywhere else in {stateData.name}.</p>
  <h3>What is the most accurate license plate search in {stateData.name}?</h3>
@@ -418,7 +418,7 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  How much does the {stateData.name} license plate lookup cost?
  </AccordionTrigger>
  <AccordionContent className="text-muted-foreground">
- You get 1 free check, no account needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks.
+ You get 1 free check when you sign up. After that it's $4.99 for 1 check or $10 a month for unlimited checks.
  Each {stateData.abbrev} plate check searches SafeOrStolen theft reports{isArizona ? ', plus Arizona, Alaska and Chicago police stolen-vehicle records' : ''}.
  </AccordionContent>
  </AccordionItem>

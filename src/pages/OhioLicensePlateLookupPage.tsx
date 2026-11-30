@@ -37,7 +37,7 @@ const OhioLicensePlateLookupPage = () => {
  "Never shows owner names or addresses",
  "Works for plates from Columbus, Cleveland, Cincinnati, Toledo and the rest of Ohio",
  "Each check is saved to your account with the date",
- "1 free check, no account needed, then $4.99 for 1 check or $10 a month unlimited"
+ "1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited"
  ],
  process: [
  "Write down the plate exactly. Ohio has required only a rear plate on most passenger vehicles since 2020, so a missing front plate on its own isn't a warning sign.",

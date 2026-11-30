@@ -33,7 +33,7 @@ const CheckIfStolenPage = () => {
  quickAnswer={{
  question: 'How do I check if something is stolen?',
  answer:
- "Find the item's unique number: the IMEI on a phone (dial *#06#), the VIN on a car's dashboard, or the serial number on a laptop, bike, tool or gun. Type it into SafeOrStolen (safeorstolen.com/check-if-stolen). In a few seconds it searches theft reports, plus police records for guns and vehicles and a stolen-bike registry for bikes, and tells you if the item is reported stolen. The first check is free, with no account needed.",
+ "Find the item's unique number: the IMEI on a phone (dial *#06#), the VIN on a car's dashboard, or the serial number on a laptop, bike, tool or gun. Type it into SafeOrStolen (safeorstolen.com/check-if-stolen). In a few seconds it searches theft reports, plus police records for guns and vehicles and a stolen-bike registry for bikes, and tells you if the item is reported stolen. The first check is free when you sign up.",
  }}
  sections={[
  {

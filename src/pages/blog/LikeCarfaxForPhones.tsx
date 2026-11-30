@@ -329,7 +329,7 @@ const LikeCarfaxForPhones = () => {
             <div className="bg-gradient-to-r from-primary/10 to-accent/10 p-8 rounded-lg my-8">
               <h3 className="text-2xl font-bold mb-4 text-center">Check a Phone Now</h3>
               <p className="text-center text-muted-foreground mb-6">
-                1 free check, no account needed. No credit card.
+                1 free check when you sign up. No credit card.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg">

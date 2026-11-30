@@ -41,7 +41,7 @@ const VsFastBound = () => {
   const comparisonData = [
     { feature: 'Stolen-gun serial number check', safeorstolen: true, competitor: false },
     { feature: 'Open to anyone, no license needed', safeorstolen: true, competitor: false },
-    { feature: '1 free check, no account needed', safeorstolen: true, competitor: false },
+    { feature: '1 free check when you sign up', safeorstolen: true, competitor: false },
     { feature: 'Phone IMEI Check', safeorstolen: true, competitor: false },
     { feature: 'Vehicle VIN Check', safeorstolen: true, competitor: false },
     { feature: 'Bicycle Check', safeorstolen: true, competitor: false },
@@ -270,7 +270,7 @@ const VsFastBound = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  FastBound is designed for licensed firearms businesses that must keep ATF records, so it doesn't help an individual buyer check a gun. SafeOrStolen is open to anyone with a free account.
+                  FastBound is designed for licensed firearms businesses that must keep ATF records, so it doesn't help an individual buyer check a gun. SafeOrStolen is open to anyone when you sign up.
                 </p>
               </CardContent>
             </Card>

@@ -36,6 +36,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { requestVerification } from '@/lib/verification/verifyClient';
 import { toCanonicalItemType } from '@/lib/itemType';
 import { useAuth } from '@/lib/auth';
+import { REQUIRE_ACCOUNT_FOR_CHECKS, ACCOUNT_PROMPT_TEXT } from '@/lib/checkAccess';
 import { toast } from 'sonner';
 import { useVoiceSearch } from '@/hooks/useVoiceSearch';
 import { useVerifyGate, getOrCreateFingerprint } from '@/hooks/useVerifyGate';
@@ -203,6 +204,12 @@ const VerifyChatPage: React.FC = () => {
 
  const startBulk = useCallback((rows: BulkRow[], label: string) => {
  addMessage({ role: 'user', content: label });
+ // Nov 30 2026: bulk checks need a free account too (see src/lib/checkAccess.ts).
+ if (REQUIRE_ACCOUNT_FOR_CHECKS && !user) {
+ setPendingIdentifier('');
+ addMessage({ role: 'assistant', content: ACCOUNT_PROMPT_TEXT });
+ return;
+ }
  if (rows.length > MAX_ROWS) {
  addMessage({ role: 'assistant', content: `That list has ${rows.length} items. I can check up to ${MAX_ROWS} at a time, so split it into smaller lists and send them one by one.` });
  return;
@@ -212,7 +219,7 @@ const VerifyChatPage: React.FC = () => {
  content: `Checking ${rows.length} items. Results appear below as each one finishes, and you can download them all as a spreadsheet when it's done.`,
  bulk: { rows },
  });
- }, [addMessage]);
+ }, [addMessage, user]);
 
  const handleFile = useCallback((file: File) => {
  // Nov 3 2026: bulk checking lives here now. A CSV or text list runs as a bulk check in the chat.
@@ -338,8 +345,7 @@ const VerifyChatPage: React.FC = () => {
       }
       updateMessage(assistantId, {
         loading: false,
-        content:
-          "**Create a free account to run this check.** It takes a few seconds — sign up with Google or email below and I'll pick up right where we left off. You get 1 free check, no account needed.",
+        content: ACCOUNT_PROMPT_TEXT,
       });
     },
     [savePendingVerification, updateMessage],
@@ -348,8 +354,13 @@ const VerifyChatPage: React.FC = () => {
 
   const runVerification = useCallback(
  async (assistantId: string, identifier: string) => {
- // No account needed for the 1 free check (Sept 30 2026). The server enforces
- // the limit; signed-out visitors are asked to sign up once it's used.
+ // Nov 30 2026 (owner, Nov 10): a free account comes first, so every check saves to the
+ // person's dashboard. One switch turns this off: REQUIRE_ACCOUNT_FOR_CHECKS in src/lib/checkAccess.ts.
+ // The server still enforces the 1 free check either way.
+ if (REQUIRE_ACCOUNT_FOR_CHECKS && !user) {
+ requireAccount(assistantId, identifier);
+ return;
+ }
  try {
  const { data: detect, error: detectErr } = await supabase.functions.invoke(
  'ai-detect-identifier',
@@ -396,7 +407,7 @@ const VerifyChatPage: React.FC = () => {
          if (!allowed) {
            updateMessage(assistantId, {
              loading: false,
-             content: `Your free check is used. Pick an option below to run this check. No account needed.`,
+             content: `Your free check is used. Pick an option below to run this check.`,
              payOffer: { identifier: cleanedIdentifier, itemType },
            });
            return;
@@ -416,7 +427,7 @@ const VerifyChatPage: React.FC = () => {
            savePendingCheck(cleanedIdentifier, itemType);
            updateMessage(assistantId, {
              loading: false,
-             content: `Your free check is used. Pick an option below to run this check. No account needed.`,
+             content: `Your free check is used. Pick an option below to run this check.`,
              payOffer: { identifier: cleanedIdentifier, itemType },
            });
            return;
@@ -730,7 +741,7 @@ const VerifyChatPage: React.FC = () => {
  <p><strong>Check if an item is stolen with SafeOrStolen</strong></p>
  <p>Type or paste a phone's IMEI, a car's VIN, a license plate, a gun's serial number, a bike's frame serial, any other serial number, or a marketplace listing link. In a few seconds SafeOrStolen shows whether it is reported stolen, a possible match, or not found in the records searched, with every source listed.</p>
  <p>Every check searches SafeOrStolen's own theft reports. Guns are also checked against more than 220,000 police stolen-gun reports from 33 states and Washington, DC and live Ohio law-enforcement records; bikes against a national stolen-bicycle registry; phones by IMEI to confirm the make and model, with paid checks also searching the lost and stolen phone blacklist; and Arizona plates and VINs against Arizona, Alaska and Chicago police stolen-vehicle records.</p>
- <p>Your first check is free with no account needed. After that, $4.99 buys 1 check, or $10 a month for unlimited checks.</p>
+ <p>Create a free account and your first check is free. After that, $4.99 buys 1 check, or $10 a month for unlimited checks. Every check is saved to your dashboard.</p>
  </div>
  </noscript>
 
@@ -1056,7 +1067,9 @@ const VerifyChatPage: React.FC = () => {
 
  {!user && (
  <p className="text-xs text-muted-foreground text-center mt-2">
- Your first check is free. No sign-up needed.
+ {REQUIRE_ACCOUNT_FOR_CHECKS
+ ? 'Sign up free and your first check is free. Every check saves to your dashboard.'
+ : 'Your first check is free. No sign-up needed.'}
  </p>
  )}
  {showWelcome && (

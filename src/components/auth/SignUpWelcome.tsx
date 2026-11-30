@@ -22,7 +22,7 @@ export const SignUpWelcome = ({ onContinue, isLoading = false }: SignUpWelcomePr
     {
       icon: Shield,
       title: "Run Your Free Check",
-      description: "Your first check is free, no account needed. Enter any serial number, IMEI or VIN to use them, no credit card needed.",
+      description: "Your first check is free. Enter any serial number, IMEI or VIN and the result saves to your dashboard. No credit card needed.",
       action: "See Plans",
       onClick: () => navigate('/pricing')
     },

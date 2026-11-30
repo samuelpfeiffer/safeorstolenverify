@@ -68,7 +68,7 @@ const WashingtonLicensePlateLookupPage = () => {
  "Follow up with a VIN check: year, make, model and open recalls",
  "Every source searched is listed in the result",
  "Each check saved to your account with the date",
- "1 free check, no account needed, then $4.99 for 1 check or $10 a month"
+ "1 free check when you sign up, then $4.99 for 1 check or $10 a month"
  ],
  process: [
  "Write down the plate from both the front and the rear of the car",

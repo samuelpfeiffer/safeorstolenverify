@@ -165,7 +165,7 @@ export default function RealTimeVerificationPage() {
 
  <div className="mt-12 rounded-xl border border-border bg-muted/30 p-6 text-center">
  <h2 className="text-2xl font-bold mb-2">Check a number now</h2>
- <p className="text-muted-foreground mb-4">1 free check, no account needed. No credit card.</p>
+ <p className="text-muted-foreground mb-4">1 free check when you sign up. No credit card.</p>
  <Button size="lg" asChild>
  <Link to="/verify">
  Check an item <ArrowRight className="ml-2 h-4 w-4" />

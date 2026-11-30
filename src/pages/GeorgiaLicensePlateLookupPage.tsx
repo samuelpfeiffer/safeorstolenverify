@@ -41,7 +41,7 @@ const GeorgiaLicensePlateLookupPage = () => {
           "Results in a few seconds, saved to your account with the date",
           "Never shows owner names or other private DMV information",
           "Reminds you to match the plate, VIN and title",
-          "1 free check, no account needed, then $4.99 for 1 check or $10 a month unlimited"
+          "1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited"
         ],
 
         process: [
