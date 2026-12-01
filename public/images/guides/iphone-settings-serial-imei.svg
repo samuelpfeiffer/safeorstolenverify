@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="t d">
+  <title id="t">Where to find the serial number and IMEI in iPhone Settings</title>
+  <desc id="d">Illustration by SafeOrStolen. On an iPhone, open Settings, tap General, then tap About. The serial number is in the list, and the IMEI is further down. Touch and hold a number to copy it.</desc>
+  <rect width="800" height="480" fill="#ffffff"/>
+  <text x="400" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111827">iPhone serial number and IMEI in Settings</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111827">
+    <rect x="30" y="80" width="140" height="56" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/><text x="100" y="114" text-anchor="middle">Settings</text>
+    <rect x="205" y="80" width="140" height="56" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/><text x="275" y="114" text-anchor="middle">General</text>
+    <rect x="380" y="80" width="140" height="56" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="3"/><text x="450" y="114" text-anchor="middle">About</text>
+  </g>
+  <g stroke="#1f2937" stroke-width="3" fill="none"><path d="M172 108 L201 108 M191 100 L201 108 L191 116"/><path d="M347 108 L376 108 M366 100 L376 108 L366 116"/></g>
+  <!-- phone -->
+  <g transform="translate(560,60)">
+    <rect width="200" height="400" rx="34" fill="#1f2937"/>
+    <rect x="12" y="14" width="176" height="372" rx="24" fill="#f9fafb"/>
+    <rect x="70" y="22" width="60" height="16" rx="8" fill="#1f2937"/>
+    <text x="100" y="66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111827">About</text>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">
+      <rect x="24" y="92" width="110" height="10" rx="5" fill="#e5e7eb"/><rect x="24" y="120" width="90" height="10" rx="5" fill="#e5e7eb"/>
+      <rect x="18" y="142" width="164" height="30" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+      <text x="26" y="162" font-weight="700" fill="#111827">Serial Number</text>
+      <rect x="24" y="188" width="100" height="10" rx="5" fill="#e5e7eb"/><rect x="24" y="216" width="80" height="10" rx="5" fill="#e5e7eb"/>
+      <text x="100" y="256" text-anchor="middle" fill="#9ca3af">scroll down</text>
+      <path d="M100 262 L100 278 M93 271 L100 278 L107 271" stroke="#9ca3af" stroke-width="2" fill="none"/>
+      <text x="24" y="304">EID</text>
+      <rect x="18" y="314" width="164" height="30" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+      <text x="26" y="334" font-weight="700" fill="#111827">IMEI</text>
+      <text x="24" y="368">ICCID</text>
+    </g>
+  </g>
+  <g transform="translate(40,180)" font-family="Arial, Helvetica, sans-serif">
+    <text x="0" y="0" font-size="17" font-weight="700" fill="#111827">1. Open Settings and tap General.</text>
+    <text x="0" y="36" font-size="17" font-weight="700" fill="#111827">2. Tap About.</text>
+    <text x="0" y="72" font-size="17" font-weight="700" fill="#111827">3. Read the Serial Number.</text>
+    <text x="0" y="108" font-size="17" font-weight="700" fill="#111827">4. Scroll down for the IMEI.</text>
+    <text x="0" y="150" font-size="15" fill="#374151">Touch and hold a number to copy it,</text>
+    <text x="0" y="172" font-size="15" fill="#374151">then paste it into a SafeOrStolen check.</text>
+  </g>
+  <text x="20" y="470" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">Illustration by SafeOrStolen, not to scale</text>
+</svg>
