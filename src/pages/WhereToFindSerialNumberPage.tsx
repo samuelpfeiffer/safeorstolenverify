@@ -7,7 +7,7 @@ import { Link } from '@/lib/router-compat';
  * spots; each row links to the right SafeOrStolen check.
  */
 
-type Row = { item: string; id: string; where: string; check: string; checkLabel: string };
+type Row = { item: string; id: string; where: string; check: string; checkLabel: string; guide?: string; guideLabel?: string };
 
 const ROWS: { group: string; rows: Row[] }[] = [
   {
@@ -22,8 +22,8 @@ const ROWS: { group: string; rows: Row[] }[] = [
   {
     group: 'Game consoles, TVs and electronics',
     rows: [
-      { item: 'PlayStation 5', id: 'Serial number', where: 'The sticker on the back or bottom of the console, and Settings → System → System Software → Console Information.', check: '/check-ps5', checkLabel: 'Check a PS5' },
-      { item: 'Xbox Series X|S', id: 'Serial number', where: 'The sticker on the back of the console near the ports, and Settings → System → Console info.', check: '/check-xbox', checkLabel: 'Check an Xbox' },
+      { item: 'PlayStation 5', id: 'Serial number', where: 'The label on the bottom of the console when it stands upright (take the base off first), and Settings → System → System Software → Console Information.', check: '/check-ps5', checkLabel: 'Check a PS5', guide: '/where-is-the-serial-number-on-ps5', guideLabel: 'PS5 serial number diagrams' },
+      { item: 'Xbox Series X|S', id: 'Serial number', where: 'The sticker on the back of the console, and Profile & system → Settings → System → Console info (the serial is first in the list). Xbox One: the sticker is on the bottom.', check: '/check-xbox', checkLabel: 'Check an Xbox', guide: '/where-is-the-serial-number-on-xbox', guideLabel: 'Xbox serial number diagrams' },
       { item: 'Nintendo Switch', id: 'Serial number', where: 'A white sticker on the console (bottom edge on the original Switch and Switch Lite, under the stand on the Switch OLED and Switch 2), and System Settings → System → Serial Information.', check: '/nintendo-switch-serial-number-check', checkLabel: 'Check a Switch' },
       { item: 'Meta Quest headset', id: 'Serial number', where: 'Inside the left headset arm (pivot the arm up and away from the headset). The number on the box is different.', check: '/meta-quest-serial-number-check', checkLabel: 'Check a Quest' },
       { item: 'AirPods', id: 'Serial number', where: 'The underside of the charging case lid, and Settings on a paired iPhone. On AirPods Max, under the left ear cushion.', check: '/airpods-serial-number-check', checkLabel: 'Check AirPods' },
@@ -120,6 +120,9 @@ export default function WhereToFindSerialNumberPage() {
                   <div className="space-y-1">
                     <p className="text-sm">{r.where}</p>
                     <Link to={r.check} className="text-sm text-primary hover:underline">{r.checkLabel} →</Link>
+                    {r.guide && (
+                      <Link to={r.guide} className="text-sm text-primary hover:underline ml-4">{r.guideLabel} →</Link>
+                    )}
                   </div>
                 </div>
               ))}

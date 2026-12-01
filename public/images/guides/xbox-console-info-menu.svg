@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-labelledby="t d">
+  <title id="t">How to see the Xbox serial number on screen</title>
+  <desc id="d">Illustration by SafeOrStolen. Press the Xbox button, then go to Profile and system, Settings, System, Console info. The serial number is first in the list. The console ID is second and is a different number.</desc>
+  <rect width="800" height="380" fill="#ffffff"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111827">Xbox serial number on screen</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">
+    <rect x="20" y="78" width="160" height="56" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/><text x="100" y="111" text-anchor="middle">Profile &amp; system</text>
+    <rect x="220" y="78" width="140" height="56" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/><text x="290" y="111" text-anchor="middle">Settings</text>
+    <rect x="400" y="78" width="140" height="56" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/><text x="470" y="111" text-anchor="middle">System</text>
+    <rect x="580" y="78" width="190" height="56" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="3"/><text x="675" y="111" text-anchor="middle">Console info</text>
+  </g>
+  <g stroke="#1f2937" stroke-width="3" fill="none"><path d="M182 106 L216 106 M206 98 L216 106 L206 114"/><path d="M362 106 L396 106 M386 98 L396 106 L386 114"/><path d="M542 106 L576 106 M566 98 L576 106 L566 114"/></g>
+  <g transform="translate(150,165)">
+    <rect width="500" height="160" rx="12" fill="#111827"/>
+    <text x="24" y="36" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#9ca3af">Console info</text>
+    <rect x="16" y="52" width="468" height="44" rx="8" fill="#1f2937" stroke="#f97316" stroke-width="2"/>
+    <text x="32" y="80" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ffffff">1. Serial number</text>
+    <text x="468" y="80" text-anchor="end" font-family="Courier New, monospace" font-size="16" fill="#fdba74">use this one</text>
+    <rect x="16" y="104" width="468" height="44" rx="8" fill="#1f2937"/>
+    <text x="32" y="132" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#9ca3af">2. Console ID</text>
+    <text x="468" y="132" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#9ca3af">a different number</text>
+  </g>
+  <text x="400" y="358" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#4b5563">Press the Xbox button to open the guide first. Match this serial to the sticker on the console.</text>
+  <text x="790" y="374" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#6b7280">Illustration by SafeOrStolen</text>
+</svg>

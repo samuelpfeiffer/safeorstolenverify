@@ -67,6 +67,8 @@ const SitemapPage = () => {
  { to: "/check-gaming-console-stolen", label: "Gaming Console Check" },
  { to: "/check-xbox", label: "Xbox Serial Number Lookup" },
  { to: "/nintendo-switch-serial-number-check", label: "Nintendo Switch Serial Number Check" },
+ { to: "/where-is-the-serial-number-on-ps5", label: "Where Is the Serial Number on a PS5?" },
+ { to: "/where-is-the-serial-number-on-xbox", label: "Where Is the Serial Number on an Xbox?" },
  { to: "/airpods-serial-number-check", label: "AirPods Serial Number Check" },
  { to: "/meta-quest-serial-number-check", label: "Meta Quest Serial Number Check" },
  { to: "/check-watch-stolen", label: "Watch Serial Check" },
