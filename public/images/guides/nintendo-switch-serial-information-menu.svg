@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-labelledby="t d">
+  <title id="t">How to see the Nintendo Switch serial number on screen</title>
+  <desc id="d">Illustration by SafeOrStolen. From the HOME Menu, open System Settings, then System, then Serial Information. The console's serial number is at the top of the list.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111827">Nintendo Switch serial number on screen</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111827">
+    <rect x="30" y="80" width="150" height="56" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/><text x="105" y="114" text-anchor="middle">HOME Menu</text>
+    <rect x="220" y="80" width="170" height="56" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/><text x="305" y="114" text-anchor="middle">System Settings</text>
+    <rect x="430" y="80" width="140" height="56" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/><text x="500" y="114" text-anchor="middle">System</text>
+    <rect x="610" y="80" width="160" height="56" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="3"/><text x="690" y="104" text-anchor="middle">Serial</text><text x="690" y="124" text-anchor="middle">Information</text>
+  </g>
+  <g stroke="#1f2937" stroke-width="3" fill="none"><path d="M182 108 L216 108 M206 100 L216 108 L206 116"/><path d="M392 108 L426 108 M416 100 L426 108 L416 116"/><path d="M572 108 L606 108 M596 100 L606 108 L596 116"/></g>
+  <g transform="translate(170,175)">
+    <rect width="460" height="130" rx="12" fill="#111827"/>
+    <text x="24" y="38" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#9ca3af">Serial Information</text>
+    <rect x="16" y="56" width="428" height="50" rx="8" fill="#1f2937" stroke="#f97316" stroke-width="2"/>
+    <text x="32" y="87" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#ffffff">Top of the list</text>
+    <text x="428" y="87" text-anchor="end" font-family="Courier New, monospace" font-size="17" fill="#fdba74">XXXXXXXXXXXXXX</text>
+  </g>
+  <text x="400" y="335" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#4b5563">The console's serial number is at the top of the list. It should match the sticker.</text>
+  <text x="790" y="352" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">Illustration by SafeOrStolen</text>
+</svg>

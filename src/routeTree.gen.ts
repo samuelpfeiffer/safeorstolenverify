@@ -328,6 +328,8 @@ import { Route as WhatToDoIfYourBikeIsStolenRouteImport } from './routes/what-to
 import { Route as WhatToDoIfYourCarIsStolenRouteImport } from './routes/what-to-do-if-your-car-is-stolen'
 import { Route as WhatToDoIfYourGunIsStolenRouteImport } from './routes/what-to-do-if-your-gun-is-stolen'
 import { Route as WhatToDoIfYourPhoneIsStolenRouteImport } from './routes/what-to-do-if-your-phone-is-stolen'
+import { Route as WhereIsTheSerialNumberOnIphoneRouteImport } from './routes/where-is-the-serial-number-on-iphone'
+import { Route as WhereIsTheSerialNumberOnNintendoSwitchRouteImport } from './routes/where-is-the-serial-number-on-nintendo-switch'
 import { Route as WhereIsTheSerialNumberOnPs5RouteImport } from './routes/where-is-the-serial-number-on-ps5'
 import { Route as WhereIsTheSerialNumberOnXboxRouteImport } from './routes/where-is-the-serial-number-on-xbox'
 import { Route as WhereToFindSerialNumberRouteImport } from './routes/where-to-find-serial-number'
@@ -2104,6 +2106,18 @@ const WhatToDoIfYourPhoneIsStolenRoute =
     path: '/what-to-do-if-your-phone-is-stolen',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WhereIsTheSerialNumberOnIphoneRoute =
+  WhereIsTheSerialNumberOnIphoneRouteImport.update({
+    id: '/where-is-the-serial-number-on-iphone',
+    path: '/where-is-the-serial-number-on-iphone',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhereIsTheSerialNumberOnNintendoSwitchRoute =
+  WhereIsTheSerialNumberOnNintendoSwitchRouteImport.update({
+    id: '/where-is-the-serial-number-on-nintendo-switch',
+    path: '/where-is-the-serial-number-on-nintendo-switch',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WhereIsTheSerialNumberOnPs5Route =
   WhereIsTheSerialNumberOnPs5RouteImport.update({
     id: '/where-is-the-serial-number-on-ps5',
@@ -2989,6 +3003,8 @@ export interface FileRoutesByFullPath {
   '/what-to-do-if-your-car-is-stolen': typeof WhatToDoIfYourCarIsStolenRoute
   '/what-to-do-if-your-gun-is-stolen': typeof WhatToDoIfYourGunIsStolenRoute
   '/what-to-do-if-your-phone-is-stolen': typeof WhatToDoIfYourPhoneIsStolenRoute
+  '/where-is-the-serial-number-on-iphone': typeof WhereIsTheSerialNumberOnIphoneRoute
+  '/where-is-the-serial-number-on-nintendo-switch': typeof WhereIsTheSerialNumberOnNintendoSwitchRoute
   '/where-is-the-serial-number-on-ps5': typeof WhereIsTheSerialNumberOnPs5Route
   '/where-is-the-serial-number-on-xbox': typeof WhereIsTheSerialNumberOnXboxRoute
   '/where-to-find-serial-number': typeof WhereToFindSerialNumberRoute
@@ -3408,6 +3424,8 @@ export interface FileRoutesByTo {
   '/what-to-do-if-your-car-is-stolen': typeof WhatToDoIfYourCarIsStolenRoute
   '/what-to-do-if-your-gun-is-stolen': typeof WhatToDoIfYourGunIsStolenRoute
   '/what-to-do-if-your-phone-is-stolen': typeof WhatToDoIfYourPhoneIsStolenRoute
+  '/where-is-the-serial-number-on-iphone': typeof WhereIsTheSerialNumberOnIphoneRoute
+  '/where-is-the-serial-number-on-nintendo-switch': typeof WhereIsTheSerialNumberOnNintendoSwitchRoute
   '/where-is-the-serial-number-on-ps5': typeof WhereIsTheSerialNumberOnPs5Route
   '/where-is-the-serial-number-on-xbox': typeof WhereIsTheSerialNumberOnXboxRoute
   '/where-to-find-serial-number': typeof WhereToFindSerialNumberRoute
@@ -3831,6 +3849,8 @@ export interface FileRoutesById {
   '/what-to-do-if-your-car-is-stolen': typeof WhatToDoIfYourCarIsStolenRoute
   '/what-to-do-if-your-gun-is-stolen': typeof WhatToDoIfYourGunIsStolenRoute
   '/what-to-do-if-your-phone-is-stolen': typeof WhatToDoIfYourPhoneIsStolenRoute
+  '/where-is-the-serial-number-on-iphone': typeof WhereIsTheSerialNumberOnIphoneRoute
+  '/where-is-the-serial-number-on-nintendo-switch': typeof WhereIsTheSerialNumberOnNintendoSwitchRoute
   '/where-is-the-serial-number-on-ps5': typeof WhereIsTheSerialNumberOnPs5Route
   '/where-is-the-serial-number-on-xbox': typeof WhereIsTheSerialNumberOnXboxRoute
   '/where-to-find-serial-number': typeof WhereToFindSerialNumberRoute
@@ -4255,6 +4275,8 @@ export interface FileRouteTypes {
     | '/what-to-do-if-your-car-is-stolen'
     | '/what-to-do-if-your-gun-is-stolen'
     | '/what-to-do-if-your-phone-is-stolen'
+    | '/where-is-the-serial-number-on-iphone'
+    | '/where-is-the-serial-number-on-nintendo-switch'
     | '/where-is-the-serial-number-on-ps5'
     | '/where-is-the-serial-number-on-xbox'
     | '/where-to-find-serial-number'
@@ -4674,6 +4696,8 @@ export interface FileRouteTypes {
     | '/what-to-do-if-your-car-is-stolen'
     | '/what-to-do-if-your-gun-is-stolen'
     | '/what-to-do-if-your-phone-is-stolen'
+    | '/where-is-the-serial-number-on-iphone'
+    | '/where-is-the-serial-number-on-nintendo-switch'
     | '/where-is-the-serial-number-on-ps5'
     | '/where-is-the-serial-number-on-xbox'
     | '/where-to-find-serial-number'
@@ -5096,6 +5120,8 @@ export interface FileRouteTypes {
     | '/what-to-do-if-your-car-is-stolen'
     | '/what-to-do-if-your-gun-is-stolen'
     | '/what-to-do-if-your-phone-is-stolen'
+    | '/where-is-the-serial-number-on-iphone'
+    | '/where-is-the-serial-number-on-nintendo-switch'
     | '/where-is-the-serial-number-on-ps5'
     | '/where-is-the-serial-number-on-xbox'
     | '/where-to-find-serial-number'
@@ -5519,6 +5545,8 @@ export interface RootRouteChildren {
   WhatToDoIfYourCarIsStolenRoute: typeof WhatToDoIfYourCarIsStolenRoute
   WhatToDoIfYourGunIsStolenRoute: typeof WhatToDoIfYourGunIsStolenRoute
   WhatToDoIfYourPhoneIsStolenRoute: typeof WhatToDoIfYourPhoneIsStolenRoute
+  WhereIsTheSerialNumberOnIphoneRoute: typeof WhereIsTheSerialNumberOnIphoneRoute
+  WhereIsTheSerialNumberOnNintendoSwitchRoute: typeof WhereIsTheSerialNumberOnNintendoSwitchRoute
   WhereIsTheSerialNumberOnPs5Route: typeof WhereIsTheSerialNumberOnPs5Route
   WhereIsTheSerialNumberOnXboxRoute: typeof WhereIsTheSerialNumberOnXboxRoute
   WhereToFindSerialNumberRoute: typeof WhereToFindSerialNumberRoute
@@ -7803,6 +7831,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatToDoIfYourPhoneIsStolenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/where-is-the-serial-number-on-iphone': {
+      id: '/where-is-the-serial-number-on-iphone'
+      path: '/where-is-the-serial-number-on-iphone'
+      fullPath: '/where-is-the-serial-number-on-iphone'
+      preLoaderRoute: typeof WhereIsTheSerialNumberOnIphoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/where-is-the-serial-number-on-nintendo-switch': {
+      id: '/where-is-the-serial-number-on-nintendo-switch'
+      path: '/where-is-the-serial-number-on-nintendo-switch'
+      fullPath: '/where-is-the-serial-number-on-nintendo-switch'
+      preLoaderRoute: typeof WhereIsTheSerialNumberOnNintendoSwitchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/where-is-the-serial-number-on-ps5': {
       id: '/where-is-the-serial-number-on-ps5'
       path: '/where-is-the-serial-number-on-ps5'
@@ -8976,6 +9018,9 @@ const rootRouteChildren: RootRouteChildren = {
   WhatToDoIfYourCarIsStolenRoute: WhatToDoIfYourCarIsStolenRoute,
   WhatToDoIfYourGunIsStolenRoute: WhatToDoIfYourGunIsStolenRoute,
   WhatToDoIfYourPhoneIsStolenRoute: WhatToDoIfYourPhoneIsStolenRoute,
+  WhereIsTheSerialNumberOnIphoneRoute: WhereIsTheSerialNumberOnIphoneRoute,
+  WhereIsTheSerialNumberOnNintendoSwitchRoute:
+    WhereIsTheSerialNumberOnNintendoSwitchRoute,
   WhereIsTheSerialNumberOnPs5Route: WhereIsTheSerialNumberOnPs5Route,
   WhereIsTheSerialNumberOnXboxRoute: WhereIsTheSerialNumberOnXboxRoute,
   WhereToFindSerialNumberRoute: WhereToFindSerialNumberRoute,
