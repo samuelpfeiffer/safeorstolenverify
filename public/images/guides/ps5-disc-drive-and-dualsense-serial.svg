@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Serial numbers on the PS5 Slim disc drive and the DualSense controller</title>
+  <desc id="d">Illustration by SafeOrStolen. Left: the detachable disc drive for the PS5 Slim has its own 17-character serial number on its back, next to the connector. Right: a DualSense controller has a QR code on the back with its 17-character serial number printed underneath.</desc>
+  <rect width="800" height="400" fill="#ffffff"/>
+  <line x1="400" y1="30" x2="400" y2="370" stroke="#e5e7eb" stroke-width="2"/>
+  <!-- disc drive -->
+  <text x="200" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#111827">PS5 Slim disc drive</text>
+  <rect x="60" y="80" width="280" height="150" rx="14" fill="#f3f4f6" stroke="#1f2937" stroke-width="3"/>
+  <rect x="85" y="140" width="60" height="30" rx="4" fill="#1f2937"/>
+  <text x="115" y="195" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4b5563">connector</text>
+  <rect x="165" y="130" width="150" height="50" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+  <text x="240" y="160" text-anchor="middle" font-family="Courier New, monospace" font-size="14" fill="#111827">S/N: 17 chars</text>
+  <text x="200" y="265" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">Back of the drive, next to the connector.</text>
+  <text x="200" y="287" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">It has its own serial, separate from the console.</text>
+  <!-- dualsense -->
+  <text x="600" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#111827">DualSense controller</text>
+  <path d="M470 120 C470 80 520 70 600 75 C680 70 730 80 730 120 L760 250 C765 285 720 295 700 260 L670 210 L530 210 L500 260 C480 295 435 285 440 250 Z" fill="#f3f4f6" stroke="#1f2937" stroke-width="3"/>
+  <rect x="572" y="100" width="56" height="56" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <g fill="#1f2937"><rect x="578" y="106" width="14" height="14"/><rect x="608" y="106" width="14" height="14"/><rect x="578" y="136" width="14" height="14"/><rect x="598" y="124" width="8" height="8"/><rect x="612" y="140" width="10" height="10"/></g>
+  <rect x="548" y="164" width="104" height="26" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+  <text x="600" y="182" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#111827">S/N: 17 chars</text>
+  <text x="600" y="320" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">Back of the controller, under the QR code.</text>
+  <text x="600" y="342" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">Model number (CFI-ZCT...) is above the QR code.</text>
+  <text x="790" y="392" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">Illustration by SafeOrStolen, not to scale</text>
+</svg>

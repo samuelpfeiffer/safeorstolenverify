@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Where the serial number is on a PS5</title>
+  <desc id="d">Illustration by SafeOrStolen. A PS5 standing upright with its base removed. The serial number and model number label is on the bottom of the console when it stands upright.</desc>
+  <rect width="800" height="520" fill="#ffffff"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111827">Where is the serial number on a PS5?</text>
+  <text x="400" y="66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#4b5563">Original PS5, PS5 Slim and PS5 Pro, disc or digital</text>
+  <!-- console standing upright -->
+  <g transform="translate(150,95)">
+    <path d="M40 0 C10 40 0 120 10 330 L60 345 L60 0 Z" fill="#f3f4f6" stroke="#1f2937" stroke-width="3"/>
+    <rect x="60" y="0" width="70" height="345" rx="6" fill="#1f2937"/>
+    <path d="M150 0 C180 40 190 120 180 330 L130 345 L130 0 Z" fill="#f3f4f6" stroke="#1f2937" stroke-width="3"/>
+    <rect x="60" y="342" width="70" height="10" fill="#f97316"/>
+    <text x="95" y="395" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#4b5563">Console standing upright</text>
+  </g>
+  <!-- detached base -->
+  <g transform="translate(120,445)">
+    <ellipse cx="125" cy="18" rx="95" ry="14" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
+    <text x="125" y="60" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#4b5563">Take the base off first</text>
+  </g>
+  <!-- callout -->
+  <line x1="285" y1="442" x2="430" y2="300" stroke="#f97316" stroke-width="3"/>
+  <circle cx="285" cy="442" r="7" fill="#f97316"/>
+  <g transform="translate(430,180)">
+    <rect width="330" height="240" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+    <text x="20" y="40" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#111827">Label on the bottom</text>
+    <text x="20" y="72" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">Stand the console upright and remove</text>
+    <text x="20" y="94" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">the base if it is attached. The label</text>
+    <text x="20" y="116" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">shows the serial number and the</text>
+    <text x="20" y="138" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">model number (starts with CFI).</text>
+    <rect x="20" y="160" width="290" height="58" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="34" y="184" font-family="Courier New, monospace" font-size="15" fill="#111827">MODEL: CFI-XXXX</text>
+    <text x="34" y="206" font-family="Courier New, monospace" font-size="15" fill="#111827">SERIAL: XXXXXXXXXXXX</text>
+  </g>
+  <text x="790" y="510" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6b7280">Illustration by SafeOrStolen, not to scale</text>
+</svg>

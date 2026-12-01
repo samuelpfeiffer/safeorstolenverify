@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" aria-labelledby="t d">
+  <title id="t">Where the serial number is on an Xbox 360</title>
+  <desc id="d">Illustration by SafeOrStolen. An Xbox 360 shows its serial number on the front behind the oval USB door, on the back above the A/V port, and on the System Info screen in the dashboard.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="400" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#111827">Xbox 360: three places to find the serial number</text>
+  <g transform="translate(40,70)">
+    <rect width="320" height="120" rx="12" fill="#f3f4f6" stroke="#1f2937" stroke-width="3"/>
+    <ellipse cx="250" cy="70" rx="40" ry="18" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+    <text x="160" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">Front</text>
+    <text x="160" y="184" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">Behind the oval USB door</text>
+  </g>
+  <g transform="translate(440,70)">
+    <rect width="320" height="120" rx="12" fill="#f3f4f6" stroke="#1f2937" stroke-width="3"/>
+    <rect x="130" y="30" width="70" height="26" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+    <text x="165" y="48" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#111827">S/N</text>
+    <rect x="135" y="72" width="60" height="20" rx="3" fill="#1f2937"/>
+    <text x="165" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#4b5563">A/V port</text>
+    <text x="160" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">Back</text>
+    <text x="160" y="184" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">Above the A/V port</text>
+  </g>
+  <text x="400" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#374151">On screen: the System Info screen in the Xbox 360 dashboard.</text>
+  <text x="790" y="332" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#6b7280">Illustration by SafeOrStolen, not to scale</text>
+</svg>
