@@ -6,7 +6,7 @@
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="200" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Pistol</text>
     <rect x="60" y="100" width="280" height="54" rx="6" fill="#d1d5db" stroke="#1f2937" stroke-width="3"/>
-    <text x="200" y="133" text-anchor="middle" font-size="13" fill="#374151">slide (model and caliber often here)</text>
+    <text x="200" y="133" text-anchor="middle" font-size="13" fill="#374151">slide (model and caliber may be here)</text>
     <path d="M60 154 L340 154 L340 186 L230 186 L222 214 L200 214 L196 186 L170 186 L150 300 L90 300 L104 186 L60 186 Z" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
     <rect x="236" y="160" width="92" height="22" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
     <text x="282" y="176" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="700" fill="#111827">SERIAL</text>
