@@ -3,8 +3,9 @@ import { SerialLocationGuide } from "@/components/guides/SerialLocationGuide";
 
 /**
  * Dec 2 2026: /where-is-the-serial-number-on-dewalt-tools. Where to find the serial number, model
- * number and date code on DeWalt tools, batteries and chargers. /check-power-tools-stolen stays the
- * check page and this guide sends readers there.
+ * number and date code on DeWalt tools, batteries and chargers. /how-to-check-if-tools-stolen stays the
+ * check page (it is top 3 for some searches, so only linked to; /check-power-tools-stolen redirects
+ * there via legacyRedirectMap).
  * Facts come from DeWalt's own support pages, read Dec 2 2026 ("How do I find model and serial
  * numbers on my tool", support article 360012644698 "Where is the DEWALT serial number on my
  * cordless tool", "Date code batteries chargers", and article 12983903633933):
@@ -96,7 +97,7 @@ export default function WhereIsDewaltSerialNumberPage() {
           cordless tools, and where the model number and date code are on
           batteries and chargers. Once you have it, you can{" "}
           <Link
-            to="/check-power-tools-stolen"
+            to="/how-to-check-if-tools-stolen"
             className="text-primary underline"
           >
             check if the tool is stolen
@@ -184,7 +185,7 @@ export default function WhereIsDewaltSerialNumberPage() {
             <>
               Check each serial with{" "}
               <Link
-                to="/check-power-tools-stolen"
+                to="/how-to-check-if-tools-stolen"
                 className="text-primary underline"
               >
                 SafeOrStolen's power tool check
@@ -193,16 +194,6 @@ export default function WhereIsDewaltSerialNumberPage() {
             </>,
             "At the meetup, read the serial on each tool yourself and make sure it matches the photo.",
             "A label that's scratched, peeled or painted over is a reason to slow down.",
-            <>
-              Buying a lot of tools at once? See{" "}
-              <Link
-                to="/how-to-check-if-tools-stolen"
-                className="text-primary underline"
-              >
-                how to check if tools are stolen
-              </Link>
-              .
-            </>,
           ],
         },
         {
@@ -223,17 +214,13 @@ export default function WhereIsDewaltSerialNumberPage() {
         },
       ]}
       faqs={FAQS}
-      checkPath="/check-power-tools-stolen"
+      checkPath="/how-to-check-if-tools-stolen"
       checkLabel="Check a DeWalt serial number"
       checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for any tool brand, and your first check is free."
       related={[
         {
-          to: "/check-power-tools-stolen",
-          label: "Power tool serial number check",
-        },
-        {
           to: "/how-to-check-if-tools-stolen",
-          label: "How to check if tools are stolen",
+          label: "Free power tool serial number check",
         },
         {
           to: "/check-heavy-equipment-stolen",
