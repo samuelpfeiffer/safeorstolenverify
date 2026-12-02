@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="t d">
+  <title id="t">Where the serial number is on a gun: the frame or receiver</title>
+  <desc id="d">Illustration by SafeOrStolen. Federal rules require the serial number on the frame or receiver. On a pistol, that is the lower part that holds the grip and trigger. On a rifle or shotgun, it is the receiver in the middle of the gun. The model and caliber may be on the frame or receiver, or on the barrel or pistol slide.</desc>
+  <rect width="800" height="460" fill="#ffffff"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111827">The serial number goes on the frame or receiver</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="200" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Pistol</text>
+    <rect x="60" y="100" width="280" height="54" rx="6" fill="#d1d5db" stroke="#1f2937" stroke-width="3"/>
+    <text x="200" y="133" text-anchor="middle" font-size="13" fill="#374151">slide (model and caliber often here)</text>
+    <path d="M60 154 L340 154 L340 186 L230 186 L222 214 L200 214 L196 186 L170 186 L150 300 L90 300 L104 186 L60 186 Z" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
+    <rect x="236" y="160" width="92" height="22" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+    <text x="282" y="176" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="700" fill="#111827">SERIAL</text>
+    <text x="200" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Frame: the part with the grip</text>
+    <text x="200" y="348" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">and trigger</text>
+    <text x="600" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Rifle or shotgun</text>
+    <rect x="610" y="150" width="170" height="14" fill="#6b7280" stroke="#1f2937" stroke-width="2"/>
+    <rect x="500" y="136" width="110" height="44" rx="4" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
+    <path d="M420 146 L500 140 L500 180 L430 200 Z" fill="#a16207" stroke="#1f2937" stroke-width="3"/>
+    <path d="M540 180 L560 180 L556 214 L536 214 Z" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
+    <rect x="512" y="148" width="86" height="20" rx="3" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+    <text x="555" y="163" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="700" fill="#111827">SERIAL</text>
+    <text x="600" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Receiver: the middle section</text>
+    <text x="600" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">that holds the action</text>
+  </g>
+  <text x="400" y="400" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#4b5563">Exact spot and side vary by maker and model. Look along both sides and the underside.</text>
+  <text x="400" y="422" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#4b5563">Scratched, ground or re-stamped serial? Don't buy the gun.</text>
+  <text x="790" y="454" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#6b7280">Illustration by SafeOrStolen</text>
+</svg>

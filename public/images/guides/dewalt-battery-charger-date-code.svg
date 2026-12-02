@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Where the model number and date code are on DeWalt batteries and chargers</title>
+  <desc id="d">Illustration by SafeOrStolen. On a DeWalt battery, the model number is on the warning label and the six-digit date code is printed on the plastic on top, near the charging cells. On a DeWalt charger, the model number is on a label on the side and the six-digit date code is engraved on the bottom.</desc>
+  <rect width="800" height="380" fill="#ffffff"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111827">DeWalt batteries and chargers</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="200" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Battery (facing up)</text>
+    <rect x="90" y="100" width="220" height="150" rx="14" fill="#1f2937"/>
+    <rect x="130" y="112" width="140" height="70" rx="6" fill="#374151" stroke="#facc15" stroke-width="2"/>
+    <rect x="140" y="190" width="120" height="26" rx="4" fill="#ffffff" stroke="#9ca3af"/><text x="200" y="208" text-anchor="middle" font-size="11" fill="#111827">warning label: model</text>
+    <rect x="150" y="134" width="100" height="26" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="3"/><text x="200" y="152" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#111827">######</text>
+    <text x="200" y="280" text-anchor="middle" font-size="13" fill="#4b5563">6-digit date code on top,</text>
+    <text x="200" y="298" text-anchor="middle" font-size="13" fill="#4b5563">near the charging cells</text>
+    <text x="600" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Charger</text>
+    <path d="M490 140 L710 140 L690 230 L510 230 Z" fill="#facc15" stroke="#1f2937" stroke-width="3"/>
+    <rect x="540" y="150" width="120" height="40" rx="6" fill="#1f2937"/>
+    <rect x="512" y="200" width="90" height="22" rx="3" fill="#ffffff" stroke="#9ca3af"/><text x="557" y="215" text-anchor="middle" font-size="10" fill="#111827">side label: model</text>
+    <rect x="520" y="238" width="160" height="26" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="3"/><text x="600" y="256" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#111827">###### (bottom)</text>
+    <text x="600" y="290" text-anchor="middle" font-size="13" fill="#4b5563">6-digit date code engraved</text>
+    <text x="600" y="308" text-anchor="middle" font-size="13" fill="#4b5563">on the bottom</text>
+  </g>
+  <text x="400" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4b5563">The date code starts with the year it was made.</text>
+  <text x="790" y="374" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#6b7280">Illustration by SafeOrStolen</text>
+</svg>

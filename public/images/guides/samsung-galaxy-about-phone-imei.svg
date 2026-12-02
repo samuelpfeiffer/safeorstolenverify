@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="t d">
+  <title id="t">How to find the IMEI and serial number on a Samsung Galaxy phone</title>
+  <desc id="d">Illustration by SafeOrStolen. Open Settings and tap About phone to see the IMEI, model number and serial number. Or open the Phone app and dial *#06# to show the IMEI and serial number, where your carrier supports it.</desc>
+  <rect width="800" height="460" fill="#ffffff"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111827">Samsung Galaxy IMEI and serial number</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="200" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Settings &gt; About phone</text>
+    <rect x="90" y="96" width="220" height="330" rx="28" fill="#111827"/>
+    <rect x="102" y="112" width="196" height="298" rx="18" fill="#f9fafb"/>
+    <text x="118" y="142" font-size="16" font-weight="700" fill="#111827">About phone</text>
+    <rect x="112" y="160" width="176" height="34" rx="6" fill="#ffffff" stroke="#d1d5db"/><text x="122" y="182" font-size="13" fill="#374151">Phone number</text>
+    <rect x="112" y="200" width="176" height="34" rx="6" fill="#ffffff" stroke="#d1d5db"/><text x="122" y="222" font-size="13" fill="#374151">Model number</text>
+    <rect x="112" y="240" width="176" height="34" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="2"/><text x="122" y="262" font-size="13" font-weight="700" fill="#111827">Serial number</text>
+    <rect x="112" y="280" width="176" height="34" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="2"/><text x="122" y="302" font-size="13" font-weight="700" fill="#111827">IMEI</text>
+    <text x="200" y="350" text-anchor="middle" font-size="12" fill="#6b7280">Older software: tap Status</text>
+    <text x="600" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Phone app: dial *#06#</text>
+    <rect x="490" y="96" width="220" height="330" rx="28" fill="#111827"/>
+    <rect x="502" y="112" width="196" height="298" rx="18" fill="#f9fafb"/>
+    <rect x="516" y="150" width="168" height="44" rx="8" fill="#ffffff" stroke="#d1d5db"/><text x="600" y="179" text-anchor="middle" font-family="Courier New, monospace" font-size="22" font-weight="700" fill="#111827">*#06#</text>
+    <rect x="516" y="214" width="168" height="94" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+    <text x="600" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">IMEI</text>
+    <text x="600" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Serial number</text>
+    <text x="600" y="294" text-anchor="middle" font-size="12" fill="#6b7280">appear on screen</text>
+    <text x="600" y="350" text-anchor="middle" font-size="12" fill="#6b7280">Works where your carrier supports it</text>
+  </g>
+  <text x="790" y="452" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#6b7280">Illustration by SafeOrStolen</text>
+</svg>
