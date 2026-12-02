@@ -147,7 +147,11 @@ export default function GunBrandLookupPage({ brand: b }: { brand: GunBrandStats 
                 receiver, the part the law treats as the firearm. On many pistols it is also stamped on the slide or barrel; on
                 rifles and shotguns, look at the receiver. Use the number on the frame or receiver for your check, and make sure
                 any other serial on the gun matches it. If the serial looks ground, scratched, re-stamped or covered, don't buy
-                the gun.
+                the gun.{' '}
+                <Link to="/where-is-the-serial-number-on-a-gun" className="text-primary underline">
+                  Where the serial number is on any gun, with a diagram
+                </Link>
+                .
               </p>
             </section>
 

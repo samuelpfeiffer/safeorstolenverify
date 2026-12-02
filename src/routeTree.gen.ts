@@ -328,9 +328,12 @@ import { Route as WhatToDoIfYourBikeIsStolenRouteImport } from './routes/what-to
 import { Route as WhatToDoIfYourCarIsStolenRouteImport } from './routes/what-to-do-if-your-car-is-stolen'
 import { Route as WhatToDoIfYourGunIsStolenRouteImport } from './routes/what-to-do-if-your-gun-is-stolen'
 import { Route as WhatToDoIfYourPhoneIsStolenRouteImport } from './routes/what-to-do-if-your-phone-is-stolen'
+import { Route as WhereIsTheSerialNumberOnAGunRouteImport } from './routes/where-is-the-serial-number-on-a-gun'
+import { Route as WhereIsTheSerialNumberOnDewaltToolsRouteImport } from './routes/where-is-the-serial-number-on-dewalt-tools'
 import { Route as WhereIsTheSerialNumberOnIphoneRouteImport } from './routes/where-is-the-serial-number-on-iphone'
 import { Route as WhereIsTheSerialNumberOnNintendoSwitchRouteImport } from './routes/where-is-the-serial-number-on-nintendo-switch'
 import { Route as WhereIsTheSerialNumberOnPs5RouteImport } from './routes/where-is-the-serial-number-on-ps5'
+import { Route as WhereIsTheSerialNumberOnSamsungGalaxyRouteImport } from './routes/where-is-the-serial-number-on-samsung-galaxy'
 import { Route as WhereIsTheSerialNumberOnXboxRouteImport } from './routes/where-is-the-serial-number-on-xbox'
 import { Route as WhereToFindSerialNumberRouteImport } from './routes/where-to-find-serial-number'
 import { Route as WisconsinLicensePlateLookupRouteImport } from './routes/wisconsin-license-plate-lookup'
@@ -2106,6 +2109,18 @@ const WhatToDoIfYourPhoneIsStolenRoute =
     path: '/what-to-do-if-your-phone-is-stolen',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WhereIsTheSerialNumberOnAGunRoute =
+  WhereIsTheSerialNumberOnAGunRouteImport.update({
+    id: '/where-is-the-serial-number-on-a-gun',
+    path: '/where-is-the-serial-number-on-a-gun',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhereIsTheSerialNumberOnDewaltToolsRoute =
+  WhereIsTheSerialNumberOnDewaltToolsRouteImport.update({
+    id: '/where-is-the-serial-number-on-dewalt-tools',
+    path: '/where-is-the-serial-number-on-dewalt-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WhereIsTheSerialNumberOnIphoneRoute =
   WhereIsTheSerialNumberOnIphoneRouteImport.update({
     id: '/where-is-the-serial-number-on-iphone',
@@ -2122,6 +2137,12 @@ const WhereIsTheSerialNumberOnPs5Route =
   WhereIsTheSerialNumberOnPs5RouteImport.update({
     id: '/where-is-the-serial-number-on-ps5',
     path: '/where-is-the-serial-number-on-ps5',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhereIsTheSerialNumberOnSamsungGalaxyRoute =
+  WhereIsTheSerialNumberOnSamsungGalaxyRouteImport.update({
+    id: '/where-is-the-serial-number-on-samsung-galaxy',
+    path: '/where-is-the-serial-number-on-samsung-galaxy',
     getParentRoute: () => rootRouteImport,
   } as any)
 const WhereIsTheSerialNumberOnXboxRoute =
@@ -3003,9 +3024,12 @@ export interface FileRoutesByFullPath {
   '/what-to-do-if-your-car-is-stolen': typeof WhatToDoIfYourCarIsStolenRoute
   '/what-to-do-if-your-gun-is-stolen': typeof WhatToDoIfYourGunIsStolenRoute
   '/what-to-do-if-your-phone-is-stolen': typeof WhatToDoIfYourPhoneIsStolenRoute
+  '/where-is-the-serial-number-on-a-gun': typeof WhereIsTheSerialNumberOnAGunRoute
+  '/where-is-the-serial-number-on-dewalt-tools': typeof WhereIsTheSerialNumberOnDewaltToolsRoute
   '/where-is-the-serial-number-on-iphone': typeof WhereIsTheSerialNumberOnIphoneRoute
   '/where-is-the-serial-number-on-nintendo-switch': typeof WhereIsTheSerialNumberOnNintendoSwitchRoute
   '/where-is-the-serial-number-on-ps5': typeof WhereIsTheSerialNumberOnPs5Route
+  '/where-is-the-serial-number-on-samsung-galaxy': typeof WhereIsTheSerialNumberOnSamsungGalaxyRoute
   '/where-is-the-serial-number-on-xbox': typeof WhereIsTheSerialNumberOnXboxRoute
   '/where-to-find-serial-number': typeof WhereToFindSerialNumberRoute
   '/wisconsin-license-plate-lookup': typeof WisconsinLicensePlateLookupRoute
@@ -3424,9 +3448,12 @@ export interface FileRoutesByTo {
   '/what-to-do-if-your-car-is-stolen': typeof WhatToDoIfYourCarIsStolenRoute
   '/what-to-do-if-your-gun-is-stolen': typeof WhatToDoIfYourGunIsStolenRoute
   '/what-to-do-if-your-phone-is-stolen': typeof WhatToDoIfYourPhoneIsStolenRoute
+  '/where-is-the-serial-number-on-a-gun': typeof WhereIsTheSerialNumberOnAGunRoute
+  '/where-is-the-serial-number-on-dewalt-tools': typeof WhereIsTheSerialNumberOnDewaltToolsRoute
   '/where-is-the-serial-number-on-iphone': typeof WhereIsTheSerialNumberOnIphoneRoute
   '/where-is-the-serial-number-on-nintendo-switch': typeof WhereIsTheSerialNumberOnNintendoSwitchRoute
   '/where-is-the-serial-number-on-ps5': typeof WhereIsTheSerialNumberOnPs5Route
+  '/where-is-the-serial-number-on-samsung-galaxy': typeof WhereIsTheSerialNumberOnSamsungGalaxyRoute
   '/where-is-the-serial-number-on-xbox': typeof WhereIsTheSerialNumberOnXboxRoute
   '/where-to-find-serial-number': typeof WhereToFindSerialNumberRoute
   '/wisconsin-license-plate-lookup': typeof WisconsinLicensePlateLookupRoute
@@ -3849,9 +3876,12 @@ export interface FileRoutesById {
   '/what-to-do-if-your-car-is-stolen': typeof WhatToDoIfYourCarIsStolenRoute
   '/what-to-do-if-your-gun-is-stolen': typeof WhatToDoIfYourGunIsStolenRoute
   '/what-to-do-if-your-phone-is-stolen': typeof WhatToDoIfYourPhoneIsStolenRoute
+  '/where-is-the-serial-number-on-a-gun': typeof WhereIsTheSerialNumberOnAGunRoute
+  '/where-is-the-serial-number-on-dewalt-tools': typeof WhereIsTheSerialNumberOnDewaltToolsRoute
   '/where-is-the-serial-number-on-iphone': typeof WhereIsTheSerialNumberOnIphoneRoute
   '/where-is-the-serial-number-on-nintendo-switch': typeof WhereIsTheSerialNumberOnNintendoSwitchRoute
   '/where-is-the-serial-number-on-ps5': typeof WhereIsTheSerialNumberOnPs5Route
+  '/where-is-the-serial-number-on-samsung-galaxy': typeof WhereIsTheSerialNumberOnSamsungGalaxyRoute
   '/where-is-the-serial-number-on-xbox': typeof WhereIsTheSerialNumberOnXboxRoute
   '/where-to-find-serial-number': typeof WhereToFindSerialNumberRoute
   '/wisconsin-license-plate-lookup': typeof WisconsinLicensePlateLookupRoute
@@ -4275,9 +4305,12 @@ export interface FileRouteTypes {
     | '/what-to-do-if-your-car-is-stolen'
     | '/what-to-do-if-your-gun-is-stolen'
     | '/what-to-do-if-your-phone-is-stolen'
+    | '/where-is-the-serial-number-on-a-gun'
+    | '/where-is-the-serial-number-on-dewalt-tools'
     | '/where-is-the-serial-number-on-iphone'
     | '/where-is-the-serial-number-on-nintendo-switch'
     | '/where-is-the-serial-number-on-ps5'
+    | '/where-is-the-serial-number-on-samsung-galaxy'
     | '/where-is-the-serial-number-on-xbox'
     | '/where-to-find-serial-number'
     | '/wisconsin-license-plate-lookup'
@@ -4696,9 +4729,12 @@ export interface FileRouteTypes {
     | '/what-to-do-if-your-car-is-stolen'
     | '/what-to-do-if-your-gun-is-stolen'
     | '/what-to-do-if-your-phone-is-stolen'
+    | '/where-is-the-serial-number-on-a-gun'
+    | '/where-is-the-serial-number-on-dewalt-tools'
     | '/where-is-the-serial-number-on-iphone'
     | '/where-is-the-serial-number-on-nintendo-switch'
     | '/where-is-the-serial-number-on-ps5'
+    | '/where-is-the-serial-number-on-samsung-galaxy'
     | '/where-is-the-serial-number-on-xbox'
     | '/where-to-find-serial-number'
     | '/wisconsin-license-plate-lookup'
@@ -5120,9 +5156,12 @@ export interface FileRouteTypes {
     | '/what-to-do-if-your-car-is-stolen'
     | '/what-to-do-if-your-gun-is-stolen'
     | '/what-to-do-if-your-phone-is-stolen'
+    | '/where-is-the-serial-number-on-a-gun'
+    | '/where-is-the-serial-number-on-dewalt-tools'
     | '/where-is-the-serial-number-on-iphone'
     | '/where-is-the-serial-number-on-nintendo-switch'
     | '/where-is-the-serial-number-on-ps5'
+    | '/where-is-the-serial-number-on-samsung-galaxy'
     | '/where-is-the-serial-number-on-xbox'
     | '/where-to-find-serial-number'
     | '/wisconsin-license-plate-lookup'
@@ -5545,9 +5584,12 @@ export interface RootRouteChildren {
   WhatToDoIfYourCarIsStolenRoute: typeof WhatToDoIfYourCarIsStolenRoute
   WhatToDoIfYourGunIsStolenRoute: typeof WhatToDoIfYourGunIsStolenRoute
   WhatToDoIfYourPhoneIsStolenRoute: typeof WhatToDoIfYourPhoneIsStolenRoute
+  WhereIsTheSerialNumberOnAGunRoute: typeof WhereIsTheSerialNumberOnAGunRoute
+  WhereIsTheSerialNumberOnDewaltToolsRoute: typeof WhereIsTheSerialNumberOnDewaltToolsRoute
   WhereIsTheSerialNumberOnIphoneRoute: typeof WhereIsTheSerialNumberOnIphoneRoute
   WhereIsTheSerialNumberOnNintendoSwitchRoute: typeof WhereIsTheSerialNumberOnNintendoSwitchRoute
   WhereIsTheSerialNumberOnPs5Route: typeof WhereIsTheSerialNumberOnPs5Route
+  WhereIsTheSerialNumberOnSamsungGalaxyRoute: typeof WhereIsTheSerialNumberOnSamsungGalaxyRoute
   WhereIsTheSerialNumberOnXboxRoute: typeof WhereIsTheSerialNumberOnXboxRoute
   WhereToFindSerialNumberRoute: typeof WhereToFindSerialNumberRoute
   WisconsinLicensePlateLookupRoute: typeof WisconsinLicensePlateLookupRoute
@@ -7831,6 +7873,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatToDoIfYourPhoneIsStolenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/where-is-the-serial-number-on-a-gun': {
+      id: '/where-is-the-serial-number-on-a-gun'
+      path: '/where-is-the-serial-number-on-a-gun'
+      fullPath: '/where-is-the-serial-number-on-a-gun'
+      preLoaderRoute: typeof WhereIsTheSerialNumberOnAGunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/where-is-the-serial-number-on-dewalt-tools': {
+      id: '/where-is-the-serial-number-on-dewalt-tools'
+      path: '/where-is-the-serial-number-on-dewalt-tools'
+      fullPath: '/where-is-the-serial-number-on-dewalt-tools'
+      preLoaderRoute: typeof WhereIsTheSerialNumberOnDewaltToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/where-is-the-serial-number-on-iphone': {
       id: '/where-is-the-serial-number-on-iphone'
       path: '/where-is-the-serial-number-on-iphone'
@@ -7850,6 +7906,13 @@ declare module '@tanstack/react-router' {
       path: '/where-is-the-serial-number-on-ps5'
       fullPath: '/where-is-the-serial-number-on-ps5'
       preLoaderRoute: typeof WhereIsTheSerialNumberOnPs5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/where-is-the-serial-number-on-samsung-galaxy': {
+      id: '/where-is-the-serial-number-on-samsung-galaxy'
+      path: '/where-is-the-serial-number-on-samsung-galaxy'
+      fullPath: '/where-is-the-serial-number-on-samsung-galaxy'
+      preLoaderRoute: typeof WhereIsTheSerialNumberOnSamsungGalaxyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/where-is-the-serial-number-on-xbox': {
@@ -9018,10 +9081,15 @@ const rootRouteChildren: RootRouteChildren = {
   WhatToDoIfYourCarIsStolenRoute: WhatToDoIfYourCarIsStolenRoute,
   WhatToDoIfYourGunIsStolenRoute: WhatToDoIfYourGunIsStolenRoute,
   WhatToDoIfYourPhoneIsStolenRoute: WhatToDoIfYourPhoneIsStolenRoute,
+  WhereIsTheSerialNumberOnAGunRoute: WhereIsTheSerialNumberOnAGunRoute,
+  WhereIsTheSerialNumberOnDewaltToolsRoute:
+    WhereIsTheSerialNumberOnDewaltToolsRoute,
   WhereIsTheSerialNumberOnIphoneRoute: WhereIsTheSerialNumberOnIphoneRoute,
   WhereIsTheSerialNumberOnNintendoSwitchRoute:
     WhereIsTheSerialNumberOnNintendoSwitchRoute,
   WhereIsTheSerialNumberOnPs5Route: WhereIsTheSerialNumberOnPs5Route,
+  WhereIsTheSerialNumberOnSamsungGalaxyRoute:
+    WhereIsTheSerialNumberOnSamsungGalaxyRoute,
   WhereIsTheSerialNumberOnXboxRoute: WhereIsTheSerialNumberOnXboxRoute,
   WhereToFindSerialNumberRoute: WhereToFindSerialNumberRoute,
   WisconsinLicensePlateLookupRoute: WisconsinLicensePlateLookupRoute,

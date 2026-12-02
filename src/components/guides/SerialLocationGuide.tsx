@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 
 /**
  * Dec 1 2026: "Where is the serial number on X?" guides. Shared layout for model-by-model serial
- * number location pages. Every fact on these pages must come from the maker's own support page
- * (named in the page's code comment) and every picture must be SafeOrStolen's own illustration
+ * number location pages. Every fact on these pages must come from the maker's own support page,
+ * or the governing regulation where makers publish none (named in the page's code comment), and every picture must be SafeOrStolen's own illustration
  * in /public/images/guides, never a maker's photo.
  */
 export interface GuideFigure {
