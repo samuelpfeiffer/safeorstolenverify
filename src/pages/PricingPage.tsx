@@ -84,7 +84,7 @@ const PricingPage = () => {
  <div className="grid gap-6 md:grid-cols-3">
  <section className="rounded-2xl border border-border bg-card p-6 flex flex-col">
  <h2 className="text-xl font-bold">Try it free</h2><p className="text-4xl font-black my-4">$0</p>
- <p className="text-muted-foreground mb-6">1 free check. Sign up free. No credit card needed. Results list the sources searched.</p>
+ <p className="text-muted-foreground mb-6">1 free check, no credit card needed. See whether a theft report was found. The full report lists the sources searched.</p>
  <Link to="/verify" className="mt-auto block rounded-xl bg-muted px-4 py-3 text-center font-bold">Start my free check</Link>
  </section>
  <section className="rounded-2xl border-2 border-primary bg-card p-6 flex flex-col">
