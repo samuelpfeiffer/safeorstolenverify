@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Link } from '@/lib/router-compat';
 import { StoryForm } from '@/components/stories/StoryForm';
 import { StoryWall } from '@/components/stories/StoryWall';
-import { TrustpilotReviews } from '@/components/stories/TrustpilotReviews';
 
 /**
  * Oct 7 2026: rewritten by hand for "safeorstolen reviews". The page was titled "Press &
@@ -20,7 +19,7 @@ const TestimonialsPage = () => (
   <>
     <PageSEO
       title="SafeOrStolen Reviews and Feedback"
-      description="SafeOrStolen reviews: rated 4.0 out of 5 on Trustpilot. Read what users say, judge the stolen-item check yourself with 1 free check, and send feedback."
+      description="See how SafeOrStolen checks for theft reports, try a free check, and share your feedback."
       keywords="safeorstolen reviews, safeorstolen feedback, is safeorstolen legit, safeorstolen testimonials"
       canonical="/testimonials"
       modifiedTime="2026-10-18"
@@ -39,12 +38,9 @@ const TestimonialsPage = () => (
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">SafeOrStolen Reviews and Feedback</h1>
           <p className="text-lg text-muted-foreground mb-4">
-            SafeOrStolen only shows reviews you can check for yourself. Below are the reviews from our Trustpilot
-            page, word for word, with a link so you can see them there. The best way to judge the service is still to
-            run the 1 free check yourself, when you sign up, no credit card needed, and see what a result tells you.
+            Try a free check to see what SafeOrStolen finds, or tell us how your check went.
           </p>
           <p className="text-sm text-muted-foreground mb-6">Updated October 18, 2026</p>
-          <div className="-mx-4 mb-6"><TrustpilotReviews heading="Reviews on Trustpilot" /></div>
 
           <h2 className="text-2xl font-bold mb-4">How to judge it yourself</h2>
           <ul className="space-y-3 text-muted-foreground list-disc pl-6 mb-10">
