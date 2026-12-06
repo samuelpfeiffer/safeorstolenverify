@@ -72,7 +72,7 @@ export default function ForSellers() {
         { '@type': 'Offer', price: '4.99', priceCurrency: 'USD', description: 'Verification certificate' },
         { '@type': 'Offer', price: '10.00', priceCurrency: 'USD', description: 'Unlimited checks per month, certificates included' },
       ],
-      dateModified: '2026-10-07',
+      dateModified: '2026-12-06',
     },
     {
       '@context': 'https://schema.org',
@@ -84,23 +84,24 @@ export default function ForSellers() {
   return (
     <>
       <PageSEO
-        title="How to Check an Item Before Selling It | SafeOrStolen"
+        title="How to Check if a Used Item Was Reported Stolen | SafeOrStolen"
         description="Check for available theft reports before listing a used item. Search a serial number, VIN, IMEI or supported license plate and share a dated record with buyers."
         keywords="how to prove an item is not stolen, prove item not stolen when selling, verification certificate for sellers, show buyer item is not stolen, seller stolen check"
         canonical="/for-sellers"
-        modifiedTime="2026-10-07"
+        modifiedTime="2026-12-06"
         breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'For sellers', url: '/for-sellers' }]}
         structuredData={structuredData}
       />
       <div className="min-h-screen bg-background text-foreground pt-20">
         <section className="px-4 py-14 bg-gradient-to-b from-primary/5 to-background">
           <div className="max-w-3xl mx-auto">
-            <p className="text-sm font-semibold text-primary mb-3">For sellers of tools, appliances, electronics, firearms, vehicles and more</p>
-            <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">How to Check an Item Before Selling It</h1>
+            <p className="text-sm font-semibold text-primary mb-3">For sellers of guns, phones, vehicles, tools, appliances and more</p>
+            <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">How to Check for Theft Reports Before Selling a Used Item</h1>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
               Before you list a used item, check its serial number, VIN, IMEI or supported license plate for available theft
               reports. You can share a dated verification record with buyers so they can see what was checked and run
-              their own search. Keep your receipt handy. A result with no match means no report was found in the sources searched.
+              their own search. Keep your receipt handy. A result with no match means no report was found in the{' '}
+              <Link to="/data-sources" className="text-primary hover:underline">sources searched</Link>.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Button size="lg" asChild><Link to="/verify">Check your item</Link></Button>
