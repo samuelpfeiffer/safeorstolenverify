@@ -84,8 +84,8 @@ export default function ForSellers() {
   return (
     <>
       <PageSEO
-        title="How to Prove an Item Isn't Stolen When Selling It | SafeOrStolen"
-        description="Show buyers you checked an item before listing it: run the serial, IMEI or VIN, add a $4.99 dated verification certificate, and post its link. What buyers see and what to keep with it."
+        title="How to Check an Item Before Selling It | SafeOrStolen"
+        description="Check for available theft reports before listing a used item. Search a serial number, VIN, IMEI or supported license plate and share a dated record with buyers."
         keywords="how to prove an item is not stolen, prove item not stolen when selling, verification certificate for sellers, show buyer item is not stolen, seller stolen check"
         canonical="/for-sellers"
         modifiedTime="2026-10-07"
@@ -95,13 +95,12 @@ export default function ForSellers() {
       <div className="min-h-screen bg-background text-foreground pt-20">
         <section className="px-4 py-14 bg-gradient-to-b from-primary/5 to-background">
           <div className="max-w-3xl mx-auto">
-            <p className="text-sm font-semibold text-primary mb-3">For people selling phones, bikes, tools, cars and more</p>
-            <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">How to Show Buyers an Item Isn't Stolen</h1>
+            <p className="text-sm font-semibold text-primary mb-3">For sellers of tools, appliances, electronics, firearms, vehicles and more</p>
+            <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">How to Check an Item Before Selling It</h1>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              Run the item's serial number, IMEI or VIN on SafeOrStolen before you list it, then add a $4.99 verification
-              certificate. The certificate is a dated record with its own link that shows the result, the sources searched
-              and the last four characters of the number. Post that link in your listing, keep your receipt handy, and
-              invite buyers to run the number themselves.
+              Before you list a used item, check its serial number, VIN, IMEI or supported license plate for available theft
+              reports. You can share a dated verification record with buyers so they can see what was checked and run
+              their own search. Keep your receipt handy. A result with no match means no report was found in the sources searched.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Button size="lg" asChild><Link to="/verify">Check your item</Link></Button>
