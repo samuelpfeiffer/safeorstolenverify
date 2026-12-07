@@ -286,6 +286,8 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   // ===== REMOVED VIDEO PAGES (video content retired) =====
   "/youtube": "/",
   "/youtube/vin-check": "/vin-checker",
+  "/youtube/imei-check": "/imei-checker",
+  "/youtube/stolen-item-check": "/how-to-check-if-item-stolen",
   "/youtube/*": "/",
   // Nov 29 2026: /verified/<anything> showed a "No Report Found" result without looking anything up,
   // so any made-up ID produced a fake clean result. Real certificates are at /proof/<id>.
@@ -477,7 +479,7 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/check-dslr-camera": "/serial-number-checker",
   "/check-violin": "/serial-number-checker",
   "/check-breitling": "/serial-number-checker",
-  "/check-dewalt-tools": "/serial-number-checker",
+  "/check-dewalt-tools": "/how-to-check-if-tools-stolen",
 
   // ===== EBIKE/SCOOTER REDIRECTS =====
   "/check-scooter": "/check-bike",
