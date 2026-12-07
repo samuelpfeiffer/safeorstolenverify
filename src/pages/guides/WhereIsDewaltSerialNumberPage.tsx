@@ -75,7 +75,7 @@ const FAQS = [
   {
     question: "Can I check if a DeWalt tool is stolen?",
     answer:
-      "Yes. Enter the serial number on SafeOrStolen to see if the tool has been reported stolen. It takes a few seconds and your first check is free. Use the serial number, not the model number or date code, because those are shared by many tools.",
+      "Enter the DeWalt tool’s serial number in the SafeOrStolen tool checker to search available theft reports. Check the number on the tool itself before you buy it or list it for sale. The model number and date code can be shared by many tools. A no-match result means no report was found in the records searched.",
   },
 ];
 
@@ -84,11 +84,11 @@ export default function WhereIsDewaltSerialNumberPage() {
     <SerialLocationGuide
       path="/where-is-the-serial-number-on-dewalt-tools"
       title="Where Is the Serial Number on a DeWalt Tool? Drills, Batteries, Chargers | SafeOrStolen"
-      description="DeWalt serial numbers are on the rating label on the side of the tool or, on newer cordless tools, at the battery port below the QR code. Plus where the model number and date code are on batteries and chargers."
+      description="DeWalt serial numbers are on the rating label on the side of the tool or, on newer cordless tools, at the battery port below the QR code. Learn how to find the serial and check available theft reports before buying or selling a used DeWalt tool."
       keywords="dewalt serial number, where is the serial number on a dewalt drill, dewalt serial number location, dewalt date code, dewalt battery date code, dewalt charger date code, dewalt model number, dewalt serial number lookup"
       h1="Where Is the Serial Number on a DeWalt Tool?"
       breadcrumbName="DeWalt serial number"
-      dateModified="2026-12-02"
+      dateModified="2026-12-06"
       intro={
         <p>
           A DeWalt tool carries three numbers: a model number, a date code and a
