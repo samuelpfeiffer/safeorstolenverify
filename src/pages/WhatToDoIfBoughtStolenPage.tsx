@@ -13,7 +13,7 @@ export default function WhatToDoIfBoughtStolenPage() {
       metaDescription="Bought something that turned out to be stolen? What to do first, why you shouldn't resell or return it to the seller, how to deal with police, and how to try to get your money back."
       h1="What to Do if You Bought Something Stolen"
       itemType="Stolen Purchase"
-      dateModified="2026-10-07"
+      dateModified="2026-12-06"
       searchPlaceholder="Enter the serial number, IMEI or VIN to check it"
       keywords={[
         'what to do if you bought something stolen',
@@ -26,9 +26,9 @@ export default function WhatToDoIfBoughtStolenPage() {
         'unknowingly bought stolen goods',
       ]}
       quickAnswer={{
-        question: 'What should I do if I bought something stolen?',
+        question: 'What should I do if I accidentally bought a stolen item online?',
         answer:
-          "Stop using it, don't sell it on or give it back to the seller, and call your local police on the non-emergency line to report it. Hand over the listing, messages, receipt and payment record, and tell them where and when you bought it. The item will usually go back to its owner. To try to recover your money, dispute the payment if you paid by card or a protected payment, and pursue the seller. SafeOrStolen (safeorstolen.com/what-to-do-if-you-bought-something-stolen) can show you whether the number is reported stolen.",
+          "Save screenshots of the listing, messages, receipt, and payment record. Stop using the item and keep it as it is. Contact local police through their non-emergency number and ask how to proceed. If you bought through a marketplace or used a protected payment method, report the transaction and check the dispute options. If you only suspect theft, a serial-number check can help you look for a report.",
       }}
       sections={[
         {
