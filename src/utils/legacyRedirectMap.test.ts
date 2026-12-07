@@ -12,7 +12,7 @@ test('numbered retired blog series redirect directly to their existing destinati
     'safeorstolen-offline-mode-verify-without-internet': '/app',
     'playstation-5-serial-number-verification-guide': '/check-ps5',
     'tesla-model-3-vin-verification-avoid-stolen-electric-vehicles': '/vin-checker',
-    'los-angeles-imei-verification-phone-fraud-protection': '/how-to-check-if-item-stolen',
+    'los-angeles-imei-verification-phone-fraud-protection': '/how-to-check-if-phone-stolen',
     'stolen-item-checker-in-new-york-city-complete-2025-guide': '/how-to-check-if-item-stolen',
   };
   for (const [slug, destination] of Object.entries(series)) {
