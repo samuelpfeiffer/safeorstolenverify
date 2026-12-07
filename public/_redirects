@@ -314,7 +314,6 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /how-to-check-if-car-is-stolen-before-buying       /check-car    301!
 /how-to-verify-car-not-stolen                      /check-car    301!
 /how-to-check-if-phone-is-stolen                   /check-phone  301!
-/how-to-check-if-laptop-stolen                     /check-laptop 301!
 # NOTE: /how-to-check-if-item-stolen has a real route in AppRoutes.tsx - DO NOT redirect
 
 # ============================================
