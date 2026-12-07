@@ -10,7 +10,7 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/blog/craigslist-facebook-bike-scams": "/how-to-tell-if-marketplace-item-is-stolen",
   "/blog/bought-stolen-bike-what-to-do": "/what-to-do-if-you-bought-something-stolen",
   "/blog/fbi-lost-stolen-gun-database": "/blog/ncic-gun-serial-number-check",
-  "/blog/rolex-serial-number-check-stolen": "/serial-number-checker",
+  "/blog/rolex-serial-number-check-stolen": "/check-watch-stolen",
   "/blog/firearm-serial-number-checker": "/firearms-check",
   "/blog/gun-serial-number-lookup-free": "/firearms-check",
   "/blog/stolen-bike-serial-number-check": "/check-bike",
@@ -38,7 +38,7 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   // Oct 18 2026: old AI-written posts with unsupported claims; send readers to the matching tool page.
   "/blog/craigslist-scam-prevention-item-verification-checklist-1": "/how-to-tell-if-marketplace-item-is-stolen",
   "/blog/ebay-motors-fraud-detection-vin-verification-best-practices-3": "/vin-checker",
-  "/blog/scan-and-verify-using-safeorstolen-camera-feature-11": "/how-to-check-if-item-stolen",
+  "/blog/scan-and-verify-using-safeorstolen-camera-feature-11": "/app",
   // ===== 2026-10-07 Search Console indexing cleanup: every URL Google has shown or the sitemap lists was
   // fetched live. These answered 404, a 'not found' page with a 200 (soft 404), or duplicated another page. =====
   "/albuquerque-stolen-item-check": "/how-to-check-if-item-stolen",
@@ -376,7 +376,7 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/accuracy": "/about",
   "/resellers": "/about",
   "/contact": "/about",
-  "/api-docs": "/about",
+  "/api-docs": "/api",
 
   // ===== ITEM VARIATION REDIRECTS =====
   "/check-iphone": "/imei-checker",
