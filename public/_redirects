@@ -119,7 +119,7 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /for-parents             /faq  301!
 /what-happens-if-you-buy-stolen-goods  /faq  301!
 /stolen-checker-app      /app  301!
-/check-dewalt-tools      /serial-number-checker  301!
+/check-dewalt-tools      /how-to-check-if-tools-stolen  301!
 
 # GSC 404 fix 2026-03-08: 10 true 404 URLs
 /minneapolis-stolen-item-check    /verify  301!
@@ -732,7 +732,8 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 # YouTube subpages without real routes
 /youtube/vin-check                 /youtube  301!
 /youtube/marketplace-safety        /youtube  301!
-/youtube/imei-check                /youtube  301!
+/youtube/imei-check                /imei-checker  301!
+/youtube/stolen-item-check         /how-to-check-if-item-stolen  301!
 
 # ============================================
 # GSC PAGE WITH REDIRECT FIX - Complete list from validation
