@@ -570,7 +570,7 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 # REMOVED: /imei-checker-app has real route (IMEICheckerAppPage) in AppRoutes.tsx
 /stolen-items-database                                          /stolen-database  301!
 /contact                                                        /about  301!
-/api-docs                                                       /about  301!
+/api-docs                                                       /api  301!
 /partnerships                                                   /for-businesses  301!
 # REMOVED: /for-consumers has real route (ForConsumersPage) in AppRoutes.tsx
 /mobile-verification                                            /app  301!
@@ -863,7 +863,6 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /checkout-redirect     /index.html  200
 /verification-success  /index.html  200
 /ai-verify             /index.html  200
-/api-docs              /index.html  200
 /report-stolen         /index.html  200
 /trust-engine          /index.html  200
 /vs-stolenphonechecker /index.html  200
