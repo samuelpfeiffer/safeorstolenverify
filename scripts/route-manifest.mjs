@@ -16,9 +16,12 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Paths that must never be indexed, sitemapped or prerendered. */
+/** Indexable pages that bypass app prerendering. The watch page is served from public/watch. */
+const SITEMAP_ONLY = ['/verify', '/watch/used-phone-imei-check.html'];
+
+/** Paths excluded from app prerendering and, with the exceptions above, from the sitemap. */
 const PRIVATE_EXACT = new Set([
-  '/verify',
+  ...SITEMAP_ONLY,
   '/dashboard',
   '/profile',
   '/auth',
@@ -106,13 +109,6 @@ export function dynamicRoutes() {
 
 /** Public pages that point Google at another page (canonical), so they stay out of the sitemap (Oct 20 2026). */
 const CANONICAL_ELSEWHERE = new Set(['/ai-verify', '/comprehensive-guide']);
-
-/**
- * Nov 21 2026: indexed pages that stay on the private list only so the prerender step skips them.
- * /verify was made indexable Oct 2 (robotsPolicy.ts) but was still left out of the sitemap, so Google
- * kept its Sep 27 "noindex" copy for two months. It belongs in the sitemap.
- */
-const SITEMAP_ONLY = ['/verify'];
 
 /** Final public URL list: router routes minus redirects minus private routes. */
 export function publicRoutes() {
