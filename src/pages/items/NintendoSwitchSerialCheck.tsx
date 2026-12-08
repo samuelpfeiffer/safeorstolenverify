@@ -66,7 +66,7 @@ const NintendoSwitchSerialCheck = () => {
         }
       ]}
       content={{
-        intro: "Check a Nintendo Switch serial number before you buy a used console. Works for the original Switch, Switch Lite, Switch OLED and Switch 2. Results in a few seconds, 1 free check, no credit card.",
+        intro: "Check a Nintendo Switch serial number before you buy a used console. Works for the original Switch, Switch Lite, Switch OLED and Switch 2. Results in a few seconds, 1 free check, no credit card. Need help finding the number? See <a href=\"/where-is-the-serial-number-on-nintendo-switch\">where the serial number is on every Switch</a>, with diagrams.",
         whatIs: "A Switch serial number check looks for that exact console in theft reports. When a Switch is stolen, the owner gives its serial number to the police and can report it on SafeOrStolen. SafeOrStolen searches its own stolen-item reports for the serial number. Nintendo does not offer a public stolen-console lookup, so check the serial here and inspect the console in person.",
         howItWorks: "Type the serial number into the search box. SafeOrStolen searches its stolen-item reports and returns one of three results: reported stolen, possible match, or no report found in the records searched. Each result lists the sources it searched and is saved to your account with the date.",
         whyCheck: "Game consoles are easy to carry and quick to resell, which makes them a common target for theft. If you buy a stolen Switch, police can return it to its owner and you lose what you paid. Checking the serial and matching it on screen takes a few minutes.",

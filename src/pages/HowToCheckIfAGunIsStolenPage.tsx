@@ -164,6 +164,7 @@ const HowToCheckIfAGunIsStolenPage = () => {
         <p className="text-sm mb-8">
           Prefer the full lookup? Use the <Link to="/firearms-check" className="text-primary underline">free gun serial number lookup</Link>.
           You can also scan the serial with your phone camera at <Link to="/verify" className="text-primary underline">/verify</Link>.
+          Not sure where the number is? See <Link to="/where-is-the-serial-number-on-a-gun" className="text-primary underline">where the serial number is on a gun</Link>.
         </p>
 
         <nav aria-label="On this page" className="rounded-lg bg-card p-5 mb-8">
