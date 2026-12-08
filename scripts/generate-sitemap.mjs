@@ -11,7 +11,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { publicRoutes } from './route-manifest.mjs';
+import { publicRoutes, redirectPaths } from './route-manifest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public/sitemap.xml');
@@ -51,11 +51,11 @@ const routes = publicRoutes();
 const SUPABASE_URL = 'https://lxrdzbknktwlubbmlsqe.supabase.co';
 const SUPABASE_ANON =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4cmR6Ymtua3R3bHViYm1sc3FlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDY0NzE3MjAsImV4cCI6MjA2MjA0NzcyMH0.0ic5cOvgvV-tRy-tLAgGfXNJSEOkZD6-RwbG_3Gq2uI';
-const redirectSrc = fs.readFileSync(path.join(ROOT, 'src/utils/legacyRedirectMap.ts'), 'utf-8');
+const redirectSources = redirectPaths();
 const isRedirected = (slug) =>
-  redirectSrc.includes(`"/blog/${slug}"`) ||
-  redirectSrc.includes(`  "${slug}":`) ||
-  redirectSrc.includes(`  "${slug.replace(/-\d+$/, '')}":`);
+  redirectSources.has(`/blog/${slug}`) ||
+  redirectSources.has(slug) ||
+  redirectSources.has(slug.replace(/-\d+$/, ''));
 const blogMeta = new Map();
 try {
   const ctrl = new AbortController();
