@@ -14,6 +14,7 @@ import confetti from 'canvas-confetti';
 import { getOrCreateFingerprint } from '@/hooks/useVerifyGate';
 import { takePendingCheck, clearPendingCheck, pendingCheckUrl, type PendingCheck } from '@/lib/pendingCheck';
 import { trackConfirmedPurchase } from '@/lib/funnelAnalytics';
+import { MAX_PAYMENT_STATUS_RETRIES, shouldRetryPaymentStatusError } from '@/lib/paymentStatusRetry';
 
 const PaymentSuccessPage = () => {
   const [searchParams] = useSearchParams();
@@ -36,6 +37,9 @@ const PaymentSuccessPage = () => {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     setPending(takePendingCheck());
+    function retry(attempt: number) {
+      timer = setTimeout(() => verify(attempt + 1), 2000);
+    }
     async function verify(attempt = 0) {
       if (!sessionId) { setStatusMessage('No payment session was provided.'); setIsLoading(false); return; }
       try {
@@ -49,12 +53,16 @@ const PaymentSuccessPage = () => {
           setReady(true); setStatusMessage('Payment confirmed. Your purchase is active.'); setIsLoading(false);
           confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } }); return;
         }
-        if (attempt < 5 && data?.status !== 'expired') {
-          timer = setTimeout(() => verify(attempt + 1), 2000); return;
+        if (attempt < MAX_PAYMENT_STATUS_RETRIES && data?.status !== 'expired') {
+          retry(attempt); return;
         }
         setStatusMessage(data?.paid ? 'Payment received. Your check is still being activated. Please refresh shortly or contact support.' : 'Payment has not been confirmed. Return to verification to try checkout again.');
-      } catch {
-        if (!cancelled) setStatusMessage('We could not verify payment yet. Please refresh or contact support before paying again.');
+      } catch (error) {
+        if (cancelled) return;
+        if (shouldRetryPaymentStatusError(error, attempt)) {
+          retry(attempt); return;
+        }
+        setStatusMessage('We could not verify payment yet. Please refresh or contact support before paying again.');
       }
       if (!cancelled) setIsLoading(false);
     }
