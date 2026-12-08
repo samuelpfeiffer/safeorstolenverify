@@ -272,7 +272,7 @@ export function ReportStolenForm({ defaultItemType = 'phone', lockItemType = fal
         </Button>
       ) : (
         <Button asChild size="lg" className="w-full">
-          <Link to="/auth?redirect=/report-stolen">Sign in to file your report (free)</Link>
+          <Link to={`/auth?redirect=${encodeURIComponent(identifier ? `/report-stolen?type=${encodeURIComponent(itemType)}&id=${encodeURIComponent(identifier)}` : '/report-stolen')}`}>Sign in to file your report (free)</Link>
         </Button>
       )}
       <p className="text-xs text-muted-foreground text-center">
