@@ -36,6 +36,35 @@ function cleanFingerprint(fp: unknown): string {
   return /^[A-Za-z0-9_\-:.]{6,200}$/.test(s) ? s : '';
 }
 
+
+/**
+ * Dec 8 2026: abandoned-checkout recovery (Samuel approved Dec 8). Every session asks Stripe to keep
+ * a recovery link for 30 days after it expires and shows Stripe's promotional-email checkbox
+ * (US only). When a session expires, stripe-webhook queues a reminder only for buyers who ticked
+ * that box; process-abandoned-checkouts sends it. If Stripe ever refuses these two options for a
+ * session, the session is created without them, so checkout itself can never break because of this.
+ * Stripe refuses consent_collection until the account owner accepts Stripe's promotional-email
+ * terms (Dashboard > Settings > Checkout). After a refusal this server instance skips the options
+ * for an hour, so buyers don't wait on a second Stripe call every time.
+ */
+let recoveryRefusedAt = 0;
+async function createSession(stripe: any, config: any) {
+  if (Date.now() - recoveryRefusedAt < 3600_000) return await stripe.checkout.sessions.create(config);
+  try {
+    return await stripe.checkout.sessions.create({
+      ...config,
+      consent_collection: { promotions: 'auto' },
+      after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
+    });
+  } catch (e: any) {
+    const text = `${e?.param ?? ''} ${e?.message ?? ''}`;
+    if (!/after_expiration|consent|promotion|recovery|privacy/i.test(text)) throw e;
+    recoveryRefusedAt = Date.now();
+    console.warn(`[CREATE-CHECKOUT] Recovery options refused, creating session without them: ${e?.message}`);
+    return await stripe.checkout.sessions.create(config);
+  }
+}
+
 serve(async (req) => {
   const corsPreFlight = handleCorsPreFlight(req);
   if (corsPreFlight) return corsPreFlight;
@@ -164,7 +193,7 @@ serve(async (req) => {
         status: 'pending',
       }).select('id').single();
 
-      const certSession = await stripe.checkout.sessions.create(certConfig);
+      const certSession = await createSession(stripe, certConfig);
       if (certPurchase?.id) {
         await supabaseClient.from('purchases').update({ stripe_session_id: certSession.id }).eq('id', certPurchase.id);
       }
@@ -217,7 +246,7 @@ serve(async (req) => {
         currency: 'usd',
         status: 'pending',
       }).select('id').single();
-      const bizSession = await stripe.checkout.sessions.create(bizConfig);
+      const bizSession = await createSession(stripe, bizConfig);
       if (bizPurchase?.id) {
         await supabaseClient.from('purchases').update({ stripe_session_id: bizSession.id }).eq('id', bizPurchase.id);
       }
@@ -299,7 +328,7 @@ serve(async (req) => {
     }).select('id').single();
     if (purchaseError) console.log(`[CREATE-CHECKOUT] Purchase record error:`, purchaseError);
 
-    const session = await stripe.checkout.sessions.create(sessionConfig);
+    const session = await createSession(stripe, sessionConfig);
     console.log(`[CREATE-CHECKOUT] Session created: ${session.id} (${isGuest ? 'guest' : 'user'}) ${planLabel} item=${itemType || 'unknown'} ${resolvedPriceId ? 'price=' + resolvedPriceId : ''}`);
 
     if (purchaseRecord?.id) {
