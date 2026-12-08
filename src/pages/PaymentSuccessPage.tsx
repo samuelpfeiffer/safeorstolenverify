@@ -30,6 +30,7 @@ const PaymentSuccessPage = () => {
   }>({});
 
   const sessionId = searchParams.get('session_id');
+  const isBusiness = searchParams.get('plan') === 'business';
   const verificationId = searchParams.get('verification_id');
   // Oct 5 2026: the item the visitor paid to check (saved before checkout), so we can run it now.
   const [pending, setPending] = useState<PendingCheck | null>(null);
@@ -147,7 +148,7 @@ const PaymentSuccessPage = () => {
                 <div className="bg-muted/50 rounded-lg p-4 space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Product</span>
-                    <span className="font-medium">{pending ? `Full check for ${pending.q}` : 'SafeOrStolen purchase'}</span>
+                    <span className="font-medium">{isBusiness ? 'SafeOrStolen Business plan' : pending ? `Full check for ${pending.q}` : 'SafeOrStolen purchase'}</span>
                   </div>
                   {sessionId && (
                     <div className="flex justify-between text-sm">

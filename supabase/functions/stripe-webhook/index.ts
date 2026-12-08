@@ -29,6 +29,9 @@ const TIER_CONFIG: Record<string, { tier: string; limit: number | null }> = {
 const LOOKUP_TIERS: Record<string, { tier: string; limit: number | null }> = {
   'sos_single_399': { tier: 'pay_per_use', limit: 1 },
   'sos_monthly_1499': { tier: 'unlimited', limit: null },
+  // Dec 8 2026: Business plan, $49 a month per location (create-checkout plan 'business').
+  // 'enterprise' maps to subscriptions.plan 'business' below.
+  'sos_business_4900': { tier: 'enterprise', limit: null },
 };
 
 const TIER_LIMITS: Record<string, number | null> = {

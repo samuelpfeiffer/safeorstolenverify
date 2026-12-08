@@ -10,6 +10,25 @@ const PRODUCTION_BASE_URL = 'https://safeorstolen.com';
 const UNIVERSAL_PRICE_ID = 'price_1UaFfUGxnZLw8J7OhpJBpwCB';
 const MONTHLY_PRICE_ID = 'price_1T8uToGxnZLw8J7O6GcOuV1w';
 const CERTIFICATE_AMOUNT = 499;
+// Dec 8 2026 (owner said yes): the Business plan, $49 a month per store location, paid online.
+// The price is found by its lookup key and made once if it doesn't exist yet; stripe-webhook maps
+// the same key to plan 'business' (unlimited checks, 100 phone blacklist checks, stolen alerts).
+const BUSINESS_LOOKUP_KEY = 'sos_business_4900';
+const BUSINESS_AMOUNT = 4900;
+const MAX_BUSINESS_LOCATIONS = 50;
+
+async function businessPriceId(stripe: any): Promise<string> {
+  const found = await stripe.prices.list({ lookup_keys: [BUSINESS_LOOKUP_KEY], active: true, limit: 1 });
+  if (found?.data?.[0]?.id) return found.data[0].id;
+  const created = await stripe.prices.create({
+    currency: 'usd',
+    unit_amount: BUSINESS_AMOUNT,
+    recurring: { interval: 'month' },
+    lookup_key: BUSINESS_LOOKUP_KEY,
+    product_data: { name: 'SafeOrStolen Business plan (per store location)' },
+  });
+  return created.id;
+}
 
 function cleanFingerprint(fp: unknown): string {
   if (typeof fp !== 'string') return '';
@@ -151,6 +170,59 @@ serve(async (req) => {
       }
       console.log(`[CREATE-CHECKOUT] Certificate session ${certSession.id} for ${proofId}`);
       return new Response(JSON.stringify({ url: certSession.url, sessionId: certSession.id }),
+        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
+    if (body?.plan === 'business') {
+      // A store's plan belongs to its account, so the owner signs in (or signs up) first.
+      if (!user) {
+        return new Response(JSON.stringify({ error: "Please sign in to continue", code: "NO_AUTH" }),
+          { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+      const n = Math.floor(Number(body?.locations));
+      const locations = Number.isFinite(n) ? Math.min(Math.max(n, 1), MAX_BUSINESS_LOCATIONS) : 1;
+      const priceIdBusiness = await businessPriceId(stripe);
+      let bizCustomerId: string | undefined;
+      if (user.email) {
+        const customers = await stripe.customers.list({ email: user.email, limit: 1 });
+        bizCustomerId = customers.data.length > 0 ? customers.data[0].id : undefined;
+      }
+      const bizMetadata: Record<string, string> = {
+        user_id: user.id,
+        guest: 'false',
+        fingerprint,
+        plan_name: 'Business',
+        purchase_type: 'business',
+        locations: String(locations),
+      };
+      const bizConfig: any = {
+        mode: 'subscription',
+        line_items: [{ price: priceIdBusiness, quantity: locations }],
+        metadata: bizMetadata,
+        subscription_data: { metadata: bizMetadata },
+        success_url: `${PRODUCTION_BASE_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}&plan=business`,
+        cancel_url: `${PRODUCTION_BASE_URL}/business-plan?checkout=cancelled`,
+        allow_promotion_codes: true,
+        automatic_tax: { enabled: true },
+        billing_address_collection: 'auto',
+      };
+      if (bizCustomerId) { bizConfig.customer = bizCustomerId; bizConfig.customer_update = { address: 'auto', name: 'auto' }; }
+      else if (user.email) bizConfig.customer_email = user.email;
+
+      const { data: bizPurchase } = await supabaseClient.from('purchases').insert({
+        user_id: user.id,
+        fingerprint: fingerprint || null,
+        stripe_session_id: 'creating',
+        amount: 0,
+        currency: 'usd',
+        status: 'pending',
+      }).select('id').single();
+      const bizSession = await stripe.checkout.sessions.create(bizConfig);
+      if (bizPurchase?.id) {
+        await supabaseClient.from('purchases').update({ stripe_session_id: bizSession.id }).eq('id', bizPurchase.id);
+      }
+      console.log(`[CREATE-CHECKOUT] Business session ${bizSession.id} locations=${locations}`);
+      return new Response(JSON.stringify({ url: bizSession.url, sessionId: bizSession.id }),
         { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 

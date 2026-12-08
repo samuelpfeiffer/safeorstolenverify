@@ -1,14 +1,21 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { Link } from '@/lib/router-compat';
 import { PageSEO } from '@/components/seo/PageSEO';
 import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { useUnifiedAuth } from '@/hooks/useUnifiedAuth';
+import { getOrCreateFingerprint } from '@/hooks/useVerifyGate';
+import { trackCheckout, trackFunnelStage } from '@/lib/funnelAnalytics';
 
 /**
  * Nov 30 2026: the SafeOrStolen Business plan for pawn shops, gun dealers and resellers.
  * $49 a month per location. Everything listed here already works on the site; the only
  * business-only extra is a larger phone blacklist allowance (plan 'business' in
- * src/lib/verification/engine.server.ts). Shops are set up by hand for now, so the form
- * opens an email to the founder instead of a checkout.
+ * src/lib/verification/engine.server.ts).
+ * Dec 8 2026 (owner said yes): stores pay online. create-checkout { plan: 'business', locations }
+ * opens a Stripe subscription at $49 per location, and stripe-webhook grants plan 'business'.
+ * The email form stays for shops that want setup help first.
  */
 const PRICE = '$49';
 const CONTACT = 'safeorstolenmail@gmail.com';
@@ -46,9 +53,75 @@ const FAQS = [
   },
   {
     question: 'How do we get started?',
-    answer: `Send us your store name, how many locations you have and roughly how many items you take in a week, using the form on this page or by email to ${CONTACT}. We set up your account with you, usually the same day.`,
+    answer: `Pick how many locations you have and start the plan on this page. You pay through Stripe, and the plan is on your account as soon as the payment goes through. If you'd like us to set things up with you first, use the form further down or email ${CONTACT}, and we'll answer, usually the same day.`,
   },
 ];
+
+function StartCheckout() {
+  const { user } = useUnifiedAuth();
+  const [locations, setLocations] = useState(1);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const inFlight = useRef(false);
+  const total = 49 * locations;
+
+  const start = async () => {
+    if (inFlight.current) return;
+    if (!user) {
+      window.location.href = `/auth?redirect=${encodeURIComponent('/business-plan#start')}`;
+      return;
+    }
+    inFlight.current = true;
+    setBusy(true);
+    setError(null);
+    try {
+      let fingerprint: string | null = null;
+      try { fingerprint = getOrCreateFingerprint(); } catch { fingerprint = null; }
+      const { data, error: err } = await supabase.functions.invoke('create-checkout', {
+        body: { plan: 'business', locations, fingerprint },
+      });
+      if (err || typeof data?.url !== 'string' || !data.url.trim()) throw new Error("Checkout didn't open. Tap the button again.");
+      trackCheckout('monthly');
+      window.location.href = data.url;
+    } catch (e) {
+      trackFunnelStage('checkout_failed');
+      setError(e instanceof Error ? e.message : "Checkout didn't open. Tap the button again.");
+      inFlight.current = false;
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="rounded-xl border border-border bg-background p-5">
+      <label className="text-sm font-medium" htmlFor="biz-locations">How many store locations?</label>
+      <div className="mt-2 flex items-center gap-3">
+        <input
+          id="biz-locations"
+          type="number"
+          min={1}
+          max={50}
+          value={locations}
+          onChange={(e) => {
+            const n = Math.floor(Number(e.target.value));
+            setLocations(Number.isFinite(n) ? Math.min(Math.max(n, 1), 50) : 1);
+          }}
+          className="w-24 rounded-lg border border-border bg-background px-3 py-2 text-sm"
+        />
+        <p className="text-sm text-muted-foreground">
+          {locations} × {PRICE} = <span className="font-semibold text-foreground">${total} a month</span>
+        </p>
+      </div>
+      <Button size="lg" className="mt-4 w-full sm:w-auto" onClick={start} disabled={busy}>
+        {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
+        {user ? `Start the Business plan, $${total} a month` : 'Sign in to start the Business plan'}
+      </Button>
+      <p className="mt-3 text-xs text-muted-foreground">
+        You pay through Stripe. Sales tax is added at checkout where it applies. No contract, cancel anytime from your dashboard.
+      </p>
+      {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
+    </div>
+  );
+}
 
 function StartForm() {
   const [form, setForm] = useState({ store: '', name: '', email: '', phone: '', locations: '1', volume: '', software: '' });
@@ -120,7 +193,7 @@ export default function BusinessPlanPage() {
         description="Stolen item checks for pawn shops, gun dealers and resellers: unlimited serial, gun, IMEI and VIN checks, bulk checks of 100 items, 100 phone blacklist checks a month. $49 per location."
         keywords="stolen check service for pawn shops, pawn shop stolen property check cost, gun dealer serial number check service, bulk stolen serial number check, pawn shop imei blacklist check, safeorstolen business plan"
         canonical="/business-plan"
-        modifiedTime="2026-11-30"
+        modifiedTime="2026-12-08"
         breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'For businesses', url: '/for-businesses' }, { name: 'Business plan', url: '/business-plan' }]}
         structuredData={structuredData}
       />
@@ -135,9 +208,9 @@ export default function BusinessPlanPage() {
               to keep with your tickets.
             </p>
             <p className="text-3xl font-bold mb-1">{PRICE} <span className="text-base font-normal text-muted-foreground">a month per location</span></p>
-            <p className="text-sm text-muted-foreground mb-6">No contract. Cancel anytime. Updated November 30, 2026.</p>
+            <p className="text-sm text-muted-foreground mb-6">No contract. Cancel anytime. Updated December 8, 2026.</p>
             <div className="flex flex-wrap gap-3">
-              <Button size="lg" asChild><a href="#start">Set up my store</a></Button>
+              <Button size="lg" asChild><a href="#start">Start the Business plan</a></Button>
               <Button size="lg" variant="outline" asChild><Link to="/bulk-check">See the bulk check</Link></Button>
             </div>
           </div>
@@ -164,7 +237,13 @@ export default function BusinessPlanPage() {
 
         <section id="start" className="px-4 py-12 bg-card/30">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold mb-2">Set up your store</h2>
+            <h2 className="text-2xl font-bold mb-2">Start the Business plan</h2>
+            <p className="text-muted-foreground mb-6">
+              Choose your number of locations and pay online. Your store account has the Business plan as soon as the
+              payment goes through.
+            </p>
+            <StartCheckout />
+            <h3 className="text-lg font-semibold mt-10 mb-2">Want help setting up first?</h3>
             <p className="text-muted-foreground mb-6">
               Tell us a little about your shop and we'll set up your account with you, usually the same day.
             </p>
