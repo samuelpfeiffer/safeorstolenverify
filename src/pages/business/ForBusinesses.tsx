@@ -8,16 +8,20 @@ import { Button } from '@/components/ui/button';
  * $99 business plans with a 30-day free trial, an embeddable widget and REST API, POS/Shopify
  * integrations, multi-location dashboards, compliance reports "in all 50 states", an ROI calculator
  * and invented loss figures. This version describes only what a business can use today.
+ * Dec 8 2026: the $49 per location Business plan (/business-plan, live since Nov 30) and the
+ * /verify-api endpoint (/api) are real now, so the pricing, API and staff answers point to them.
  */
 
-const UPDATED = 'October 7, 2026';
+const UPDATED = 'December 8, 2026';
 
 const WHAT_YOU_GET: string[][] = [
   ['Single checks', 'Type or paste a serial number, IMEI, VIN or plate at /verify and get a result in a few seconds.', 'Every account, 1 free check'],
-  ['Bulk check', 'Paste up to 100 numbers, or upload a .csv or .txt file, at /bulk-check. Download the results as a CSV.', 'Built for the $10/month plan'],
+  ['Bulk check', 'Paste up to 100 numbers, or upload a .csv or .txt file, at /bulk-check. Download the results as a CSV.', '$10 monthly plan and Business plan'],
   ['Dated check history', 'Every check is saved to your account with the date and time, the result and the sources searched.', 'Every account'],
-  ['Verification certificate', 'A dated record with its own link that shows you checked an item. You can show it to a customer or keep it in the file.', '$4.99, free on the monthly plan'],
-  ['Phone blacklist check', 'Checks an IMEI against the lost and stolen carrier blacklist.', 'Paid; up to 20 a month on the monthly plan'],
+  ['Verification certificate', 'A dated record with its own link that shows you checked an item. You can show it to a customer or keep it in the file.', '$4.99, included on both monthly plans'],
+  ['Phone blacklist check', 'Checks an IMEI against the lost and stolen carrier blacklist.', '20 a month on the $10 plan, 100 a month on the Business plan'],
+  ['Stolen alerts', "Save an item you took in and we re-check it every morning for 30 days, then email you if it's reported stolen.", '$10 monthly plan and Business plan'],
+  ['Setup help', 'We set up your store account with you and answer by email, usually the same day.', 'Business plan, $49 a month per location'],
 ];
 
 const SOURCES: string[][] = [
@@ -38,7 +42,7 @@ const FAQS = [
   {
     question: 'How much does SafeOrStolen cost for a business?',
     answer:
-      'There is no separate business price. Every account gets 1 free check with no credit card. After that it is $4.99 for 1 check or $10 a month for unlimited checks, which is the plan bulk checking is built for. Phone blacklist checks are capped at 20 a month on that plan. You can cancel anytime, and there is a 30-day refund on the monthly plan.',
+      'Most stores use the Business plan: $49 a month for each location, with unlimited checks for your staff, bulk checks of up to 100 items, 100 phone blacklist checks a month, stolen alerts and setup help (safeorstolen.com/business-plan). A one-person shop that takes in few phones can start on the $10 monthly plan, which has the same unlimited checks and bulk checks with 20 phone blacklist checks a month. Every account starts with 1 free check and no credit card. Single checks are $4.99. Both monthly plans cancel anytime.',
   },
   {
     question: 'Does SafeOrStolen search police records?',
@@ -51,14 +55,14 @@ const FAQS = [
       "No. State and local laws set what a pawnbroker or secondhand dealer must record, report and hold, and a SafeOrStolen check doesn't replace any of it. What it adds is a dated record that you looked the item up before you bought it. See /state-pawnshop-laws for how each state licenses pawnshops, then confirm the current rules with your regulator.",
   },
   {
-    question: 'Is there an API or a widget for my website?',
+    question: 'Is there an API for my store software?',
     answer:
-      "Not a public one. There are no API keys, plugins or embeddable widgets to sign up for today. You can link a listing or your own site to a check with a URL like safeorstolen.com/verify?q=NUMBER, and run lists through the bulk check. If you need programmatic access, email safeorstolenmail@gmail.com with your item types and volume.",
+      "Yes. A signed-in account can send a number to POST safeorstolen.com/verify-api and get back the same result the website shows (see safeorstolen.com/api). You can also link a listing or your own site straight to a check with a URL like safeorstolen.com/verify?q=NUMBER, and run a day's intake through the bulk check. For help connecting your pawn or point-of-sale software, email safeorstolenmail@gmail.com.",
   },
   {
     question: 'Can several employees use one account?',
     answer:
-      "There are no separate employee logins or role permissions. A business can share one account, and every check run on it lands in the same dated history, which makes it easy to pull up what was checked and when. If you need separate logins for each location, email safeorstolenmail@gmail.com.",
+      "Yes. Everyone at a location signs in to the store account, and every check lands in the same dated history, so the owner can pull up what was checked and when. On the Business plan each location gets its own account, set up with you.",
   },
   {
     question: 'What should we do if an item comes back reported stolen?',
@@ -82,8 +86,9 @@ export default function ForBusinesses() {
       offers: [
         { '@type': 'Offer', price: '4.99', priceCurrency: 'USD', description: '1 check' },
         { '@type': 'Offer', price: '10.00', priceCurrency: 'USD', description: 'Unlimited checks per month' },
+        { '@type': 'Offer', price: '49.00', priceCurrency: 'USD', description: 'Business plan, per store location per month', url: 'https://safeorstolen.com/business-plan' },
       ],
-      dateModified: '2026-10-07',
+      dateModified: '2026-12-08',
     },
     {
       '@context': 'https://schema.org',
@@ -99,7 +104,7 @@ export default function ForBusinesses() {
         description="How pawn shops, dealers and resellers check if items are stolen with SafeOrStolen: single and bulk checks, what each check searches, pricing, and the dated record you keep."
         keywords="stolen item check for businesses, bulk serial number check, stolen goods check for resellers, pawn shop stolen check, bulk imei check, bulk vin check, secondhand dealer stolen property check"
         canonical="/for-businesses"
-        modifiedTime="2026-10-07"
+        modifiedTime="2026-12-08"
         breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'For businesses', url: '/for-businesses' }]}
         structuredData={structuredData}
       />
@@ -117,6 +122,7 @@ export default function ForBusinesses() {
             <div className="flex flex-col sm:flex-row gap-3">
               <Button size="lg" asChild><Link to="/bulk-check">Check a list of serials</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/verify">Check one item</Link></Button>
+              <Button size="lg" variant="outline" asChild><Link to="/business-plan">Business plan, $49 per location</Link></Button>
             </div>
             <p className="text-sm text-muted-foreground mt-4">1 free check · No credit card · Updated {UPDATED}</p>
           </div>
@@ -126,7 +132,8 @@ export default function ForBusinesses() {
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">What a business can use today</h2>
             <p className="text-muted-foreground mb-6">
-              There is one set of tools and one price list for everyone. Nothing below needs a contract or a sales call.
+              Two monthly plans cover a store: $10 a month for a small counter, or the Business plan at $49 a month per
+              location for busy shops. Neither needs a contract.
             </p>
             <div className="overflow-x-auto rounded-lg border border-border">
               <table className="w-full text-left text-sm">
@@ -225,12 +232,13 @@ export default function ForBusinesses() {
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold mb-3">Try it on today's intake</h2>
             <p className="text-muted-foreground mb-6">
-              Create a free account and run 1 check. If it fits your counter, the $10 monthly plan covers unlimited
-              checks. Questions about volume or setup: safeorstolenmail@gmail.com. SafeOrStolen is based in Peoria, AZ.
+              Create a free account and run 1 check. When it fits your counter, the Business plan covers your whole
+              staff for $49 a month per location, and a small shop can start at $10 a month. Questions about volume or
+              setup: safeorstolenmail@gmail.com. SafeOrStolen is based in Peoria, AZ.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button size="lg" asChild><Link to="/bulk-check">Open the bulk check</Link></Button>
-              <Button size="lg" variant="outline" asChild><Link to="/pricing">See pricing</Link></Button>
+              <Button size="lg" variant="outline" asChild><Link to="/business-plan">Start the Business plan</Link></Button>
               <Button size="lg" variant="outline" asChild><a href="mailto:safeorstolenmail@gmail.com">Email us</a></Button>
             </div>
           </div>

@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
  * shared template, whose fixed copy offered a free trial and a support@ address that isn't ours.
  */
 
-const UPDATED = 'October 7, 2026';
+const UPDATED = 'December 8, 2026';
 
 const READS: string[][] = [
   ['A SafeOrStolen theft report filed before the claimed loss date', 'The item may have been reported stolen by someone else earlier. Ask how the claimant came to own it.'],
@@ -50,7 +50,7 @@ const FAQS = [
   {
     question: 'How much does it cost an insurance company?',
     answer:
-      'The same as everyone: 1 free check when you sign up, no credit card needed, then $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime, with a 30-day refund on the monthly plan. There is no separate enterprise price list. Ask at safeorstolenmail@gmail.com if you need something else.',
+      'The same as everyone: 1 free check when you sign up, no credit card needed, then $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime, with a 30-day refund on the monthly plan. Teams that check a lot of items can use the Business plan, $49 a month per location (safeorstolen.com/business-plan), or ask at safeorstolenmail@gmail.com about higher volume.',
   },
 ];
 
@@ -65,7 +65,7 @@ const ForInsuranceCompanies = () => {
       provider: { '@type': 'Organization', name: 'SafeOrStolen', url: 'https://safeorstolen.com' },
       areaServed: { '@type': 'Country', name: 'United States' },
       description: 'Serial number, IMEI and VIN checks that adjusters can run on items in a theft claim.',
-      dateModified: '2026-10-07',
+      dateModified: '2026-12-08',
     },
     {
       '@context': 'https://schema.org',
@@ -81,7 +81,7 @@ const ForInsuranceCompanies = () => {
         description="How adjusters check the serial numbers, IMEIs and VINs in a theft claim: earlier theft reports, listings after the loss date, bulk checks, and what each result means."
         keywords="claims verification, claims verification services, theft claim verification, stolen property claim verification, claim validation service, insurance serial number check, claims verification web sources"
         canonical="/for-insurance-companies"
-        modifiedTime="2026-10-07"
+        modifiedTime="2026-12-08"
         breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'For businesses', url: '/for-businesses' }, { name: 'Insurance companies', url: '/for-insurance-companies' }]}
         structuredData={structuredData}
       />
