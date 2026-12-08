@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Loader2, CheckCircle2, AlertCircle, ImagePlus, X, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -39,6 +39,16 @@ export function ReportStolenForm({ defaultItemType = 'phone', lockItemType = fal
   const { user } = useAuth();
   const [itemType, setItemType] = useState<string>(defaultItemType);
   const [identifier, setIdentifier] = useState('');
+  // Dec 8 2026: a check result links here with ?type=&id= so a theft victim who just
+  // checked their own number doesn't have to type it again. Read after mount so the
+  // server-rendered form and the first client render match.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const t = q.get('type') || '';
+    const id = (q.get('id') || '').slice(0, 50);
+    if (!lockItemType && ITEM_TYPES.some((x) => x.value === t)) setItemType(t);
+    if (id) setIdentifier(id);
+  }, [lockItemType]);
   const [brand, setBrand] = useState('');
   const [model, setModel] = useState('');
   const [description, setDescription] = useState('');

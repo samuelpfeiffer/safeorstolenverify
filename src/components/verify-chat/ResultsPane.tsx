@@ -320,6 +320,22 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
  <Share2 className="w-4 h-4 text-primary" /> Share this check with the buyer or seller
  </button>
 
+ {/* Dec 8 2026: the registry only grows when owners report thefts. Most serial-number
+     checks (consoles, laptops, tools) have no police feed, so owner reports are what
+     let the next buyer's check find a stolen item. */}
+ {current.status !== 'stolen' && current.status !== 'lost' && (() => {
+ const kind = toCanonicalItemType(current.itemType);
+ const reportType = kind === 'serial' ? 'electronics' : kind;
+ const href = `/report-stolen?type=${encodeURIComponent(reportType)}&id=${encodeURIComponent(current.identifier)}`;
+ return (
+ <p className="text-xs text-muted-foreground text-center leading-relaxed">
+ Was this taken from you?{' '}
+ <a href={href} className="text-primary font-semibold hover:underline">File a free theft report</a>{' '}
+ with your police report. Once it's reviewed, anyone who checks this number is warned.
+ </p>
+ );
+ })()}
+
  <RegistryReportNotice providers={current.providers as any} />
  <LookupActivityNotice activity={current.lookupActivity} />
 
