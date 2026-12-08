@@ -43,8 +43,13 @@ function cleanFingerprint(fp: unknown): string {
  * (US only). When a session expires, stripe-webhook queues a reminder only for buyers who ticked
  * that box; process-abandoned-checkouts sends it. If Stripe ever refuses these two options for a
  * session, the session is created without them, so checkout itself can never break because of this.
+ * Stripe refuses consent_collection until the account owner accepts Stripe's promotional-email
+ * terms (Dashboard > Settings > Checkout). After a refusal this server instance skips the options
+ * for an hour, so buyers don't wait on a second Stripe call every time.
  */
+let recoveryRefusedAt = 0;
 async function createSession(stripe: any, config: any) {
+  if (Date.now() - recoveryRefusedAt < 3600_000) return await stripe.checkout.sessions.create(config);
   try {
     return await stripe.checkout.sessions.create({
       ...config,
@@ -54,6 +59,7 @@ async function createSession(stripe: any, config: any) {
   } catch (e: any) {
     const text = `${e?.param ?? ''} ${e?.message ?? ''}`;
     if (!/after_expiration|consent|promotion|recovery|privacy/i.test(text)) throw e;
+    recoveryRefusedAt = Date.now();
     console.warn(`[CREATE-CHECKOUT] Recovery options refused, creating session without them: ${e?.message}`);
     return await stripe.checkout.sessions.create(config);
   }
