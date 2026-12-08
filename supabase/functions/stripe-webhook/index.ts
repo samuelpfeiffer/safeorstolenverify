@@ -631,7 +631,7 @@ serve(async (req) => {
         case "checkout.session.expired": {
           // Dec 8 2026: queue one reminder for a buyer who left checkout, only when they ticked
           // Stripe's promotional-email box and Stripe kept a recovery link. Stripe returns the
-          // email only with that consent. send-checkout-recoveries sends it. Never fails the event.
+          // email only with that consent. process-abandoned-checkouts sends it. Never fails the event.
           const session = event.data.object as any;
           try {
             await supabaseClient.from('purchases').update({ status: 'expired' })

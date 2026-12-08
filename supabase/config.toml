@@ -170,5 +170,5 @@ verify_jwt = true
 [functions.sms-verify]
 verify_jwt = false
 
-[functions.send-checkout-recoveries]
+[functions.process-abandoned-checkouts]
 verify_jwt = false

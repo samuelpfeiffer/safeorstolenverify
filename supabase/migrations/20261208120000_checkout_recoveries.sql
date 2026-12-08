@@ -1,6 +1,6 @@
 -- Dec 8 2026: abandoned-checkout reminders (Samuel approved Dec 8).
 -- stripe-webhook queues one row per expired Stripe checkout when the buyer ticked Stripe's
--- promotional-email box; send-checkout-recoveries emails the recovery link once.
+-- promotional-email box; process-abandoned-checkouts emails the recovery link once.
 create table if not exists public.checkout_recoveries (
   id uuid primary key default gen_random_uuid(),
   stripe_session_id text not null unique,
@@ -37,7 +37,7 @@ where not exists (select 1 from public.app_config where key = 'checkout_recovery
 select cron.unschedule('checkout-recovery-hourly') where exists (select 1 from cron.job where jobname = 'checkout-recovery-hourly');
 select cron.schedule('checkout-recovery-hourly', '23 * * * *', $$
   select net.http_post(
-    url := 'https://lxrdzbknktwlubbmlsqe.supabase.co/functions/v1/send-checkout-recoveries',
+    url := 'https://lxrdzbknktwlubbmlsqe.supabase.co/functions/v1/process-abandoned-checkouts',
     headers := jsonb_build_object('Content-Type','application/json','x-recovery-secret',(select value from public.app_config where key='checkout_recovery_cron_secret')),
     body := '{"mode":"send"}'::jsonb,
     timeout_milliseconds := 120000

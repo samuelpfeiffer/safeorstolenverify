@@ -41,7 +41,7 @@ function cleanFingerprint(fp: unknown): string {
  * Dec 8 2026: abandoned-checkout recovery (Samuel approved Dec 8). Every session asks Stripe to keep
  * a recovery link for 30 days after it expires and shows Stripe's promotional-email checkbox
  * (US only). When a session expires, stripe-webhook queues a reminder only for buyers who ticked
- * that box; send-checkout-recoveries sends it. If Stripe ever refuses these two options for a
+ * that box; process-abandoned-checkouts sends it. If Stripe ever refuses these two options for a
  * session, the session is created without them, so checkout itself can never break because of this.
  */
 async function createSession(stripe: any, config: any) {
