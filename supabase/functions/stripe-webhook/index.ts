@@ -202,6 +202,23 @@ serve(async (req) => {
           console.log(`Processing checkout completion for session ${session.id}`);
           console.log(`Session mode: ${session.mode}, payment_status: ${session.payment_status}`);
 
+          // Dec 8 2026: a buyer who comes back and pays gets no checkout reminder, and a paid
+          // recovery link is counted as recovered.
+          try {
+            const paidEmail = (session.customer_details?.email || '').trim().toLowerCase();
+            const nowIso = new Date().toISOString();
+            if (session.recovered_from) {
+              await supabaseClient.from('checkout_recoveries').update({ converted_at: nowIso })
+                .eq('stripe_session_id', session.recovered_from).is('converted_at', null);
+            }
+            if (paidEmail) {
+              await supabaseClient.from('checkout_recoveries').update({ converted_at: nowIso })
+                .eq('email', paidEmail).is('sent_at', null).is('converted_at', null);
+            }
+          } catch (recoveryError) {
+            console.error(`[RECOVERY] Could not mark ${session.id} as paid: ${(recoveryError instanceof Error ? recoveryError.message : String(recoveryError))}`);
+          }
+
           const metadata = session.metadata || {};
           const purchaseType = metadata.purchase_type || 'subscription';
           const userId = metadata.user_id || undefined;
@@ -608,6 +625,38 @@ serve(async (req) => {
 
         case "payment_intent.payment_failed": {
           console.log(`Payment failed: ${event.data.object.id}`);
+          break;
+        }
+
+        case "checkout.session.expired": {
+          // Dec 8 2026: queue one reminder for a buyer who left checkout, only when they ticked
+          // Stripe's promotional-email box and Stripe kept a recovery link. Stripe returns the
+          // email only with that consent. send-checkout-recoveries sends it. Never fails the event.
+          const session = event.data.object as any;
+          try {
+            await supabaseClient.from('purchases').update({ status: 'expired' })
+              .eq('stripe_session_id', session.id).eq('status', 'pending');
+            const email: string | undefined = session.customer_details?.email || undefined;
+            const url: string | undefined = session.after_expiration?.recovery?.url || undefined;
+            const consent = session.consent?.promotions;
+            if (consent !== 'opt_in' || !email || !url) {
+              console.log(`[RECOVERY] ${session.id} not queued (consent=${consent ?? 'none'}, email=${email ? 'yes' : 'no'}, link=${url ? 'yes' : 'no'})`);
+              break;
+            }
+            const expiresAt = session.after_expiration?.recovery?.expires_at;
+            const { error: queueError } = await supabaseClient.from('checkout_recoveries').upsert({
+              stripe_session_id: session.id,
+              email: email.trim().toLowerCase(),
+              user_id: session.metadata?.user_id || null,
+              plan_name: session.metadata?.plan_name || (session.mode === 'subscription' ? 'Monthly' : null),
+              recovery_url: url,
+              recovery_expires_at: expiresAt ? new Date(expiresAt * 1000).toISOString() : null,
+            }, { onConflict: 'stripe_session_id', ignoreDuplicates: true });
+            if (queueError) console.error(`[RECOVERY] Could not queue ${session.id}: ${queueError.message}`);
+            else console.log(`[RECOVERY] Queued reminder for ${session.id}`);
+          } catch (recoveryError) {
+            console.error(`[RECOVERY] ${session.id}: ${(recoveryError instanceof Error ? recoveryError.message : String(recoveryError))}`);
+          }
           break;
         }
 
