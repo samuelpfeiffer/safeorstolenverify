@@ -15,7 +15,7 @@ const SamsungIMEICheck = () => {
       metaDescription="Check if a used Samsung Galaxy is stolen: find the IMEI, run a free IMEI check, and make the seller remove their Google and Samsung accounts before you pay."
       h1="How to Check if a Samsung Phone Is Stolen"
       itemType="Samsung Phone"
-      dateModified="2026-10-07"
+      dateModified="2026-12-08"
       searchType="imei"
       searchPlaceholder="Enter the Galaxy's 15-digit IMEI"
       keywords={[
@@ -39,10 +39,10 @@ const SamsungIMEICheck = () => {
           table: {
             columns: ['Where', 'How', 'Notes'],
             rows: [
-              ['Dial code', 'Open the Phone app and dial *#06#', 'Works on every Galaxy phone. Dual-SIM models show two IMEIs'],
+              ['Dial code', 'Open the Phone app and dial *#06#', 'Samsung says this works where your carrier supports it. Dual-SIM models show two IMEIs'],
               ['Settings', 'Settings > About phone', 'IMEI is listed near the top. Tap Status information on some models for more detail'],
               ['Original box', 'Barcode label on the side or back of the box', 'Must match the phone exactly'],
-              ['Locked phone', 'Tap Emergency call on the lock screen and dial *#06#', 'Shows the IMEI without unlocking the phone on most models'],
+              ['Back of the phone', 'Small print near the bottom of the back', 'Samsung prints the IMEI and serial number there; on models with a removable battery, look under the battery'],
             ],
           },
         },
@@ -84,7 +84,7 @@ const SamsungIMEICheck = () => {
       ]}
       content={{
         intro:
-          'Check a used Samsung Galaxy before you pay: run the IMEI, then make sure the seller removes their Google and Samsung accounts while you watch. This works for the S, A, Z Fold and Z Flip series and older Galaxy phones. For a Pixel, Motorola or OnePlus, see <a href="/check-android">how to check an Android phone</a>.',
+          'Check a used Samsung Galaxy before you pay: run the IMEI, then make sure the seller removes their Google and Samsung accounts while you watch. This works for the S, A, Z Fold and Z Flip series and older Galaxy phones. For a Pixel, Motorola or OnePlus, see <a href="/check-android">how to check an Android phone</a>. Not sure where the IMEI is? See <a href="/where-is-the-serial-number-on-samsung-galaxy">where to find the IMEI on a Samsung Galaxy</a>, with diagrams.',
         whatIs:
           'A stolen Galaxy is usually caught one of two ways: its IMEI shows up in a theft report, or it is still tied to the owner\'s Google or Samsung account. The IMEI check covers the first, and watching the seller remove their accounts covers the second. The <a href="/imei-checker">free IMEI check</a> page explains what each result means.',
         howItWorks:

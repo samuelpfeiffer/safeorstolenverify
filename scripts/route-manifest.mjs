@@ -101,10 +101,17 @@ export function redirectPaths() {
   return out;
 }
 
-/** Dynamic pages with a fixed, known list of params (Oct 5 2026: gun state lookup pages). */
+/** Dynamic pages with a fixed, known list of params (Oct 5 2026: gun state lookup pages; Dec 8 2026: California county pages). */
 export function dynamicRoutes() {
   const src = fs.readFileSync(path.join(ROOT, 'src/data/gunTheftStats.ts'), 'utf-8');
-  return [...src.matchAll(/slug: '([a-z-]+)'/g)].map((m) => `/gun-serial-number-lookup/${m[1]}`);
+  const states = [...src.matchAll(/slug: '([a-z-]+)'/g)].map((m) => `/gun-serial-number-lookup/${m[1]}`);
+  // Dec 8 2026: California county pages (/california-stolen-gun-statistics/<county>) are live but were
+  // missing from the published sitemap, because the route is dynamic. Only counties with hasPage get a page.
+  const ca = fs.readFileSync(path.join(ROOT, 'src/data/californiaCountyGunReports.ts'), 'utf-8');
+  const counties = [...ca.matchAll(/"slug":"([a-z-]+)"[^{}]*?"hasPage":true/g)].map(
+    (m) => `/california-stolen-gun-statistics/${m[1]}`,
+  );
+  return [...states, ...counties];
 }
 
 /** Public pages that point Google at another page (canonical), so they stay out of the sitemap (Oct 20 2026). */
