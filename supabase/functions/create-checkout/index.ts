@@ -53,7 +53,7 @@ async function createSession(stripe: any, config: any) {
     });
   } catch (e: any) {
     const text = `${e?.param ?? ''} ${e?.message ?? ''}`;
-    if (!/after_expiration|consent_collection|promotions|recovery/i.test(text)) throw e;
+    if (!/after_expiration|consent|promotion|recovery|privacy/i.test(text)) throw e;
     console.warn(`[CREATE-CHECKOUT] Recovery options refused, creating session without them: ${e?.message}`);
     return await stripe.checkout.sessions.create(config);
   }
