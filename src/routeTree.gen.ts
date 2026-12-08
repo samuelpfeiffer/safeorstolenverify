@@ -424,6 +424,7 @@ import { Route as GunSerialNumberLookupStateRouteImport } from './routes/gun-ser
 import { Route as GunSerialNumberLookupTennesseeRouteImport } from './routes/gun-serial-number-lookup_.tennessee'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as ItemSlugRouteImport } from './routes/item/$slug'
+import { Route as PressBuyerSellerSecondhandChecksRouteImport } from './routes/press_.buyer-seller-secondhand-checks'
 import { Route as ProofIdRouteImport } from './routes/proof/$id'
 import { Route as SharedShareCodeRouteImport } from './routes/shared/$shareCode'
 import { Route as StolenAlertsIndexRouteImport } from './routes/stolen-alerts/index'
@@ -2653,6 +2654,12 @@ const ItemSlugRoute = ItemSlugRouteImport.update({
   path: '/item/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PressBuyerSellerSecondhandChecksRoute =
+  PressBuyerSellerSecondhandChecksRouteImport.update({
+    id: '/press_/buyer-seller-secondhand-checks',
+    path: '/press/buyer-seller-secondhand-checks',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProofIdRoute = ProofIdRouteImport.update({
   id: '/proof/$id',
   path: '/proof/$id',
@@ -3118,6 +3125,7 @@ export interface FileRoutesByFullPath {
   '/gun-serial-number-lookup/tennessee': typeof GunSerialNumberLookupTennesseeRoute
   '/invite/$code': typeof InviteCodeRoute
   '/item/$slug': typeof ItemSlugRoute
+  '/press/buyer-seller-secondhand-checks': typeof PressBuyerSellerSecondhandChecksRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
   '/stolen-alerts/off': typeof StolenAlertsOffRoute
@@ -3542,6 +3550,7 @@ export interface FileRoutesByTo {
   '/gun-serial-number-lookup/tennessee': typeof GunSerialNumberLookupTennesseeRoute
   '/invite/$code': typeof InviteCodeRoute
   '/item/$slug': typeof ItemSlugRoute
+  '/press/buyer-seller-secondhand-checks': typeof PressBuyerSellerSecondhandChecksRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
   '/stolen-alerts/off': typeof StolenAlertsOffRoute
@@ -3970,6 +3979,7 @@ export interface FileRoutesById {
   '/gun-serial-number-lookup_/tennessee': typeof GunSerialNumberLookupTennesseeRoute
   '/invite/$code': typeof InviteCodeRoute
   '/item/$slug': typeof ItemSlugRoute
+  '/press_/buyer-seller-secondhand-checks': typeof PressBuyerSellerSecondhandChecksRoute
   '/proof/$id': typeof ProofIdRoute
   '/shared/$shareCode': typeof SharedShareCodeRoute
   '/stolen-alerts/off': typeof StolenAlertsOffRoute
@@ -4399,6 +4409,7 @@ export interface FileRouteTypes {
     | '/gun-serial-number-lookup/tennessee'
     | '/invite/$code'
     | '/item/$slug'
+    | '/press/buyer-seller-secondhand-checks'
     | '/proof/$id'
     | '/shared/$shareCode'
     | '/stolen-alerts/off'
@@ -4823,6 +4834,7 @@ export interface FileRouteTypes {
     | '/gun-serial-number-lookup/tennessee'
     | '/invite/$code'
     | '/item/$slug'
+    | '/press/buyer-seller-secondhand-checks'
     | '/proof/$id'
     | '/shared/$shareCode'
     | '/stolen-alerts/off'
@@ -5250,6 +5262,7 @@ export interface FileRouteTypes {
     | '/gun-serial-number-lookup_/tennessee'
     | '/invite/$code'
     | '/item/$slug'
+    | '/press_/buyer-seller-secondhand-checks'
     | '/proof/$id'
     | '/shared/$shareCode'
     | '/stolen-alerts/off'
@@ -5629,6 +5642,7 @@ export interface RootRouteChildren {
   GunSerialNumberLookupTennesseeRoute: typeof GunSerialNumberLookupTennesseeRoute
   InviteCodeRoute: typeof InviteCodeRoute
   ItemSlugRoute: typeof ItemSlugRoute
+  PressBuyerSellerSecondhandChecksRoute: typeof PressBuyerSellerSecondhandChecksRoute
   ProofIdRoute: typeof ProofIdRoute
   SharedShareCodeRoute: typeof SharedShareCodeRoute
   StolenAlertsOffRoute: typeof StolenAlertsOffRoute
@@ -8545,6 +8559,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ItemSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/press_/buyer-seller-secondhand-checks': {
+      id: '/press_/buyer-seller-secondhand-checks'
+      path: '/press/buyer-seller-secondhand-checks'
+      fullPath: '/press/buyer-seller-secondhand-checks'
+      preLoaderRoute: typeof PressBuyerSellerSecondhandChecksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proof/$id': {
       id: '/proof/$id'
       path: '/proof/$id'
@@ -9138,6 +9159,7 @@ const rootRouteChildren: RootRouteChildren = {
   GunSerialNumberLookupTennesseeRoute: GunSerialNumberLookupTennesseeRoute,
   InviteCodeRoute: InviteCodeRoute,
   ItemSlugRoute: ItemSlugRoute,
+  PressBuyerSellerSecondhandChecksRoute: PressBuyerSellerSecondhandChecksRoute,
   ProofIdRoute: ProofIdRoute,
   SharedShareCodeRoute: SharedShareCodeRoute,
   StolenAlertsOffRoute: StolenAlertsOffRoute,
