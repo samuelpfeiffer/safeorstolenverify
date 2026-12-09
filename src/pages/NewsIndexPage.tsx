@@ -38,7 +38,7 @@ const current: { title: string; body: string; to: string; linkText: string }[] =
   },
   {
     title: 'Verification certificate',
-    body: 'An optional $1.99 certificate gives a buyer a dated record, with its own link, showing they checked before the sale. It is free for monthly members.',
+    body: 'An optional $4.99 certificate gives a buyer a dated record, with its own link, showing they checked before the sale. It is free for monthly members.',
     to: '/pricing',
     linkText: 'See pricing',
   },
@@ -147,7 +147,7 @@ const NewsIndexPage = () => {
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <h2 className="text-2xl font-bold mb-4">Check an item</h2>
             <p className="text-muted-foreground mb-6">
-              the first check is free, with no account or credit card needed. After that it's $4.99 for 1 check or
+              the first check is free when you sign up, and no credit card is needed. After that it's $4.99 for 1 check or
               $10 a month for unlimited checks.
             </p>
             <Button asChild size="lg">

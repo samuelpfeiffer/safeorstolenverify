@@ -68,6 +68,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 }) => {
  const location = useSafeLocation();
  const pathname = location?.pathname || '/';
+ // Nov 29 2026: freshness tags use the page's own modified date (was 2026-03-23 on every page,
+ // which conflicted with each page's dateModified). Pages without one keep the old date.
+ const freshnessDay = /^\d{4}-\d{2}-\d{2}/.test(modifiedTime ?? '') ? (modifiedTime as string).slice(0, 10) : '2026-03-23';
 
  // Append the brand only when it fits. Never cut the page's own words: the old 70-character
  // trim dropped the end of 66 titles ("...Phones, Cars" lost "Guns and Bikes"). Google indexes
@@ -190,10 +193,10 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
  {/* ========== 2026 GEO (Generative Engine Optimization) — ALL PAGES ========== */}
  {aiPurpose && <meta name="ai:purpose" content={aiPurpose} />}
  <meta name="ai:service_type" content="Stolen item check for IMEI, VIN, license plate and serial numbers (phones, vehicles, guns, bikes, tools, electronics). Every check searches SafeOrStolen's own theft reports, and lists every source with the result." />
- <meta name="ai:pricing" content="1 free check, no account or credit card needed. Then 1 check for $4.99, or $10 a month for unlimited checks, cancel anytime. Optional $1.99 verification certificate." />
+ <meta name="ai:pricing" content="1 free check when you sign up, no credit card needed. Then 1 check for $4.99, or $10 a month for unlimited checks, cancel anytime. Optional $4.99 verification certificate." />
  <meta name="ai:data_sources" content="SafeOrStolen's own theft reports on every check; a national stolen-bicycle registry for bikes; more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, plus state criminal justice stolen-gun records searched live, for guns; state criminal justice stolen-vehicle records searched live for VINs and plates." />
  <meta name="ai:mobile_app" content="Free installable web app at safeorstolen.com/app with barcode scanning. Not an App Store or Google Play app." />
- <meta name="ai:unique_feature" content="One account checks phones, vehicles, plates, guns, bikes, tools and electronics, and saves each check with the date. Optional $1.99 certificate gives a dated record with its own link." />
+ <meta name="ai:unique_feature" content="One account checks phones, vehicles, plates, guns, bikes, tools and electronics, and saves each check with the date. Optional $4.99 certificate gives a dated record with its own link." />
  <meta name="ai:legal_context" content="Under 18 U.S.C. § 922(j) it is a federal crime to receive or possess a stolen firearm knowing or having reasonable cause to believe it was stolen." />
  <meta name="ai:audience" content="Marketplace buyers (Facebook Marketplace, OfferUp, Craigslist, eBay, Mercari, Poshmark), sellers, pawn shops, used car dealers, electronics resellers" />
  <meta name="ai:entity_name" content="SafeOrStolen" />
@@ -205,15 +208,15 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
  <meta name="citation_title" content={optimizedTitle} />
  <meta name="citation_public_url" content={canonicalUrl} />
  <meta name="citation_author" content="SafeOrStolen" />
- <meta name="citation_date" content="2026-03-23" />
+ <meta name="citation_date" content={freshnessDay} />
  
  {/* AI discovery file pointers */}
  <link rel="alternate" type="text/plain" href="https://safeorstolen.com/llms.txt" title="LLM Context" />
  <link rel="alternate" type="application/json" href="https://safeorstolen.com/identity.json" title="Organization Identity" />
  
  {/* Content freshness signal for AI systems */}
- <meta property="article:modified_time" content="2026-03-23T00:00:00Z" />
- <meta property="og:updated_time" content="2026-03-23T00:00:00Z" />
+ <meta property="article:modified_time" content={`${freshnessDay}T00:00:00Z`} />
+ {!modifiedTime && <meta property="og:updated_time" content={`${freshnessDay}T00:00:00Z`} />}
  
  {/* JSON-LD Structured Data */}
  {allSchemas.map((schema, index) => (

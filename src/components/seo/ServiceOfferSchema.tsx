@@ -12,7 +12,7 @@ export const ServiceOfferSchema = () => {
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "SafeOrStolen Free Verification",
-      "description": "First stolen-item check free, no account needed.",
+      "description": "First stolen-item check free when you sign up.",
       "provider": {
         "@type": "Organization",
         "name": "SafeOrStolen"

@@ -7,13 +7,13 @@ import { Link } from '@/lib/router-compat';
  * spots; each row links to the right SafeOrStolen check.
  */
 
-type Row = { item: string; id: string; where: string; check: string; checkLabel: string };
+type Row = { item: string; id: string; where: string; check: string; checkLabel: string; guide?: string; guideLabel?: string; guide2?: string; guide2Label?: string };
 
 const ROWS: { group: string; rows: Row[] }[] = [
   {
     group: 'Phones, tablets and computers',
     rows: [
-      { item: 'Any phone', id: 'IMEI (15 digits)', where: 'Dial *#06# to show it on screen. Also in Settings → About phone (Android) or Settings → General → About (iPhone), on the box label, and on the SIM tray of many models.', check: '/imei-checker', checkLabel: 'Check an IMEI' },
+      { item: 'Any phone', id: 'IMEI (15 digits)', where: 'Dial *#06# to show it on screen. Also in Settings → About phone (Android) or Settings → General → About (iPhone), on the box label, and on the SIM tray of many models.', check: '/imei-checker', checkLabel: 'Check an IMEI', guide: '/where-is-the-serial-number-on-iphone', guideLabel: 'iPhone serial and IMEI diagrams', guide2: '/where-is-the-serial-number-on-samsung-galaxy', guide2Label: 'Samsung Galaxy IMEI diagrams' },
       { item: 'iPad and other tablets', id: 'Serial number or IMEI', where: 'Settings → General → About (iPad) or Settings → About tablet (Android). Cellular models also have an IMEI. Often engraved on the back.', check: '/imei-checker', checkLabel: 'Check a tablet' },
       { item: 'MacBook', id: 'Serial number', where: 'Apple menu → About This Mac, and printed on the underside of the case.', check: '/serial-number-checker', checkLabel: 'Check a serial' },
       { item: 'Windows laptop', id: 'Serial number (S/N)', where: 'The label on the underside or inside the battery bay, and the system firmware (BIOS/UEFI) setup screen.', check: '/serial-number-checker', checkLabel: 'Check a serial' },
@@ -22,9 +22,11 @@ const ROWS: { group: string; rows: Row[] }[] = [
   {
     group: 'Game consoles, TVs and electronics',
     rows: [
-      { item: 'PlayStation 5', id: 'Serial number', where: 'The sticker on the back or bottom of the console, and Settings → System → System Software → Console Information.', check: '/check-ps5', checkLabel: 'Check a PS5' },
-      { item: 'Xbox Series X|S', id: 'Serial number', where: 'The sticker on the back of the console near the ports, and Settings → System → Console info.', check: '/check-xbox', checkLabel: 'Check an Xbox' },
-      { item: 'Nintendo Switch', id: 'Serial number', where: 'The bottom edge of the console next to the USB-C port, and System Settings → System → Serial Information.', check: '/check-gaming-console-stolen', checkLabel: 'Check a console' },
+      { item: 'PlayStation 5', id: 'Serial number', where: 'The label on the bottom of the console when it stands upright (take the base off first), and Settings → System → System Software → Console Information.', check: '/check-ps5', checkLabel: 'Check a PS5', guide: '/where-is-the-serial-number-on-ps5', guideLabel: 'PS5 serial number diagrams' },
+      { item: 'Xbox Series X|S', id: 'Serial number', where: 'The sticker on the back of the console, and Profile & system → Settings → System → Console info (the serial is first in the list). Xbox One: the sticker is on the bottom.', check: '/check-xbox', checkLabel: 'Check an Xbox', guide: '/where-is-the-serial-number-on-xbox', guideLabel: 'Xbox serial number diagrams' },
+      { item: 'Nintendo Switch', id: 'Serial number', where: 'A white sticker on the console (bottom edge on the original Switch and Switch Lite, under the stand on the Switch OLED and Switch 2), and System Settings → System → Serial Information.', check: '/nintendo-switch-serial-number-check', checkLabel: 'Check a Switch', guide: '/where-is-the-serial-number-on-nintendo-switch', guideLabel: 'Switch serial number diagrams' },
+      { item: 'Meta Quest headset', id: 'Serial number', where: 'Inside the left headset arm (pivot the arm up and away from the headset). The number on the box is different.', check: '/meta-quest-serial-number-check', checkLabel: 'Check a Quest' },
+      { item: 'AirPods', id: 'Serial number', where: 'The underside of the charging case lid, and Settings on a paired iPhone. On AirPods Max, under the left ear cushion.', check: '/airpods-serial-number-check', checkLabel: 'Check AirPods', guide: '/where-is-the-serial-number-on-iphone', guideLabel: 'AirPods serial number diagram' },
       { item: 'TV', id: 'Serial number', where: 'The label on the back panel and the settings menu (usually Support or About This TV). They should match.', check: '/how-to-check-if-tv-stolen', checkLabel: 'How to check a TV' },
       { item: 'Camera body and lens', id: 'Serial numbers', where: 'The bottom plate of the camera body; on lenses, the barrel or the mount ring.', check: '/check-camera-stolen', checkLabel: 'Check a camera' },
       { item: 'Drone', id: 'Serial number', where: 'Printed on the aircraft body or inside the battery compartment, and shown in the drone’s companion app.', check: '/serial-number-checker', checkLabel: 'Check a serial' },
@@ -34,7 +36,7 @@ const ROWS: { group: string; rows: Row[] }[] = [
   {
     group: 'Tools, equipment and appliances',
     rows: [
-      { item: 'Power tools', id: 'Serial number', where: 'The nameplate or data label on the motor housing or handle. It also lists the model number.', check: '/how-to-check-if-tools-stolen', checkLabel: 'How to check a tool' },
+      { item: 'Power tools', id: 'Serial number', where: 'The nameplate or data label on the motor housing or handle. It also lists the model number.', check: '/how-to-check-if-tools-stolen', checkLabel: 'How to check a tool', guide: '/where-is-the-serial-number-on-dewalt-tools', guideLabel: 'DeWalt serial number diagrams' },
       { item: 'Generators, mowers, pressure washers', id: 'Serial number', where: 'The label on the engine or frame. Small engines often carry their own engine serial too.', check: '/serial-number-checker', checkLabel: 'Check a serial' },
       { item: 'Appliances', id: 'Serial number', where: 'Inside the door frame or door edge of fridges, washers and dishwashers, or on the back panel.', check: '/check-appliances', checkLabel: 'Check an appliance' },
       { item: 'Guitars', id: 'Serial number', where: 'The back of the headstock on most electric guitars; inside the sound hole on most acoustics.', check: '/serial-number-checker', checkLabel: 'Check a serial' },
@@ -45,7 +47,7 @@ const ROWS: { group: string; rows: Row[] }[] = [
     rows: [
       { item: 'Bicycle or e-bike', id: 'Frame serial number', where: 'Stamped under the bottom bracket, where the pedals meet the frame. Sometimes on the head tube or rear dropout.', check: '/check-bike', checkLabel: 'How to check a bike' },
       { item: 'Electric scooter', id: 'Serial number', where: 'Under the deck or on the stem, and usually in the scooter’s app.', check: '/serial-number-checker', checkLabel: 'Check a serial' },
-      { item: 'Firearm', id: 'Serial number', where: 'Stamped on the frame or receiver. Guns made in the US since 1968 must carry one; never buy one that is missing or altered.', check: '/how-to-check-if-gun-is-stolen', checkLabel: 'How to check a gun' },
+      { item: 'Firearm', id: 'Serial number', where: 'Stamped on the frame or receiver. Guns made in the US since 1968 must carry one; never buy one that is missing or altered.', check: '/how-to-check-if-a-gun-is-stolen', checkLabel: 'How to check a gun', guide: '/where-is-the-serial-number-on-a-gun', guideLabel: 'Gun serial number location guide' },
     ],
   },
   {
@@ -118,6 +120,12 @@ export default function WhereToFindSerialNumberPage() {
                   <div className="space-y-1">
                     <p className="text-sm">{r.where}</p>
                     <Link to={r.check} className="text-sm text-primary hover:underline">{r.checkLabel} →</Link>
+                    {r.guide && (
+                      <Link to={r.guide} className="text-sm text-primary hover:underline ml-4">{r.guideLabel} →</Link>
+                    )}
+                    {r.guide2 && (
+                      <Link to={r.guide2} className="text-sm text-primary hover:underline ml-4">{r.guide2Label} →</Link>
+                    )}
                   </div>
                 </div>
               ))}

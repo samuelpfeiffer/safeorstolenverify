@@ -15,7 +15,7 @@ const ReportStolenPageContent = () => {
  {
  "@type": "Question",
  "name": "How do I report a stolen item on SafeOrStolen?",
- "acceptedAnswer": { "@type": "Answer", "text": "Fill out the form on this page with your item's details including type, brand, model, serial number (or IMEI/VIN), location stolen, and date. Most reports go live right away; reports that need a closer look are reviewed first." }
+ "acceptedAnswer": { "@type": "Answer", "text": "Fill out the form on this page with your item's details including type, brand, model, serial number (or IMEI/VIN), location stolen, and date. A person checks your police report first, then your report goes live." }
  },
  {
  "@type": "Question",
@@ -25,7 +25,7 @@ const ReportStolenPageContent = () => {
  {
  "@type": "Question",
  "name": "What happens after I report a stolen item?",
- "acceptedAnswer": { "@type": "Answer", "text": "Your report is added to SafeOrStolen's stolen items database, or reviewed first if it needs a closer look. When anyone checks your item's serial number, IMEI or VIN, they'll see it was reported stolen, without your name or contact details. If you choose, we'll email you when someone checks it." }
+ "acceptedAnswer": { "@type": "Answer", "text": "A person checks your police report, then your report is added to SafeOrStolen's stolen items database. When anyone checks your item's serial number, IMEI or VIN, they'll see it was reported stolen, without your name or contact details. If you choose, we'll email you when someone checks it." }
  },
  {
  "@type": "Question",
@@ -68,7 +68,7 @@ const ReportStolenPageContent = () => {
  <h2>How It Works</h2>
  <ol>
  <li>Fill out the report form with your item's details</li>
- <li>Most reports go live right away; some are reviewed first</li>
+ <li>Every report goes live after a person checks your police report</li>
  <li>Item shows as reported stolen when anyone checks its number</li>
  <li>Buyers checking the item will see the stolen alert</li>
  <li>You get notified if someone searches your item</li>
@@ -103,7 +103,7 @@ const ReportStolenPageContent = () => {
  <div className="grid sm:grid-cols-4 gap-4 mb-10">
  {[
  { icon: FileText, title: 'Submit Report', desc: 'Fill out item details below' },
- { icon: Shield, title: 'Goes Live', desc: 'Most right away; some reviewed first' },
+ { icon: Shield, title: 'Goes Live', desc: 'After we check your police report' },
  { icon: Users, title: 'Buyers Alerted', desc: 'Searches show stolen flag' },
  { icon: Bell, title: 'You\'re Notified', desc: 'If someone searches your item' },
  ].map(({ icon: Icon, title, desc }) => (
@@ -151,7 +151,7 @@ const ReportStolenPageContent = () => {
  <div className="p-4 bg-muted/50 rounded-lg border border-border mb-10">
  <h2 className="font-semibold text-foreground mb-2">Important Information</h2>
  <ul className="text-sm text-muted-foreground space-y-1">
- <li>• Reports that need a closer look are reviewed before they go live</li>
+ <li>• Every report is reviewed before it goes live, so buyers can trust it</li>
  <li>• False reports may result in account suspension</li>
  <li>• We strongly recommend also filing a police report for your stolen item</li>
  <li>• Your contact information will remain private</li>
@@ -167,7 +167,7 @@ const ReportStolenPageContent = () => {
  <AccordionItem value="how">
  <AccordionTrigger>How do I report a stolen item on SafeOrStolen?</AccordionTrigger>
  <AccordionContent>
- Fill out the form above with your item's details including type, brand, model, serial number (or IMEI/VIN), location stolen, and date. Most reports go live right away; reports that need a closer look are reviewed first.
+ Fill out the form above with your item's details including type, brand, model, serial number (or IMEI/VIN), location stolen, and date. A person checks your police report first, then your report goes live.
  </AccordionContent>
  </AccordionItem>
  <AccordionItem value="free">
@@ -179,7 +179,7 @@ const ReportStolenPageContent = () => {
  <AccordionItem value="after">
  <AccordionTrigger>What happens after I report a stolen item?</AccordionTrigger>
  <AccordionContent>
- Your report is added to SafeOrStolen's stolen items database, or reviewed first if it needs a closer look. When anyone checks your item's serial number, IMEI or VIN, they'll see it was reported stolen, without your name or contact details. If you choose, we'll email you when someone checks it.
+ A person checks your police report, then your report is added to SafeOrStolen's stolen items database. When anyone checks your item's serial number, IMEI or VIN, they'll see it was reported stolen, without your name or contact details. If you choose, we'll email you when someone checks it.
  </AccordionContent>
  </AccordionItem>
  <AccordionItem value="police">

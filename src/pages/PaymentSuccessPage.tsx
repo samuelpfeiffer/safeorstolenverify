@@ -13,7 +13,9 @@ import { supabase } from '@/integrations/supabase/client';
 import confetti from 'canvas-confetti';
 import { getOrCreateFingerprint } from '@/hooks/useVerifyGate';
 import { takePendingCheck, clearPendingCheck, pendingCheckUrl, type PendingCheck } from '@/lib/pendingCheck';
+import { takePendingWatch } from '@/lib/pendingWatch';
 import { trackConfirmedPurchase } from '@/lib/funnelAnalytics';
+import { MAX_PAYMENT_STATUS_RETRIES, shouldRetryPaymentStatusError } from '@/lib/paymentStatusRetry';
 
 const PaymentSuccessPage = () => {
   const [searchParams] = useSearchParams();
@@ -28,14 +30,20 @@ const PaymentSuccessPage = () => {
   }>({});
 
   const sessionId = searchParams.get('session_id');
+  const isBusiness = searchParams.get('plan') === 'business';
   const verificationId = searchParams.get('verification_id');
   // Oct 5 2026: the item the visitor paid to check (saved before checkout), so we can run it now.
   const [pending, setPending] = useState<PendingCheck | null>(null);
+  // Dec 8 2026: the item someone wanted a stolen alert for when they started the monthly plan.
+  const [alertOn, setAlertOn] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     setPending(takePendingCheck());
+    function retry(attempt: number) {
+      timer = setTimeout(() => verify(attempt + 1), 2000);
+    }
     async function verify(attempt = 0) {
       if (!sessionId) { setStatusMessage('No payment session was provided.'); setIsLoading(false); return; }
       try {
@@ -46,17 +54,50 @@ const PaymentSuccessPage = () => {
         if (error) throw error;
         if (data?.ready) {
           if (data.purchase) trackConfirmedPurchase(data.purchase);
+          void turnOnPendingAlert();
           setReady(true); setStatusMessage('Payment confirmed. Your purchase is active.'); setIsLoading(false);
           confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } }); return;
         }
-        if (attempt < 5 && data?.status !== 'expired') {
-          timer = setTimeout(() => verify(attempt + 1), 2000); return;
+        if (attempt < MAX_PAYMENT_STATUS_RETRIES && data?.status !== 'expired') {
+          retry(attempt); return;
         }
         setStatusMessage(data?.paid ? 'Payment received. Your check is still being activated. Please refresh shortly or contact support.' : 'Payment has not been confirmed. Return to verification to try checkout again.');
-      } catch {
-        if (!cancelled) setStatusMessage('We could not verify payment yet. Please refresh or contact support before paying again.');
+      } catch (error) {
+        if (cancelled) return;
+        if (shouldRetryPaymentStatusError(error, attempt)) {
+          retry(attempt); return;
+        }
+        setStatusMessage('We could not verify payment yet. Please refresh or contact support before paying again.');
       }
       if (!cancelled) setIsLoading(false);
+    }
+    async function turnOnPendingAlert() {
+      const watch = takePendingWatch();
+      if (!watch) return;
+      try {
+        const { data: auth } = await supabase.auth.getUser();
+        const userId = auth?.user?.id;
+        if (!userId) return;
+        const { data: existing } = await supabase
+          .from('user_watchlist')
+          .select('id')
+          .eq('user_id', userId)
+          .eq('identifier', watch.identifier)
+          .limit(1);
+        if (!existing || existing.length === 0) {
+          const { error } = await supabase.from('user_watchlist').insert({
+            user_id: userId,
+            item_type: watch.itemType,
+            identifier: watch.identifier,
+            description: 'Added from a check',
+            alert_email: true,
+          } as any);
+          if (error) return;
+        }
+        if (!cancelled) setAlertOn(watch.identifier);
+      } catch {
+        /* the alert button on the result still works after payment */
+      }
     }
     void verify();
     return () => { cancelled = true; if (timer) clearTimeout(timer); };
@@ -107,7 +148,7 @@ const PaymentSuccessPage = () => {
                 <div className="bg-muted/50 rounded-lg p-4 space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Product</span>
-                    <span className="font-medium">{pending ? `Full check for ${pending.q}` : 'SafeOrStolen purchase'}</span>
+                    <span className="font-medium">{isBusiness ? 'SafeOrStolen Business plan' : pending ? `Full check for ${pending.q}` : 'SafeOrStolen purchase'}</span>
                   </div>
                   {sessionId && (
                     <div className="flex justify-between text-sm">
@@ -116,6 +157,16 @@ const PaymentSuccessPage = () => {
                     </div>
                   )}
                 </div>
+
+                {alertOn && (
+                  <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
+                    <p className="font-medium">Stolen alert is on for {alertOn}</p>
+                    <p className="text-muted-foreground mt-1">
+                      We'll re-check it every morning for 30 days and email you if it's reported stolen. You can turn it
+                      off in your dashboard.
+                    </p>
+                  </div>
+                )}
 
                 {/* What's next */}
                 <div className="space-y-3">

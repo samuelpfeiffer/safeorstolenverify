@@ -56,7 +56,7 @@ const ComparisonSwappa = () => {
  {
  value: 'free',
  q: "Is SafeOrStolen free to use?",
- a: "You get 1 free check, no account or credit card needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime.",
+ a: "You get 1 free check when you sign up, no credit card needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime.",
  },
  {
  value: 'databases',
@@ -95,7 +95,7 @@ const ComparisonSwappa = () => {
  { feature: 'Free checks available', safeorstolen: true, swappa: true },
  { feature: 'Buy/sell marketplace', safeorstolen: false, swappa: true },
  { feature: 'Listing prices to compare', safeorstolen: false, swappa: true },
- { feature: '$1.99 dated verification certificate', safeorstolen: true, swappa: false },
+ { feature: '$4.99 dated verification certificate', safeorstolen: true, swappa: false },
  { feature: 'Bulk checking for pawn shops and dealers', safeorstolen: true, swappa: false },
  ];
 
@@ -181,7 +181,7 @@ const ComparisonSwappa = () => {
  ['Sources', "SafeOrStolen theft reports, plus item-specific records for bikes, guns and Arizona vehicles"],
  ['Clear results', '"Reported stolen", "possible match", or "no report found in the records searched", with sources listed'],
  ['1 free check', 'Then $4.99 for 1 check or $10 a month unlimited'],
- ['Verification certificate', 'Optional $1.99 dated record with its own link'],
+ ['Verification certificate', 'Optional $4.99 dated record with its own link'],
  ].map(([title, desc]) => (
  <li key={title} className="flex items-start gap-2">
  <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
@@ -300,33 +300,7 @@ const ComparisonSwappa = () => {
  </CardContent>
  </Card>
 
- <Card>
- <CardHeader>
- <CardTitle className="flex items-center gap-2">
- <Globe className="w-6 h-6 text-muted-foreground" />
- Use Swappa when...
- </CardTitle>
- </CardHeader>
- <CardContent>
- <ul className="space-y-3 text-sm">
- <li className="flex items-start gap-2">
- <Star className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
- <span>You want to <strong>buy or sell</strong> a used phone on a marketplace</span>
- </li>
- <li className="flex items-start gap-2">
- <Star className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
- <span>You want to <strong>compare listing prices</strong> before you buy or sell</span>
- </li>
- <li className="flex items-start gap-2">
- <Star className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
- <span>You prefer buying from sellers with <strong>feedback</strong> on one platform</span>
- </li>
- </ul>
- <p className="text-xs text-muted-foreground mt-4">
- You can use both: find a phone on Swappa, then run its IMEI through SafeOrStolen too.
- </p>
- </CardContent>
- </Card>
+ {/* Nov 30 2026 (owner): no "use another site" advice; customers stay on SafeOrStolen. */}
  </div>
  </section>
 
@@ -372,7 +346,7 @@ const ComparisonSwappa = () => {
  <CardContent className="pt-8 text-center">
  <h2 className="text-3xl font-bold mb-4">Check a phone from any seller</h2>
  <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
- 1 free check, no account needed, then $4.99 for 1 check or $10 a month unlimited. Results come back in a few seconds.
+ 1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited. Results come back in a few seconds.
  </p>
  <div className="flex flex-wrap justify-center gap-4">
  <Button size="lg" asChild>

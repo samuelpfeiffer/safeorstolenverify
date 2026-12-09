@@ -76,17 +76,17 @@ const SerialNumberCheckerPage = () => {
  ]}
  content={{
  intro: "Search any serial number for free and see whether the item is reported stolen before you buy it. It works for laptops, power tools, cameras, game consoles, guitars, bikes, guns, TVs and anything else with a serial number. Results in a few seconds, 1 free check, no credit card.",
- whatIs: "A serial number lookup checks whether a specific item has been reported stolen or lost. Almost every valuable manufactured item carries a unique serial number, and that number is what owners give the police and their insurer when the item is stolen. SafeOrStolen searches its own theft reports for every serial number. Gun serial numbers are also checked against police firearm theft and loss reports from 33 states and DC and live Ohio law-enforcement records. Bikes are checked against a national stolen-bicycle registry, phones against the lost and stolen phone blacklist, and vehicles against Arizona law-enforcement records and federal VIN data.",
- howItWorks: "Type the serial number into the search box. SafeOrStolen searches every source that applies to that kind of item at the same time and returns one of three results: reported stolen, possible match, or no report found in the records searched. Each result lists the sources it searched, and it is saved to your account with the date and time. After a check you can also get a $1.99 verification certificate, a dated record with its own link, showing you checked before the sale.",
+ whatIs: "A serial number lookup checks whether a specific item has been reported stolen or lost. Almost every valuable manufactured item carries a unique serial number, and that number is what owners give the police and their insurer when the item is stolen. SafeOrStolen searches its own theft reports for every serial number. Gun serial numbers are also checked against police firearm theft and loss reports from 33 states and DC and live Ohio law-enforcement records. Bikes are checked against a national stolen-bicycle registry, phones against the lost and stolen phone blacklist, and vehicles against Arizona law-enforcement records and federal VIN data. Want to know whether a serial number can show where an item is? See <a href=\"/how-to-track-a-serial-number\">how to track a serial number</a>.",
+ howItWorks: "Type the serial number into the search box. SafeOrStolen searches every source that applies to that kind of item at the same time and returns one of three results: reported stolen, possible match, or no report found in the records searched. Each result lists the sources it searched, and it is saved to your account with the date and time. After a check you can also get a $4.99 verification certificate, a dated record with its own link, showing you checked before the sale.",
  whyCheck: "In most states, buying stolen property means losing it. Police can return it to the owner without paying you back, and you can be questioned about how you got it. Checking the serial number before you pay, and keeping a record that you checked, protects you as a buyer. It also helps honest sellers show that the item checked clean.",
  benefits: [
  "Works on any serial number: electronics, tools, instruments, cameras, consoles, guns, bikes",
  "Searches SafeOrStolen theft reports on every check",
  "Gun serials: police theft and loss reports from 33 states and DC plus live Ohio records",
  "Results in a few seconds, with every source listed",
- "1 free check, no account or credit card needed",
+ "1 free check when you sign up, no credit card needed",
  "Dated record of every check saved to your account",
- "Optional $1.99 verification certificate to share with the buyer or seller",
+ "Optional $4.99 verification certificate to share with the buyer or seller",
  "Install the free web app and check from your phone at the meetup"
  ],
  process: [
@@ -99,7 +99,7 @@ const SerialNumberCheckerPage = () => {
  faqs: [
  {
   question: "How do I search by serial number?",
-  answer: "Type or paste the serial number into the search box at safeorstolen.com/serial-number-checker and press search. SafeOrStolen checks it against its stolen-item reports and, for guns, bikes and phones, police and registry records, and shows the result in seconds. Your first check is free with no account.",
+  answer: "Type or paste the serial number into the search box at safeorstolen.com/serial-number-checker and press search. SafeOrStolen checks it against its stolen-item reports and, for guns, bikes and phones, police and registry records, and shows the result in seconds. Your first check is free when you sign up.",
  },
  {
   question: "Is there a serial number lookup database I can search online?",
@@ -107,7 +107,7 @@ const SerialNumberCheckerPage = () => {
  },
  {
  question: "Is the serial number search really free?",
- answer: "Yes. SafeOrStolen gives you 1 free check, no account or credit card needed. After that it is $4.99 for 1 check, or $10 a month for unlimited checks (phone blacklist searches are limited to 20 a month)."
+ answer: "Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check, or $10 a month for unlimited checks (phone blacklist searches are limited to 20 a month)."
  },
  {
  question: "Is there a national database of stolen serial numbers?",

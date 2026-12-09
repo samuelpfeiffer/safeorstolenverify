@@ -110,7 +110,7 @@ export default function TransparencyPage() {
                   <li>Free account: 1 check, no credit card.</li>
                   <li>1 check: $4.99.</li>
                   <li>Monthly: $10 for unlimited checks,. Cancel anytime; 30-day refund.</li>
-                  <li>Verification certificate: $1.99, free for monthly members.</li>
+                  <li>Verification certificate: $4.99, free for monthly members.</li>
                   <li>The installable app at safeorstolen.com/app: free.</li>
                 </ul>
                 <p className="text-sm text-muted-foreground mt-3">
@@ -166,7 +166,7 @@ export default function TransparencyPage() {
         <section className="py-14 bg-muted/30">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Try it before you pay</h2>
-            <p className="text-lg text-muted-foreground mb-8">one free check, no account needed.</p>
+            <p className="text-lg text-muted-foreground mb-8">one free check when you sign up.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
                 <Link to="/verify">Run a check</Link>

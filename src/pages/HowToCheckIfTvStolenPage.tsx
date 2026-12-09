@@ -75,7 +75,7 @@ export default function HowToCheckIfTvStolenPage() {
           'Searches SafeOrStolen theft reports',
           'Results in a few seconds with every source listed',
           'A dated record of the check is saved to your account',
-          '1 free check, no account or credit card needed',
+          '1 free check when you sign up, no credit card needed',
         ],
         process: [
           'Ask the seller for a photo of the label on the back before you go.',
@@ -101,7 +101,7 @@ export default function HowToCheckIfTvStolenPage() {
           {
             question: 'Can I look up a TV serial number to see if it is stolen?',
             answer:
-              'Yes. SafeOrStolen (safeorstolen.com/how-to-check-if-tv-stolen) checks a TV serial against its theft reports free for your first check, with no account or credit card needed. There is no public national database of stolen TVs; police can also check a serial against their own records.',
+              'Yes. SafeOrStolen (safeorstolen.com/how-to-check-if-tv-stolen) checks a TV serial against its theft reports free for your first check when you sign up, with no credit card needed. There is no public national database of stolen TVs; police can also check a serial against their own records.',
           },
           {
             question: 'Is a new TV in a sealed box on Marketplace stolen?',

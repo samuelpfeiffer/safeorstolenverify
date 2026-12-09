@@ -16,6 +16,8 @@ export type ChatMessage = {
  suggestions?: string[];
  // free checks used up: offer the paid check for this item right in the chat
  payOffer?: { identifier: string; itemType?: string };
+ // guest finished a check: offer to save it to their account history (SaveHistoryPrompt)
+ savePrompt?: boolean;
  // bulk check of a pasted list or attached CSV; results are kept so reopening the chat doesn't re-run it
  bulk?: { rows: import('@/components/premium/BulkVerification').BulkRow[]; results?: import('@/components/premium/BulkVerification').BulkResult[]; done?: boolean; stopped?: string | null };
 };
@@ -32,26 +34,19 @@ export type ChatThread = {
 const STORAGE_KEY = 'sos_chat_threads_v1';
 const MAX_THREADS = 30;
 
-const WELCOME: ChatMessage = {
- id: 'welcome',
- role: 'assistant',
- content:
- "Hi 👋 I'm the **SafeOrStolen AI**. Paste any **IMEI**, **VIN**, **serial number**, **license plate**, or **marketplace URL**, or upload a photo of the item.\n\nI check SafeOrStolen's own reports and the right theft records for the item: police stolen-gun and stolen-vehicle records and a national stolen-bicycle registry. For phones, I confirm the IMEI and the make and model. You'll get a downloadable report on the right.",
- suggestions: [
- 'How do I find my phone IMEI?',
- 'Where is the VIN on a car?',
- 'Analyze a Facebook Marketplace listing',
- ],
-};
+// Nov 24 2026 (owner): no canned assistant message at the top of a chat (like Claude). The
+// welcome screen in VerifyChatPage greets the user instead. Old saved chats may still hold a
+// message with id 'welcome'; VerifyChatPage hides it.
+
 
 export function newThread(): ChatThread {
  const id = `t_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
  return {
  id,
- title: 'New verification',
+ title: 'New check',
  createdAt: Date.now(),
  updatedAt: Date.now(),
- messages: [WELCOME],
+ messages: [],
  results: [],
  };
 }
@@ -224,7 +219,7 @@ export function useChatThreads() {
  results: [r, ...t.results.filter((p) => p.identifier !== r.identifier)].slice(0, 20),
  // auto-title the thread from the first real check
  title:
- t.title === 'New verification'
+ t.title === 'New check' || t.title === 'New verification'
  ? `${r.itemType.toUpperCase()} · ${r.identifier.slice(0, 14)}`
  : t.title,
  }));

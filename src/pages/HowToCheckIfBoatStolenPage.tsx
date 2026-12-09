@@ -95,7 +95,7 @@ const HowToCheckIfBoatStolenPage = () => (
         {
           question: 'How do I check a boat HIN for free?',
           answer:
-            "Enter the 12-character HIN on SafeOrStolen (safeorstolen.com/how-to-check-if-boat-stolen). the first check is free, with no account or credit card needed. It searches SafeOrStolen theft reports. For state title and lien information, contact the agency that titles boats in your state; depending on the state that may be the DMV or the wildlife department.",
+            "Enter the 12-character HIN on SafeOrStolen (safeorstolen.com/how-to-check-if-boat-stolen). The first check is free when you sign up, and no credit card is needed. It searches SafeOrStolen theft reports. For state title and lien information, contact the agency that titles boats in your state; depending on the state that may be the DMV or the wildlife department.",
         },
         {
           question: 'Where is the HIN on a boat?',

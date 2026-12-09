@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { getCorsHeaders, handleCorsPreFlight } from '../_shared/cors.ts';
+import { sendMail, viaSmtp, probeSmtp, smtpSettings } from '../_shared/mailer.ts';
 
 interface CheckMatchesRequest {
   stolenItemId: string;
@@ -23,15 +24,54 @@ serve(async (req: Request): Promise<Response> => {
     // Called by pg_cron with the private watchlist secret. Re-checks each watched item
     // against real sources and emails the owner ONCE if it is reported stolen.
     const peek = await req.clone().json().catch(() => ({}));
-    if (peek?.mode === 'sweep') {
+    if (['sweep', 'send-mail', 'mail-test', 'smtp-probe'].includes(peek?.mode)) {
       const admin = createClient(supabaseUrl, supabaseServiceKey);
       const { data: cfg } = await admin.from('app_config').select('value').eq('key', 'watchlist_cron_secret').maybeSingle();
       const given = req.headers.get('x-watch-secret') ?? '';
       if (!cfg?.value || given !== cfg.value) {
         return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: jsonHeaders });
       }
-      const summary = await runSweep(admin, supabaseUrl, supabaseAnonKey, resendApiKey);
-      return new Response(JSON.stringify({ success: true, ...summary }), { status: 200, headers: jsonHeaders });
+      if (peek.mode === 'sweep') {
+        const summary = await runSweep(admin, supabaseUrl, supabaseAnonKey);
+        return new Response(JSON.stringify({ success: true, ...summary }), { status: 200, headers: jsonHeaders });
+      }
+      if (peek.mode === 'smtp-probe') {
+        return new Response(JSON.stringify(await probeSmtp(Number(peek.port) || undefined)), { status: 200, headers: jsonHeaders });
+      }
+      if (peek.mode === 'mail-test') {
+        // Nov 30 2026: sends one note through the business mailbox to that same mailbox, to prove the
+        // settings work before the site is switched over to it.
+        const cfg = smtpSettings();
+        if (!cfg.configured) {
+          return new Response(JSON.stringify({ ok: false, error: 'SMTP_USER and SMTP_PASSWORD are not set yet' }), { status: 200, headers: jsonHeaders });
+        }
+        const err = await viaSmtp(admin, {
+          kind: 'mail-test',
+          to: cfg.user,
+          subject: 'SafeOrStolen email test',
+          html: '<p>This is a test from SafeOrStolen. If you can read it, the site can send email from this mailbox.</p>',
+          text: 'This is a test from SafeOrStolen. If you can read it, the site can send email from this mailbox.',
+          resendFrom: 'SafeOrStolen <support@safeorstolen.com>',
+        });
+        return new Response(JSON.stringify({ ok: !err, host: cfg.host, port: cfg.port, error: err ?? undefined }), { status: 200, headers: jsonHeaders });
+      }
+      // mode 'send-mail': the website's server sends the sign-up confirmation through here so it can
+      // use the same mailbox fallback. Only known kinds are accepted, and only with the private secret.
+      const ALLOWED = new Set(['signup-confirmation']);
+      const m = peek.mail ?? {};
+      if (!ALLOWED.has(m.kind) || typeof m.to !== 'string' || !m.to.includes('@') || typeof m.subject !== 'string' || typeof m.html !== 'string') {
+        return new Response(JSON.stringify({ error: 'Bad request' }), { status: 400, headers: jsonHeaders });
+      }
+      const result = await sendMail(admin, {
+        kind: m.kind,
+        to: m.to,
+        subject: m.subject.slice(0, 200),
+        html: m.html.slice(0, 20000),
+        text: typeof m.text === 'string' ? m.text.slice(0, 20000) : undefined,
+        resendFrom: typeof m.resendFrom === 'string' ? m.resendFrom : 'SafeOrStolen <noreply@safeorstolen.com>',
+        replyTo: 'safeorstolenmail@gmail.com',
+      });
+      return new Response(JSON.stringify(result), { status: 200, headers: jsonHeaders });
     }
 
     // --- Authentication: require signed-in caller ---
@@ -226,7 +266,7 @@ async function checkOne(admin: any, supabaseUrl: string, anonKey: string, w: any
     .limit(1);
   sources.push('SafeOrStolen registry');
   if (reg && reg.length > 0) {
-    return { status: 'stolen', source: 'the SafeOrStolen stolen-item registry', sources };
+    return { status: 'stolen', source: 'SafeOrStolen theft reports', sources };
   }
 
   // 2. Outside source for the item type
@@ -241,17 +281,26 @@ async function checkOne(admin: any, supabaseUrl: string, anonKey: string, w: any
     if (!res || res.status === 'error') return { status: 'error', message: res?.message, sources };
     for (const d of (res.details?.databases ?? [])) sources.push(String(d));
     if (res.status === 'stolen') {
+      // Nov 30 2026: plain names only; outside data sources are never named to customers.
       const source =
-        kind === 'firearm' ? "the Ohio Attorney General's stolen gun database (Ohio law enforcement records)"
-        : kind === 'bicycle' ? 'the BikeIndex stolen bike registry'
-        : "TheftAZ, the Arizona Attorney General's database of law enforcement stolen-vehicle records";
+        kind === 'firearm' ? 'police stolen-gun records'
+        : kind === 'bicycle' ? 'a national stolen-bicycle registry'
+        : 'police stolen-vehicle records';
       return { status: 'stolen', source, message: res.message, sources };
     }
   }
   return { status: 'unknown', sources };
 }
 
-async function runSweep(admin: any, supabaseUrl: string, anonKey: string, resendApiKey?: string) {
+// One-click "turn off this alert" link token: SHA-256 of the private watchlist secret and the
+// watch id. The site's /stolen-alerts/off page checks it the same way.
+async function alertToken(admin: any, watchId: string): Promise<string> {
+  const { data: cfg } = await admin.from('app_config').select('value').eq('key', 'watchlist_cron_secret').maybeSingle();
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`alert-off:${cfg?.value ?? ''}:${watchId}`));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+}
+
+async function runSweep(admin: any, supabaseUrl: string, anonKey: string) {
   const nowIso = new Date().toISOString();
   const since = new Date(Date.now() - 20 * 60 * 60 * 1000).toISOString(); // at most once per ~day
   const { data: watches, error } = await admin
@@ -269,7 +318,6 @@ async function runSweep(admin: any, supabaseUrl: string, anonKey: string, resend
   }
 
   let checked = 0, stolen = 0, emailed = 0, errors = 0;
-  const resend = resendApiKey ? new Resend(resendApiKey) : null;
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   const queue = [...(watches ?? [])];
@@ -289,46 +337,50 @@ async function runSweep(admin: any, supabaseUrl: string, anonKey: string, resend
         stolen++;
         const { data: profile } = await admin
           .from('profiles').select('email, full_name, email_notifications_enabled').eq('id', w.user_id).maybeSingle();
-        if (resend && profile?.email && profile.email_notifications_enabled !== false) {
-          try {
-            const idSafe = esc(String(w.identifier));
-            await resend.emails.send({
-              from: 'SafeOrStolen <support@safeorstolen.com>',
-              to: [profile.email],
-              subject: '🚨 An item you are watching was reported stolen',
-              html: `
-                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                  <h1 style="color: #ef4444;">Watched item reported stolen</h1>
-                  <p>Hi ${esc(profile.full_name || 'there')},</p>
-                  <p>Our daily re-check found a theft report for an item on your watchlist.</p>
-                  <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 16px; margin: 20px 0;">
-                    <p style="margin: 0;"><strong>Number:</strong> ${idSafe}</p>
-                    ${w.description ? `<p style="margin: 8px 0 0 0;"><strong>Your note:</strong> ${esc(String(w.description))}</p>` : ''}
-                    <p style="margin: 8px 0 0 0;"><strong>Found in:</strong> ${esc(out.source || 'a theft database')}</p>
-                  </div>
-                  <p><strong>What to do:</strong></p>
-                  <ul>
-                    <li>If you haven't bought it yet, don't.</li>
-                    <li>Don't confront the seller.</li>
-                    <li>Contact your local police non-emergency line with this number.</li>
-                  </ul>
-                  <p style="margin-top: 24px;">
-                    <a href="https://safeorstolen.com/verify?q=${encodeURIComponent(String(w.identifier))}"
-                       style="background: #f97316; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
-                      Run the check again
-                    </a>
-                  </p>
-                  <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e5e5;">
-                  <p style="color: #737373; font-size: 12px;">
-                    You're getting this because this item is on your SafeOrStolen watchlist.
-                    <br><a href="https://safeorstolen.com/dashboard" style="color: #737373;">Manage your watchlist</a>
-                  </p>
-                </div>`,
-            });
+        // Nov 30 2026 (owner): stolen alerts are a subscription feature. Skip anyone whose
+        // subscription has ended.
+        const { data: subs } = await admin
+          .from('subscriptions').select('plan').eq('user_id', w.user_id).eq('status', 'active');
+        const subscribed = (subs ?? []).some((r: any) => !['single', 'complete', 'free', ''].includes(String(r.plan ?? '')));
+        if (subscribed && profile?.email && profile.email_notifications_enabled !== false) {
+          const idSafe = esc(String(w.identifier));
+          const offLink = `https://safeorstolen.com/stolen-alerts/off?w=${encodeURIComponent(w.id)}&t=${await alertToken(admin, w.id)}`;
+          const sent = await sendMail(admin, {
+            kind: 'stolen-alert',
+            resendFrom: 'SafeOrStolen <support@safeorstolen.com>',
+            to: profile.email,
+            replyTo: 'safeorstolenmail@gmail.com',
+            subject: 'An item you saved was just reported stolen',
+            headers: { 'List-Unsubscribe': `<${offLink}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111;">
+                <p>Hi ${esc((profile.full_name || '').split(' ')[0] || 'there')},</p>
+                <p>Our morning re-check found a theft report for an item you asked us to keep an eye on.</p>
+                <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 16px; margin: 20px 0;">
+                  <p style="margin: 0;"><strong>Number:</strong> ${idSafe}</p>
+                  ${w.description ? `<p style="margin: 8px 0 0 0;"><strong>Your note:</strong> ${esc(String(w.description))}</p>` : ''}
+                  <p style="margin: 8px 0 0 0;"><strong>Found in:</strong> ${esc(out.source || 'theft reports')}</p>
+                </div>
+                <p>If you haven't bought it yet, it's best to walk away. Please don't confront the seller. If you'd like, call your local police non-emergency line and give them this number.</p>
+                <p style="margin-top: 24px;">
+                  <a href="https://safeorstolen.com/verify?q=${encodeURIComponent(String(w.identifier))}"
+                     style="background: #f97316; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
+                    See the full result
+                  </a>
+                </p>
+                <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e5e5;">
+                <p style="color: #737373; font-size: 12px;">
+                  You're getting this because you turned on a stolen alert for this item on SafeOrStolen.
+                  <br><a href="${offLink}" style="color: #737373;">Turn off this alert</a> · SafeOrStolen, Peoria, AZ
+                </p>
+              </div>`,
+          });
+          if (!sent.ok) {
+            // Not marked as alerted, so tomorrow's re-check tries the email again.
+            console.error('[watch] email not sent; will retry tomorrow');
+          } else {
             emailed++;
             update.alerted_at = new Date().toISOString();
-          } catch (e) {
-            console.error('[watch] email failed', e);
           }
         }
       }

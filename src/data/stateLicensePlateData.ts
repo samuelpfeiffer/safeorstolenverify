@@ -557,7 +557,7 @@ export const generateLicensePlatePageContent = (stateKey: string) => {
  `Clear result with every source listed`,
  `Never shows owner names or personal information`,
  `Each check saved to your account with the date`,
- `1 free check, no account or credit card needed`
+ `1 free check when you sign up, no credit card needed`
  ],
 
  process: [

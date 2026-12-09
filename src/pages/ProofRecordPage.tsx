@@ -3,8 +3,11 @@ import { Link, useParams } from '@/lib/router-compat';
 import { ShieldCheck, Loader2, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { claimPendingInvite, getMyReferralSummary, redeemCertificateCredit } from '@/features/referrals/api';
 import { PageSEO } from '@/components/seo/PageSEO';
 import { ProofDisclaimer } from '@/components/proof/ProofDisclaimer';
+import { CertificateShareKit } from '@/components/proof/CertificateShareKit';
 import { getPublicProofRecord, getProofPaidAt, type PublicProofRecord } from '@/features/proof/api';
 import { PROOF_CATEGORY_LABELS, PROOF_RESULT_LABELS } from '@/features/proof/constants';
 
@@ -21,6 +24,10 @@ const ProofRecordPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
+  // Nov 30 2026: free certificates earned from invites ("give a certificate, get a certificate").
+  const { user } = useAuth();
+  const [credits, setCredits] = useState(0);
+  const [redeeming, setRedeeming] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -53,6 +60,38 @@ const ProofRecordPage: React.FC = () => {
     }, 2000);
     return () => clearInterval(timer);
   }, [record]);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    claimPendingInvite()
+      .then(() => getMyReferralSummary())
+      .then((sum) => { if (!cancelled) setCredits(sum.credits); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [user]);
+
+  const applyFreeCertificate = async () => {
+    if (!record) return;
+    setRedeeming(true);
+    setPayError(null);
+    try {
+      const result = await redeemCertificateCredit(record.id);
+      if (result === 'ok' || result === 'already_issued') {
+        const paidAt = await getProofPaidAt(record.id).catch(() => null);
+        setRecord({ ...record, paid_at: paidAt ?? new Date().toISOString() });
+        setCredits((c) => Math.max(0, c - (result === 'ok' ? 1 : 0)));
+      } else if (result === 'not_yours') {
+        setPayError('Free certificates work on checks you ran while signed in to this account.');
+      } else {
+        setPayError('Your free certificate could not be applied. You can still get the certificate below.');
+      }
+    } catch {
+      setPayError('Your free certificate could not be applied. You can still get the certificate below.');
+    } finally {
+      setRedeeming(false);
+    }
+  };
 
   const pay = async () => {
     if (!record) return;
@@ -124,10 +163,15 @@ const ProofRecordPage: React.FC = () => {
                     <>
                       <p className="text-sm text-muted-foreground">
                         A SafeOrStolen check was run on {created?.toLocaleDateString()}. Get the verification certificate
-                        for $1.99 to show the full result, the records searched and the tamper-evident hash at this link.
+                        for $4.99 to show the full result, the records searched and the tamper-evident hash at this link.
                       </p>
+                      {credits > 0 && (
+                        <Button onClick={applyFreeCertificate} disabled={redeeming} variant="secondary" className="w-full">
+                          {redeeming ? <Loader2 className="w-4 h-4 animate-spin" /> : `Use a free certificate (${credits} left)`}
+                        </Button>
+                      )}
                       <Button onClick={pay} disabled={paying} className="w-full">
-                        {paying ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Get the certificate — $1.99'}
+                        {paying ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Get the certificate — $4.99'}
                       </Button>
                       {payError && <p className="text-xs text-red-500">{payError}</p>}
                     </>
@@ -196,8 +240,15 @@ const ProofRecordPage: React.FC = () => {
                       <span className="font-mono text-xs break-all">{record.record_hash}</span>
                     </Row>
                   </dl>
+                  {/* Nov 27 2026: the full report includes a PDF; the browser's print dialog saves this page as one. */}
+                  <Button variant="outline" size="sm" className="w-full mt-4 print:hidden" onClick={() => window.print()}>
+                    Download PDF
+                  </Button>
                 </div>
               )}
+
+              {/* Nov 30 2026: seller share kit (listing picture + line) on issued, non-flagged certificates. */}
+              {!isDeleted && isIssued && record.result !== 'flagged' && <CertificateShareKit record={record} />}
 
               {/* The reviewed disclaimer states the item was not found, so it is not shown on a flagged result. */}
               {record.result !== 'flagged' ? (

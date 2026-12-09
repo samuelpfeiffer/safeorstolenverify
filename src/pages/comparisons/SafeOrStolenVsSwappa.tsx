@@ -210,7 +210,7 @@ const SafeOrStolenVsSwappa = () => {
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                          1 free check, no account or credit card needed
+                          1 free check when you sign up, no credit card needed
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
@@ -331,31 +331,7 @@ const SafeOrStolenVsSwappa = () => {
                   </CardContent>
                 </Card>
 
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Use Swappa When...</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-3">
-                      <li className="flex items-start gap-2">
-                        <Check className="w-5 h-5 text-muted-foreground mt-0.5" />
-                        Buying exclusively on the Swappa marketplace
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="w-5 h-5 text-muted-foreground mt-0.5" />
-                        You want integrated payment protection
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="w-5 h-5 text-muted-foreground mt-0.5" />
-                        Looking for price comparison tools
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="w-5 h-5 text-muted-foreground mt-0.5" />
-                        Selling devices on a dedicated platform
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
+                {/* Nov 30 2026 (owner): no "use another site" advice; customers stay on SafeOrStolen. */}
               </div>
 
               <Card className="mt-8 bg-primary/5 border-primary/20">
@@ -433,8 +409,8 @@ const SafeOrStolenVsSwappa = () => {
                   <CardContent className="p-6">
                     <h3 className="font-semibold mb-2">Should I use both services?</h3>
                     <p className="text-muted-foreground">
-                      Yes, they do different jobs. Use Swappa's marketplace when you want to buy or sell with payment protection,
-                      and use SafeOrStolen to check a phone or other item from any other platform before you pay.
+                      Check the phone on SafeOrStolen before you pay, wherever you found it. It takes a few seconds and searches
+                      theft reports for phones, tablets and any other item with a serial number.
                     </p>
                   </CardContent>
                 </Card>

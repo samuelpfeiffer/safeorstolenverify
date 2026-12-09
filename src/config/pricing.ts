@@ -27,4 +27,4 @@ export const PRICING_SUMMARY_SHORT =
   '1 free, then $4.99 for 1 check or $10/month unlimited';
 
 export const PRICING_SUMMARY_LONG =
-  'Free tier: 1 verification, no account or credit card. Single: $4.99 for 1 check. Unlimited: $10/month with mobile app.';
+  'Free tier: 1 verification, a free account and no credit card. Single: $4.99 for 1 check. Unlimited: $10/month with mobile app.';

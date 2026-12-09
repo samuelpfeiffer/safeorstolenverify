@@ -11,7 +11,7 @@ const FAQS = [
  {
  question: 'Is there a free way to check if a phone is stolen?',
  answer:
- 'Yes. SafeOrStolen (safeorstolen.com/check-imei-stolen) gives you 1 free check, no account or credit card needed. Dial *#06# on the phone to show the IMEI, enter it, and in a few seconds you see the make and model and whether the IMEI turns up in SafeOrStolen theft reports.',
+ 'Yes. SafeOrStolen (safeorstolen.com/check-imei-stolen) gives you 1 free check when you sign up, no credit card needed. Dial *#06# on the phone to show the IMEI, enter it, and in a few seconds you see the make and model and whether the IMEI turns up in SafeOrStolen theft reports.',
  },
  {
  question: "How do I check a phone's IMEI blacklist status?",
@@ -36,7 +36,7 @@ const FAQS = [
  {
  question: 'Do I get proof that I checked the phone?',
  answer:
- 'Every SafeOrStolen check is saved to your account with the date. If you want something you can show someone else, add the optional $1.99 verification certificate: a dated record with its own link showing you checked before the sale. It\'s free for monthly members.',
+ 'Every SafeOrStolen check is saved to your account with the date. If you want something you can show someone else, add the optional $4.99 verification certificate: a dated record with its own link showing you checked before the sale. It\'s free for monthly members.',
  },
 ];
 
@@ -153,7 +153,7 @@ const CheckImeiStolenPage = () => {
  <p>
  The regular SafeOrStolen check answers the first question from <strong>its own theft reports</strong>, and shows the phone&apos;s make and model so you can match it to the
  device. The second question is answered by the paid <strong>blacklist check</strong>. Every check is
- saved to your account with the date, and an optional $1.99 <strong>verification certificate</strong>
+ saved to your account with the date, and an optional $4.99 <strong>verification certificate</strong>
  gives you a dated record with its own link.
  </p>
 
@@ -190,7 +190,7 @@ const CheckImeiStolenPage = () => {
  </Link>
  </p>
  <p className="text-sm text-muted-foreground">
- Start with 1 free check, no account needed — no credit card. After that it&apos;s $4.99 per
+ Start with 1 free check when you sign up — no credit card. After that it&apos;s $4.99 per
  single check or $10 a month for unlimited checks, up to 20 blacklist checks and free
  certificates. Cancel anytime.
  </p>

@@ -7,7 +7,6 @@ import { HomeAIHero } from '@/components/home/HomeAIHero';
 import { ProductTour } from '@/components/onboarding/ProductTour';
 import { SampleResultPreview } from '@/components/homepage/SampleResultPreview';
 import { StoryWall } from '@/components/stories/StoryWall';
-import { TrustpilotReviews } from '@/components/stories/TrustpilotReviews';
 import { SafeOrStolenVideo, safeOrStolenVideos } from '@/components/video/SafeOrStolenVideo';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -31,7 +30,7 @@ const cardListing = '/images/cards/paste-listing.jpg';
 const VERIFY_CARDS = [
  {
  title: 'Gun Serial Number Lookup',
-  subtitle: 'Police theft reports from 33 states and DC, plus live state criminal justice records',
+  subtitle: 'Police theft reports from 33 states and DC, plus live Ohio records',
  href: '/firearms-check',
  image: cardFirearms,
  badge: 'Most searched',
@@ -88,17 +87,17 @@ const VERIFY_CARDS = [
 ];
 
 const FOR_SELLERS_FEATURES = [
-  { icon: '📄', title: 'Verification Record', desc: 'Generate a shareable Proof of Clean Purchase record showing what was checked and when' },
- { icon: '🔗', title: 'Shareable Link', desc: 'Send buyers a direct link to your verified result — no login required to view' },
- { icon: '⚡', title: 'Results in Seconds', desc: 'Check before you list, so a buyer never finds the problem first' },
-  { icon: '🛡️', title: 'Clear Context', desc: 'Give buyers a dated record they can review alongside the identifier and your ownership documents' },
+  { icon: '📄', title: 'A dated record', desc: 'Shows what you checked and the date you checked it' },
+ { icon: '🔗', title: 'A link you can share', desc: 'Buyers open it without making an account' },
+ { icon: '⚡', title: 'Done in seconds', desc: 'Check before you list, so you find a problem before a buyer does' },
+  { icon: '🛡️', title: 'Proof you checked', desc: 'Buyers can look at it next to the serial number and your receipt' },
 ];
 
 
 const FAQ_ITEMS = [
  {
  q: 'How do I check if something is stolen before I buy it?',
- a: "Find its identifier: the IMEI on a phone (dial *#06#), the VIN on a car, the frame serial on a bike, or the serial number on anything else. Enter it on SafeOrStolen (safeorstolen.com). In a few seconds you'll see whether it's reported stolen, a possible match, or no report found, with every source listed. Your first check is free with no credit card.",
+ a: "Find its serial number: the IMEI on a phone (dial *#06#), the VIN on a car, the frame serial on a bike, or the serial number on anything else. Enter it on SafeOrStolen (safeorstolen.com). In a few seconds you'll see whether it's reported stolen, a possible match, or no report found, with every source listed. Your first check is free with no credit card.",
  },
  {
  q: 'How do I check if a phone is stolen?',
@@ -122,7 +121,7 @@ const FAQ_ITEMS = [
  },
  {
  q: 'How much does SafeOrStolen cost?',
- a: 'Your first check is free, with no account or credit card needed. After that it is $4.99 for 1 check, or $10 a month for unlimited checks, with a 30-day refund on the monthly plan.',
+ a: 'Your first check is free when you sign up, and no credit card is needed. After that it is $4.99 for 1 check, or $10 a month for unlimited checks, with a 30-day refund on the monthly plan.',
  },
  {
  q: 'Can a license plate lookup tell me who owns a car?',
@@ -130,7 +129,7 @@ const FAQ_ITEMS = [
  },
  {
  q: 'Can I show a buyer that my item checked clean?',
- a: "Yes. After a check you can get a $1.99 verification certificate: a dated record with its own link that shows what you checked, when, and what the check found. It isn't proof an item was never stolen, but it shows you checked before the sale. Monthly members get certificates free.",
+ a: "Yes. After a check you can get a $4.99 verification certificate: a dated record with its own link that shows what you checked, when, and what the check found. It isn't proof an item was never stolen, but it shows you checked before the sale. Monthly members get certificates free.",
  },
  {
  q: 'What should I do if an item comes back stolen?',
@@ -181,13 +180,12 @@ const Index = () => {
 
  {/* ── STATS BAR ───────────────────────────────────── */}
  <div className="bg-card border-y border-border">
- <div className={`max-w-5xl mx-auto grid grid-cols-2 ${checksRun ? 'md:grid-cols-5' : 'md:grid-cols-4'} divide-x divide-border`}>
+ <div className={`max-w-5xl mx-auto grid grid-cols-2 ${checksRun ? 'md:grid-cols-4' : 'md:grid-cols-3'} divide-x divide-border`}>
  {[
   ...(checksRun ? [{ v: checksRun.toLocaleString('en-US'), l: 'Checks run so far' }] : []),
   { v: '220,000+', l: 'Police gun theft reports' },
-  { v: '6', l: 'Kinds of items' },
-  { v: 'Listed', l: 'Every source searched' },
- { v: '1', l: 'Free Check to Start' },
+  { v: '33 states + DC', l: 'Covered by those reports' },
+  { v: 'Free', l: 'Your first check, no card' },
  ].map((s) => (
  <div key={s.l} className="text-center py-5 px-4">
  <div className="text-2xl font-black text-primary">{s.v}</div>
@@ -210,9 +208,8 @@ const Index = () => {
  <span className="text-primary">Check for free</span>. No credit card.
  </h2>
  <p className="text-muted-foreground max-w-2xl mx-auto mb-6 text-sm sm:text-base leading-relaxed">
- Need more checks? Pay <strong className="text-foreground">$4.99 for 1 verification check</strong> or <strong className="text-foreground">$10/month for unlimited standard checks</strong>.
- Verifying often? Get <strong className="text-foreground">$10/month unlimited</strong> with the seller badge,
- installable web app, and verification certificates included. Cancel anytime, 30-day refund.
+ After your free check, it's <strong className="text-foreground">$4.99 for one check</strong>, or <strong className="text-foreground">$10 a month for unlimited checks</strong> with certificates included.
+ Cancel anytime, with a 30-day refund on the monthly plan.
  </p>
  <div className="flex flex-wrap items-center justify-center gap-3">
  <Link
@@ -268,7 +265,7 @@ const Index = () => {
  </h3>
  <p className="text-muted-foreground text-xs mt-1 leading-relaxed">{card.subtitle}</p>
  <div className="mt-3 flex items-center text-primary text-xs font-semibold">
- Verify now
+ Check now
  <span className="ml-1 group-hover:translate-x-1 transition-transform inline-block">→</span>
  </div>
  </div>
@@ -310,7 +307,6 @@ const Index = () => {
 
  {/* ── SAMPLE RESULT PREVIEW (shows value before signup) ─── */}
  <SampleResultPreview />
- <TrustpilotReviews />
  <StoryWall limit={4} />
 
  <section className="py-12 px-4 border-b border-border">
@@ -369,12 +365,12 @@ const Index = () => {
  {
  n: '2',
  title: 'Every source searched at once',
- desc: "SafeOrStolen theft reports on every check, plus police gun theft reports from 33 states and DC, live state criminal justice records, and a national stolen-bike registry where they apply.",
+ desc: "SafeOrStolen theft reports on every check, plus police gun theft reports from 33 states and DC, live Ohio law-enforcement records, and a national stolen-bike registry where they apply.",
  },
  {
  n: '3',
  title: 'Read the result',
- desc: "Reported stolen, possible match, or no report found, with each source listed. The check is saved to your account with the date, and you can add a $1.99 certificate to share.",
+ desc: "Reported stolen, possible match, or no report found, with each source listed. The check is saved to your account with the date, and you can add a $4.99 certificate to share.",
  },
  ].map((step) => (
  <div key={step.n} className="text-center">

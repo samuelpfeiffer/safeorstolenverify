@@ -52,7 +52,7 @@ const FAQS = [
   {
     question: 'How much does SafeOrStolen cost for a pawn shop?',
     answer:
-      'Every account gets 1 free check with no credit card. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, which is the plan the bulk check is built for. Phone blacklist checks are capped at 20 a month on that plan. Cancel anytime; the monthly plan has a 30-day refund.',
+      'Every account gets 1 free check with no credit card. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, which is the plan the bulk check is built for. Phone blacklist checks are capped at 20 a month on that plan. Shops that take in a lot of phones can use the Business plan at safeorstolen.com/business-plan: $49 a month per location with 100 phone blacklist checks a month and setup help. Cancel anytime; the monthly plan has a 30-day refund.',
   },
   {
     question: 'Does SafeOrStolen work with our pawn software?',
@@ -109,6 +109,13 @@ export default function ForPawnShops() {
               <Button size="lg" variant="outline" asChild><Link to="/verify">Check one item</Link></Button>
             </div>
             <p className="text-sm text-muted-foreground mt-4">1 free check · No credit card · Updated {UPDATED}</p>
+            {/* Nov 27 2026: these guides had 1–3 internal links and sit in "Crawled - currently not indexed". */}
+            <p className="text-sm text-muted-foreground mt-3">
+              Guides: <Link to="/blog/pawn-shop-stolen-item-verification" className="text-primary underline">how pawn shops verify items</Link>
+              {' · '}<Link to="/blog/scammer-tactics-exposed" className="text-primary underline">how stolen goods are sold online</Link>
+              {' · '}<Link to="/blog/atf-gun-serial-number-check" className="text-primary underline">ATF gun serial number check</Link>
+              {' · '}<Link to="/partial-serial-number-search" className="text-primary underline">partial serial number search</Link>
+            </p>
           </div>
         </section>
 
@@ -187,7 +194,7 @@ export default function ForPawnShops() {
             <p className="text-muted-foreground">
               Buyers often ask whether pawn shops check items at all. That is answered in{' '}
               <Link to="/blog/pawn-shop-stolen-item-verification" className="text-primary underline">how pawn shops check if items are stolen</Link>.
-              For a customer who wants proof that an item they're buying from you was checked, a $1.99 verification
+              For a customer who wants proof that an item they're buying from you was checked, a $4.99 verification
               certificate gives them a dated record with its own link.
             </p>
           </div>
@@ -217,6 +224,7 @@ export default function ForPawnShops() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button size="lg" asChild><Link to="/bulk-check">Open the bulk check</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/firearms-check">Check a gun serial</Link></Button>
+              <Button size="lg" variant="outline" asChild><Link to="/business-plan">Business plan</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/pricing">See pricing</Link></Button>
             </div>
           </div>

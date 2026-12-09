@@ -101,7 +101,7 @@ const WashingtonDCLicensePlateLookup = () => {
  </h1>
  <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
  Enter a DC plate to see in a few seconds whether it shows up in SafeOrStolen theft reports
-. 1 free check, no account needed.
+. 1 free check when you sign up.
  </p>
 
  {/* Search Form */}
@@ -280,8 +280,8 @@ const WashingtonDCLicensePlateLookup = () => {
  <p className="text-muted-foreground">
  Enter the DC license plate number into SafeOrStolen's verification tool above. 
  SafeOrStolen searches its theft reports for that plate
- and lists every source. For registration records, contact the DC DMV. Your first 2
- checks are free.
+ and lists every source. For registration records, contact the DC DMV. Your first
+ check is free.
  </p>
  </CardContent>
  </Card>

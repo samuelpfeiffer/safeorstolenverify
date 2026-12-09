@@ -57,7 +57,7 @@ const STEPS = [
   },
   {
     name: 'Run a SafeOrStolen check and save the result',
-    text: 'Enter the VIN or plate at SafeOrStolen. In a few seconds it decodes the year, make and model, lists open safety recalls, and checks SafeOrStolen\u2019s own theft reports (Arizona VINs and plates are also checked against Arizona, Alaska and Chicago police stolen-vehicle records). The result is saved to your account with the date, and you can add a $1.99 verification certificate.',
+    text: 'Enter the VIN or plate at SafeOrStolen. In a few seconds it decodes the year, make and model, lists open safety recalls, and checks SafeOrStolen\u2019s own theft reports (Arizona VINs and plates are also checked against Arizona, Alaska and Chicago police stolen-vehicle records). The result is saved to your account with the date, and you can add a $4.99 verification certificate.',
   },
 ];
 
@@ -92,7 +92,7 @@ const FAQS = [
   },
   {
     q: 'How do I check if a car is stolen for free?',
-    a: "Enter the VIN at SafeOrStolen (safeorstolen.com). The first check is free, with no account needed: it decodes the VIN, lists open recalls, and checks SafeOrStolen's own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, for a car from any state. You can also call your local police non-emergency line with the VIN and plate.",
+    a: "Enter the VIN at SafeOrStolen (safeorstolen.com). The first check is free when you sign up: it decodes the VIN, lists open recalls, and checks SafeOrStolen's own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, for a car from any state. You can also call your local police non-emergency line with the VIN and plate.",
   },
   {
     q: 'Where is the VIN on a car?',
@@ -273,6 +273,12 @@ const HowToCheckIfCarStolenPage = () => {
             <Link key={s} to={`/gun-serial-number-lookup/${slug(s)}`} className="text-primary hover:underline">{s}</Link>
           ))}
         </div>
+
+        {/* Nov 23 2026: related guides (added; no existing wording changed). */}
+        <p className="mt-8">
+          Checking something else? See <Link to="/how-to-check-if-a-gun-is-stolen" className="text-primary underline">how to check if a gun is stolen</Link>{' '}
+          and <Link to="/how-to-check-if-phone-stolen" className="text-primary underline">how to check if a phone is stolen</Link>.
+        </p>
 
         <H2 id="faq">FAQ</H2>
         <div className="space-y-4">

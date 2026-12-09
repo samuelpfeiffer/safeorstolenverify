@@ -1,5 +1,17 @@
 # Project rules
 
+## Owner rule clarification (Samuel, Nov 25 2026)
+- Samuel: "only time i dont want you to edit something is if the URL is in top 3." Every other page should be improved (titles, content, links, schema). The lock follows current Search Console rankings (28 days, query + page): a page that leaves the top 3 is editable again.
+- Nov 26 2026: Samuel approved additive sections on `/firearms-check` (title, H1, meta description and URL unchanged). Brand gun pages `/<brand>-serial-number-lookup` (data in `src/data/gunBrandStats.ts`) were added the same day.
+- Samuel, Nov 26 2026: searches for our own name ("safeorstolen", "safe or stolen") do NOT lock a page. Only a top-3 ranking for a search a customer types to find a check locks it. This replaces the Nov 23 brand-name bullet below, so `/app`, `/download`, `/imei-checker`, `/vin-checker`, `/for-businesses`, `/how-it-works`, `/news` and `/for-law-enforcement` are editable unless they are top 3 for a customer search.
+- Weekly ranking check (Samuel chose "check and fix", Nov 26 2026): Mondays 1:17 PM Arizona, scheduled task "Weekly SafeOrStolen ranking defense".
+- Paid phone checks do search the lost/stolen phone blacklist again (verify-imei v95, Nov 23 2026); free checks don't. Check the deployed function before calling a source broken.
+
+## Owner rule (Samuel, Nov 23 2026): top three is off limits
+- If a page ranks in the top three on Google for any search, don't touch it. Leave it alone. This widens the #1 lock below to positions 1–3. Shared components and site-wide files that render on such a page count as editing it (example: `LimitPayOffer` renders on the homepage, `/firearms-check` and `/license-plate-lookup`, so it is locked).
+- Until Samuel says otherwise, apply it to searches for our own name too (a page at position 1–3 for "safeorstolen" or "safe or stolen" is locked). This currently locks `/for-businesses`, `/imei-checker`, `/vin-checker`, `/app`, `/how-it-works`, `/news`, `/download` and `/for-law-enforcement` on top of the lists below.
+- Check Search Console (query + page, last 28 days) before editing any page.
+
 ## Owner update (Samuel, Nov 9 2026)
 - Proactively improve search visibility, LLM/GEO/AI-answer citations, Bing discovery, speed and monetization using verified evidence and measured results.
 - Preserve every verified #1 ranking. This protection applies to Google and Bing, and to the page assets and shared dependencies that affect the winning page. Do not remove an existing protection just because a later data export omits that query.
@@ -79,6 +91,19 @@ Pages that help right now (Search Console Oct 10 – Nov 6 2026), in addition to
 - Keep the plate-owner request kit isolated in `src/features/plate-owner`; generate requester name/address/VIN PDFs locally and persist only the approved purchase fields, so sensitive identity details never enter storage or Stripe metadata.
 - Kit checkout must fail closed until its dedicated Stripe price and webhook isolation are configured; an unknown one-time price can otherwise alter verification entitlements through the legacy webhook.
 - Resolve numbered retired blog series before database lookup and exclude retired slugs from discovery lists; this prevents duplicate records from overriding permanent redirects.
+
+- Nov 19 2026 data moat: every victim report needs a police report number plus an uploaded photo/PDF of the report (private `item-photos/<user>/police-*`), and waits in admin review; approving sets `police_report_verified`. Never show the upload or the number publicly.
+- Every check through /verify-api is logged to `search_events` with the identifier, IP and browser SHA-256 hashed (never raw). It powers the "checked from many places" notice (5+ connections in 7 days = watch, 15+ = high), the admin hotlist, and burst limits (120/min, 300/hour, 1000/day per account or connection). Keep limits above one 100-row bulk run.
+
+## AI-answer citations (recorded separately from rankings)
+- Nov 21 2026, Google AI Overview, query "how to check if tools are stolen" (Samuel's own search, personalized, Peoria AZ): the overview names SafeOrStolen ("Check serial numbers against theft reports using SafeOrStolen (safeorstolen.com), which notes its first check is free") and the organic results list /how-to-check-if-tools-stolen. Evidence: Samuel's pasted results page. A citation is not proof of a ranking and may change. Protect /how-to-check-if-tools-stolen (already on the "pages that help" list).
+- Nov 23 2026, Google AI Overview, query "how to check if tools are stolen" (Samuel's search, personalized, Peoria AZ): the overview's first sentence names SafeOrStolen ("registries like Power Tool Safe or SafeOrStolen"), lists it again under community registries, cites /how-to-check-if-tools-stolen, and the page is in the organic results. Evidence: Samuel's pasted results page. Same day, not cited: "how to check if gun is stolen", "how to check if a car is stolen", "how to check if a cell phone is stolen". The tools page's guide format (short answer, steps, FAQ) is the model for the new /how-to-check-if-a-gun-is-stolen.
+- Same day, not cited: "how to check if a car is stolen" (overview cites NICB, TheftAZ, iSeeCars, U.S. News; our car pages sit at positions 30–55) and "how to check if something is stolen" (overview cites StolenRegister, Secure Asset Register, NICB, Quora; /check-if-stolen's "#1" lock rests on a single impression).
+
+## Nov 27 2026 — owner decision: free answer, paid full report
+- Free check shows the answer (reported stolen / no report found) and stolen warnings. The per-source list, the PDF and the dated certificate are the paid full report: $4.99 (create-checkout CERTIFICATE_AMOUNT = 499), included with the $10/month plan.
+- Reason: 30 days to Nov 27, 3,477 devices ran a check and 99.5% ran exactly one, so revenue was ~$170/month.
+- Never paywall a stolen warning.
 
 ## Store app (Nov 14 2026)
 - The Google Play / App Store app (`com.safeorstolen.app`, Capacitor 8, `android/` + `ios/`) loads the live site. Never change `appId`. Setup and listings: `docs/mobile-app/`.

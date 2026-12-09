@@ -1,5 +1,7 @@
 import { LimitPayOffer } from '@/components/verify-chat/LimitPayOffer';
 import { Link } from '@/lib/router-compat';
+import { GUN_BRANDS } from '@/data/gunBrandStats';
+import { GUN_NO_RECORD_STATES } from '@/data/gunTheftStats';
 import { useState } from 'react'
 import { useParallelVerification } from '@/hooks/useParallelVerification'
 import { ParallelVerificationDisplay } from '@/components/verification/ParallelVerificationDisplay';
@@ -55,18 +57,23 @@ const STATE_COVERAGE: { state: string; reports: number; years: string }[] = [
 const FIREARM_FAQS: { q: string; a: string }[] = [
  { q: 'Can private citizens check if a gun is stolen?', a: "Yes. Anyone can check a gun's serial number for free on SafeOrStolen. Scan or type the serial at safeorstolen.com/firearms-check and it searches SafeOrStolen's own theft reports, more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, and live Ohio law-enforcement records, then lists every source it searched. It is a private search, separate from the FBI's NCIC file that police use." },
  { q: 'How do I check if a gun is stolen by serial number?', a: "Private citizens (buyers and sellers) can directly search stolen-gun databases with SafeOrStolen. Scan the serial with your phone camera or type it in at safeorstolen.com/firearms-check. It searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and owner reports, and flags serials that look altered. Result in seconds that names every source." },
+ { q: 'Is there a firearm serial number lookup online?', a: "Yes. SafeOrStolen is a free firearm serial number lookup you can use online from any phone or computer. Type or scan the serial at safeorstolen.com/firearms-check and it searches more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own reports, then lists every source it searched." },
+ { q: 'Is there a national gun serial number lookup that is free?', a: "Yes. SafeOrStolen's free gun serial number lookup works from every state. One search covers police gun theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own reports, because guns stolen in one state often turn up in another. Your first check is free." },
  { q: 'Is there a free app to check a gun serial number?', a: "Yes. SafeOrStolen works as a free app on any phone. Open safeorstolen.com/app in Safari or Chrome and add it to your home screen, then scan the serial with your camera or type it in. Each check searches more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own reports, and your first check is free." },
- { q: 'Is the gun serial number lookup free?', a: 'Yes. SafeOrStolen gives you 1 free check, no account or credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks.' },
+ { q: 'Is the gun serial number lookup free?', a: 'Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks.' },
  { q: "Can I search NCIC to check if a gun is stolen?", a: "NCIC, the FBI's National Crime Information Center, is used by police. Private buyers and sellers check guns on SafeOrStolen instead: anyone can search more than 220,000 police gun theft and loss reports from 33 states and DC, plus live Ohio law-enforcement records, free for the first check. If a gun matches, give the serial number to police, who can confirm it in NCIC." },
  { q: "How do I check if a gun is stolen by serial number online?", a: "Enter the serial number in the search box at safeorstolen.com/firearms-check and press search. In seconds SafeOrStolen checks it against more than 220,000 police gun theft and loss reports from 33 states and DC, live Ohio law-enforcement records and its own theft reports, and shows the reporting police department if it matches. It works for a gun from any state." },
  { q: "Can I look up a Glock serial number to see if it's stolen?", a: "Yes. SafeOrStolen checks a serial number from any make, including Glock, Smith & Wesson, Ruger, Sig Sauer, Taurus, Springfield, Remington and Mossberg. Enter the serial exactly as stamped on the frame; on a Glock it is on the frame, the slide and the barrel, and all three should match." },
- { q: "Is there a stolen gun search for the public?", a: "Yes. SafeOrStolen is a stolen gun search anyone can use, with no account or law-enforcement credentials. One search covers more than 220,000 police gun theft and loss reports from 33 states and DC, live Ohio law-enforcement records and SafeOrStolen's own reports, with your first check free." },
+ { q: "Is there a stolen gun search for the public?", a: "Yes. SafeOrStolen is a stolen gun search anyone can use, with a free account and no law-enforcement credentials. One search covers more than 220,000 police gun theft and loss reports from 33 states and DC, live Ohio law-enforcement records and SafeOrStolen's own reports, with your first check free." },
  { q: 'Does the gun serial number lookup work in every state?', a: "Yes. Anyone in any state can run a gun serial check on SafeOrStolen. Every check searches all of SafeOrStolen's police reports at once, from 33 states and Washington, DC, because guns stolen in one state often turn up in another. The result names each source searched." },
  { q: 'My state is not on the list. Can I still check a gun?', a: "Yes. Every check searches the full set of reports, wherever you live, including Tennessee, Kentucky and Alabama. For an extra step, ask your local police on their non-emergency line whether they will run the serial, or do the sale through a licensed dealer." },
  { q: 'Is it legal to check a gun serial number?', a: 'Yes. Looking up whether a serial number has been reported stolen is legal for anyone. SafeOrStolen is a private service and is not a government agency. It never shows who owns a gun or who reported it.' },
  { q: 'What should I do if the result is not found?', a: 'No report found means nothing matched in the records SafeOrStolen searched, which is a good sign. It does not prove ownership. Before you pay, also ask for the original receipt or transfer paperwork, and use a licensed dealer for the transfer where your state requires one.' },
  { q: 'What should I do if the gun comes back as stolen?', a: "Don't buy it and don't confront the seller. Leave, and give the serial number and the seller's details to your local police on their non-emergency line." },
  { q: 'Will the seller know I checked the serial number?', a: 'No. Searches on SafeOrStolen are private and the seller is never told.' },
+ { q: 'Can I look up who owns a gun by its serial number?', a: "No. The United States has no public federal gun registry, and owner records are not open to the public. A serial number check tells you whether the gun was reported stolen or lost in the records searched, not who owns it. ATF ownership traces are run only for law enforcement." },
+ { q: 'Can I find out when a gun was made from its serial number?', a: "Usually, from the manufacturer. Many makers can tell you the year and model from the serial number through their website or customer service. A manufacturer lookup does not tell you whether the gun was stolen, so check the serial on SafeOrStolen too." },
+ { q: 'Is a gun without a serial number illegal?', a: "Not always. Guns made before the Gun Control Act of 1968 were not required to have serial numbers. But a gun whose serial number has been removed, altered or obliterated is a federal crime to possess under 18 U.S.C. 922(k), even if you didn't remove it. If a serial looks tampered with, don't buy the gun." },
  { q: 'How do I report my own stolen gun?', a: 'File a report with your local police first and give them the serial number. Then report it on SafeOrStolen at safeorstolen.com/report-stolen, so anyone who checks that serial number before buying will see it.' },
 ];
 
@@ -78,6 +85,7 @@ const FirearmsCheckPage = () => {
  description="Yes, private citizens can check if a gun is stolen. Scan or type a serial to search 220,000+ police reports from 33 states, DC and live Ohio records. First check free."
  structuredData={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FIREARM_FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}
  canonical="/firearms-check"
+ modifiedTime="2026-11-27"
  image="/images/og/firearms-check.jpg"
  />
 
@@ -105,9 +113,11 @@ const FirearmsCheckPage = () => {
  1 free check · No credit card · Works for handguns, rifles, shotguns, and more
  </p>
  <p className="text-sm mt-3">
- <Link to="/how-to-check-if-gun-is-stolen" className="text-primary hover:underline">How to check if a gun is stolen: step-by-step guide</Link>
+ <Link to="/how-to-check-if-a-gun-is-stolen" className="text-primary hover:underline">How to check if a gun is stolen: step-by-step guide</Link>
  {' · '}
  <Link to="/stolen-gun-statistics" className="text-primary hover:underline">Stolen gun statistics by state</Link>
+ {' · '}
+ <Link to="/stolen-gun-database" className="text-primary hover:underline">Stolen gun database: states covered</Link>
  </p>
  </div>
  </section>
@@ -146,7 +156,7 @@ const FirearmsCheckPage = () => {
  Police check guns against NCIC, the FBI's National Crime Information Center, which is used by law enforcement. Private buyers and sellers check guns on SafeOrStolen.
  </p>
  <p className="text-muted-foreground mb-3">
- Anyone can search a gun serial number against <strong className="text-foreground">more than 220,000 police gun theft and loss reports from 33 states and DC</strong>, plus live Ohio law-enforcement records, in seconds, for a gun from any state. Your first check is free and no account is needed.
+ Anyone can search a gun serial number against <strong className="text-foreground">more than 220,000 police gun theft and loss reports from 33 states and DC</strong>, plus live Ohio law-enforcement records, in seconds, for a gun from any state. Your first check is free when you sign up.
  </p>
  <p className="text-muted-foreground">
  If a gun matches, don't buy it. Give the serial number to local police, who can confirm the report in NCIC.
@@ -208,6 +218,70 @@ const FirearmsCheckPage = () => {
  Under 18 U.S.C. § 922(k), it is a federal felony to possess a firearm with an obliterated 
  serial number — even if you did not remove it yourself.
  </p>
+ </section>
+
+ {/* Nov 26 2026 (owner approved): answers buyers search for next. Additive only; title, H1 and URL unchanged. */}
+ <section className="mb-12">
+ <h2 className="text-2xl font-black text-foreground mb-3">
+ What a Gun Serial Number Lookup Can and Can't Tell You
+ </h2>
+ <div className="grid sm:grid-cols-2 gap-4 mb-4">
+ <div className="bg-card/60 border border-border rounded-xl p-4">
+ <h3 className="text-foreground font-bold text-sm mb-2">It can tell you</h3>
+ <ul className="list-disc pl-5 space-y-1 text-muted-foreground text-sm leading-relaxed">
+ <li>Whether the serial matches a police report of a stolen or lost gun in the records searched</li>
+ <li>What the matching report says, such as make, model, state and reporting agency</li>
+ <li>Whether the serial looks altered</li>
+ <li>Exactly which sources were searched, with a dated record that you checked</li>
+ </ul>
+ </div>
+ <div className="bg-card/60 border border-border rounded-xl p-4">
+ <h3 className="text-foreground font-bold text-sm mb-2">It can't tell you</h3>
+ <ul className="list-disc pl-5 space-y-1 text-muted-foreground text-sm leading-relaxed">
+ <li>Who owns the gun. There is no public federal gun registry, and owner records are not public</li>
+ <li>The gun's full ownership history. ATF traces are run for law enforcement only</li>
+ <li>Thefts reported only to police in states SafeOrStolen doesn't hold reports from yet</li>
+ <li>The gun's condition, round count or repair history</li>
+ </ul>
+ </div>
+ </div>
+ <p className="text-muted-foreground leading-relaxed">
+ For the strongest check, run the serial here, then ask local police to run it in NCIC or buy through a
+ licensed dealer (FFL). Since 2025, licensed dealers can check NCIC's stolen-gun file. To learn when a gun was
+ made, ask the manufacturer: many makers can date a gun from its serial number, but they can't tell you if it
+ was stolen.
+ </p>
+ </section>
+
+ <section className="mb-12">
+ <h2 className="text-2xl font-black text-foreground mb-3">
+ Red Flags When Buying a Used Gun
+ </h2>
+ <ul className="list-disc pl-5 space-y-2 text-muted-foreground leading-relaxed">
+ <li>The serial number is scratched, ground, re-stamped or covered</li>
+ <li>The seller won't send the serial number before you meet</li>
+ <li>The serial format doesn't fit the make and model the seller claims</li>
+ <li>The price is far below what the same gun sells for used</li>
+ <li>The seller pushes you to skip a dealer transfer or rush the meetup</li>
+ <li>The seller can't say where the gun came from, or has several guns to sell at once</li>
+ </ul>
+ </section>
+
+ {/* Nov 26 2026: brand pages built on SafeOrStolen's own police-report counts. Additive only. */}
+ <section className="mb-12">
+ <h2 className="text-2xl font-black text-foreground mb-3">
+ Gun Serial Number Lookup by Brand
+ </h2>
+ <p className="text-muted-foreground leading-relaxed mb-4">
+ See how many police reports SafeOrStolen holds for each brand, its most reported models, and check a serial:
+ </p>
+ <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+ {GUN_BRANDS.map((b) => (
+ <Link key={b.slug} to={`/${b.slug}-serial-number-lookup`} className="rounded-lg border border-border bg-card/60 px-3 py-2 text-sm text-primary hover:bg-card">
+ {b.name}
+ </Link>
+ ))}
+ </div>
  </section>
 
  {/* Section 2 */}
@@ -300,6 +374,16 @@ const FirearmsCheckPage = () => {
  check any gun here. The search covers SafeOrStolen's own reports, plus the historical reports above,
  where guns stolen elsewhere often turn up. For an extra check, ask your local police on their non-emergency line
  whether they will run the serial for a private buyer.
+ </p>
+ {/* Nov 26 2026: the 16 no-report state pages had no link from this page; Search Console shows most "Discovered - currently not indexed". */}
+ <p className="text-muted-foreground leading-relaxed mt-3">
+ State pages for states without police reports yet:{' '}
+ {GUN_NO_RECORD_STATES.map((s, i) => (
+ <span key={s.slug}>
+ <Link to={`/gun-serial-number-lookup/${s.slug}`} className="text-primary hover:underline">{s.name}</Link>
+ {i < GUN_NO_RECORD_STATES.length - 1 ? ', ' : '.'}
+ </span>
+ ))}
  </p>
  </section>
 

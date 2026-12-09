@@ -1,4 +1,5 @@
 import { RegistryReportNotice } from '@/components/reports/RegistryReportNotice';
+import { LookupActivityNotice, type LookupActivity } from '@/components/verification/LookupActivityNotice';
 import React from 'react';
 import { ShieldLogo } from '@/components/brand/ShieldLogo';
 import { cn } from '@/lib/utils';
@@ -21,9 +22,11 @@ import { toast } from 'sonner';
 import { isFirearmItemType } from '@/components/verification/FirearmSourceDisclosure';
 import { VerificationRecord } from '@/components/verification/VerificationRecord';
 import { CertificateOffer } from '@/components/proof/CertificateOffer';
+import { useSubscription } from '@/hooks/useSubscription';
 import { PhoneBlacklistOffer } from '@/components/verify-chat/PhoneBlacklistOffer';
 
-const PHONE_BLACKLIST_FOR_SALE = false;
+// Nov 23 2026: back on. IMEI.info answered a live test lookup (HTTP 200, full blacklist result).
+const PHONE_BLACKLIST_FOR_SALE = true;
 import { BuyerCheck } from '@/components/verify-chat/BuyerCheck';
 import { WatchButton } from '@/components/verify-chat/WatchButton';
 import { toCanonicalItemType } from '@/lib/itemType';
@@ -37,7 +40,7 @@ const SOURCE_LABELS: Record<string, string> = {
   hotgunz: 'Stolen-firearm database',
   firearm_verification: 'Ohio law-enforcement stolen-gun records',
   police_theft_records: 'Police theft records (33 states and DC)',
-  imei_verification: 'IMEI check (make and model)',
+  imei_verification: 'Lost & stolen phone blacklist',
   vehicle_verification: 'VIN decode, recalls and Arizona law-enforcement records',
   web_scraper: 'Public web search',
   ai_analysis: 'Automated risk review',
@@ -57,6 +60,8 @@ export type ChatVerifyResult = {
  timestamp?: string;
  /** Saved check id (verification_searches) for the certificate offer. */
  checkId?: string | null;
+ /** Nov 19 2026: repeat-lookup signal from /verify-api (only when unusual). */
+ lookupActivity?: LookupActivity | null;
 };
 
 interface ResultsPaneProps {
@@ -144,6 +149,11 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
  isAuthenticated,
  inline = false,
 }) => {
+ // Nov 27 2026 (owner decision): the free check gives the answer; the per-source breakdown, the PDF and the
+ // dated certificate are the paid full report ($4.99, included with the $10/month plan). 99.5% of people ran
+ // one free check and left, so the full report is what earns money. Stolen warnings always stay free.
+ const { subscriptionData } = useSubscription();
+ const member = subscriptionData?.subscribed === true;
  const handleDownload = () => {
  if (!current) return;
  if (!isAuthenticated) {
@@ -310,18 +320,34 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
  <Share2 className="w-4 h-4 text-primary" /> Share this check with the buyer or seller
  </button>
 
- <RegistryReportNotice providers={current.providers as any} />
+ {/* Dec 8 2026: the registry only grows when owners report thefts. Most serial-number
+     checks (consoles, laptops, tools) have no police feed, so owner reports are what
+     let the next buyer's check find a stolen item. */}
+ {current.status !== 'stolen' && current.status !== 'lost' && (() => {
+ const kind = toCanonicalItemType(current.itemType);
+ const reportType = kind === 'serial' ? 'electronics' : kind;
+ const href = `/report-stolen?type=${encodeURIComponent(reportType)}&id=${encodeURIComponent(current.identifier)}`;
+ return (
+ <p className="text-xs text-muted-foreground text-center leading-relaxed">
+ Was this taken from you?{' '}
+ <a href={href} className="text-primary font-semibold hover:underline">File a free theft report</a>{' '}
+ with your police report. Once it's reviewed, anyone who checks this number is warned.
+ </p>
+ );
+ })()}
 
- {/* Watch this — daily re-check for items with a real outside source */}
+ <RegistryReportNotice providers={current.providers as any} />
+ <LookupActivityNotice activity={current.lookupActivity} />
+
+ {/* Stolen alert — daily re-check (Nov 30 2026: every item type; subscribers only, see WatchButton) */}
  {current.status !== 'stolen' &&
  (() => {
  const kind = toCanonicalItemType(current.itemType);
- const ok = kind === 'vehicle' || kind === 'plate' || kind === 'firearm' || kind === 'bicycle';
  const invalid = current.providers?.some(
  (p) => (p as { details?: { invalidInput?: boolean } }).details?.invalidInput,
  );
- return ok && !invalid ? (
- <WatchButton key={`watch-${current.identifier}`} identifier={current.identifier} itemType={kind as 'vehicle' | 'plate' | 'firearm' | 'bicycle'} />
+ return !invalid ? (
+ <WatchButton key={`watch-${current.identifier}`} identifier={current.identifier} itemType={String(kind || current.itemType || 'other')} />
  ) : null;
  })()}
 
@@ -357,10 +383,10 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
  timestamp={current.timestamp ?? null}
  />
 
- <CertificateOffer checkId={current.checkId} />
+ <CertificateOffer checkId={current.checkId} sourceCount={current.sources?.length ?? 0} member={member} />
 
  {/* Sources */}
- {current.sources && current.sources.length > 0 && (
+ {member && current.sources && current.sources.length > 0 && (
  <div>
  <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2 flex items-center gap-1.5">
  <Database className="w-3 h-3" />
@@ -409,10 +435,12 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
 
  {/* Actions */}
  <div className="space-y-2">
+ {member && (
  <Button onClick={handleDownload} className="w-full" size="sm">
  <FileDown className="w-4 h-4 mr-2" />
  Download PDF Report
  </Button>
+ )}
  <div className="grid grid-cols-2 gap-2">
  <Button onClick={() => handleShare(tone.label)} variant="outline" size="sm">
  <Share2 className="w-4 h-4 mr-2" />

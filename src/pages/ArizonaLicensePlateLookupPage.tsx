@@ -24,6 +24,13 @@ const ArizonaLicensePlateLookupPage = () => {
  }}
  sections={[
  {
+ heading: "Should I check the VIN or license plate on a used car in Arizona?",
+ paragraphs: [
+ "Use the 17-character VIN to check the vehicle itself. Use the Arizona license plate to check the plate currently on the car. If you have both, run both because a plate can be moved to another vehicle.",
+ "Match the VIN on the dashboard, driver-side door label, and title before paying. A no-match result means no theft report was found in the records searched.",
+ ],
+ },
+ {
  heading: "What you can find from an Arizona plate or VIN",
  table: {
  columns: ["What you want to know", "Can the public get it?", "How"],
@@ -84,7 +91,7 @@ const ArizonaLicensePlateLookupPage = () => {
  "Guided Buyer's Check: title, VIN plates and seller ID",
  "Save a Proof of Clean Purchase when every step checks out",
  "For buyers and for sellers proving a car is clean",
- "1 free check, no account needed",
+ "1 free check when you sign up",
  ],
 
  process: [

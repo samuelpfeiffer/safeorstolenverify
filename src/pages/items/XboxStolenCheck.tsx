@@ -13,7 +13,7 @@ const XboxStolenCheck = () => (
     metaDescription="Free Xbox serial number lookup and checker for Series X, Series S and Xbox One. Enter the 12-digit serial and see in seconds if a used Xbox is reported stolen."
     h1="Free Xbox Serial Number Checker: Is This Xbox Stolen?"
     itemType="Xbox"
-    dateModified="2026-11-12"
+    dateModified="2026-11-27"
     searchPlaceholder="Enter the 12-digit Xbox serial number"
     keywords={[
       'check if xbox is stolen',
@@ -66,12 +66,24 @@ const XboxStolenCheck = () => (
           'A listing that says the console is "banned" or "offline only" for a cheap price',
         ],
       },
+      // Nov 27 2026: owners whose Xbox was stolen search "xbox serial number lookup" too; Microsoft's
+      // own stolen-console page ranks for it. Steps follow Microsoft Support's account device page.
+      {
+        heading: 'If your Xbox was stolen: find the serial number and report it',
+        list: [
+          'Sign in to your Microsoft account at account.microsoft.com/devices and open Devices.',
+          'Select the stolen console and choose Show details. The serial number is listed under Device details.',
+          'File a police report and give the officer that serial number.',
+          'Change your Microsoft account password and remove the stolen console from your account.',
+          'Report it on SafeOrStolen at safeorstolen.com/report-stolen, so anyone who checks that serial before buying sees it was stolen.',
+        ],
+      },
     ]}
     content={{
       intro:
         'Free Xbox serial number lookup for a used Xbox Series X, Xbox Series S or Xbox One. Find the 12-digit serial, match it on screen, and check it for theft reports in a few seconds. The first check is free.',
       whatIs:
-        'An Xbox stolen check looks for theft reports tied to the console\'s serial number. Owners give the serial to the police when a console is stolen, and can report it on SafeOrStolen. Buying a PlayStation instead? Use the <a href="/check-ps5">PS5 serial number check</a>. For Nintendo Switch and other consoles, see the <a href="/check-gaming-console-stolen">gaming console check</a>.',
+        'An Xbox stolen check looks for theft reports tied to the console\'s serial number. Owners give the serial to the police when a console is stolen, and can report it on SafeOrStolen. Buying a PlayStation instead? Use the <a href="/check-ps5">PS5 serial number check</a>. Buying a Nintendo Switch? Use the <a href="/nintendo-switch-serial-number-check">Nintendo Switch serial number check</a>. A VR headset? Use the <a href="/meta-quest-serial-number-check">Meta Quest serial number check</a>. For other consoles, see the <a href="/check-gaming-console-stolen">gaming console check</a>.',
       howItWorks:
         "Type the serial number into the search box. SafeOrStolen searches its own theft reports that mention the serial, and returns reported stolen, possible match, or no report found in the records searched, with every source listed. Before you pay, also watch the seller remove their account and reset the console.",
       whyCheck:

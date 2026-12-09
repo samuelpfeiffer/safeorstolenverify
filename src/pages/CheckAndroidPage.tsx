@@ -85,7 +85,7 @@ export default function CheckAndroidPage() {
       ]}
       content={{
         intro:
-          'Check a used Android phone in two parts: run the IMEI for theft reports, then make sure the Google account lock is off. This page covers Google Pixel, Motorola, OnePlus, Xiaomi and other Android phones. Buying a Galaxy? Use the <a href="/check-samsung-stolen">Samsung check</a>, which covers the Samsung account too.',
+          'Check a used Android phone in two parts: run the IMEI for theft reports, then make sure the Google account lock is off. This page covers Google Pixel, Motorola, OnePlus, Xiaomi and other Android phones. Buying a Galaxy? Use the <a href="/check-samsung-stolen">Samsung check</a>, which covers the Samsung account too, and see <a href="/where-is-the-serial-number-on-samsung-galaxy">where the IMEI is on a Galaxy</a>.',
         whatIs:
           'An Android stolen-phone check looks for two things: a theft report on the IMEI and an account lock left by the real owner. Either one means the seller may not own the phone. The <a href="/imei-checker">free IMEI check</a> handles the first; your own eyes at the meetup handle the second.',
         howItWorks:

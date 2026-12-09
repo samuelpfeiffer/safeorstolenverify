@@ -45,7 +45,7 @@ const FreeTools = () => {
           </ul>
           
           <h2>Need Full Stolen Check?</h2>
-          <p>A full SafeOrStolen check searches theft reports, with a paid blacklist check for phones. Your first check is free, no account needed.</p>
+          <p>A full SafeOrStolen check searches theft reports, with a paid blacklist check for phones. Your first check is free when you sign up.</p>
         </div>
       </noscript>
       <div className="min-h-screen bg-background pt-20">

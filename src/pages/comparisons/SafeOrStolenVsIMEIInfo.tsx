@@ -48,7 +48,7 @@ const SafeOrStolenVsIMEIInfo = () => {
     { feature: 'Serial number check', safeOrStolen: 'Yes', imeiInfo: 'No', winner: 'sos' },
     { feature: 'Make and model from IMEI', safeOrStolen: 'Yes', imeiInfo: 'Yes', winner: 'tie' },
     { feature: 'App', safeOrStolen: 'Free installable web app at safeorstolen.com/app', imeiInfo: 'Website', winner: 'tie' },
-    { feature: 'Dated proof of your check', safeOrStolen: 'Optional $1.99 certificate', imeiInfo: 'No', winner: 'sos' },
+    { feature: 'Dated proof of your check', safeOrStolen: 'Optional $4.99 certificate', imeiInfo: 'No', winner: 'sos' },
   ];
 
   return (
@@ -358,7 +358,7 @@ const SafeOrStolenVsIMEIInfo = () => {
                   <CardContent className="p-6">
                     <h3 className="font-semibold mb-2">Is SafeOrStolen really free?</h3>
                     <p className="text-muted-foreground">
-                      You get 1 free check, no account or credit card needed. After that it's $4.99 for 1 check
+                      You get 1 free check when you sign up, no credit card needed. After that it's $4.99 for 1 check
                       or $10 a month for unlimited checks, cancel anytime. The phone blacklist check is a paid extra;
                       monthly members get up to 20 a month.
                     </p>

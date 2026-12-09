@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Shield, CheckCircle, Lock, Loader2, Star, TrendingUp, CreditCard } from 'lucide-react';
+import { Shield, CheckCircle, Lock, Loader2, TrendingUp, CreditCard } from 'lucide-react';
 import { useNavigate } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -81,7 +81,7 @@ export const PaywallModal = ({ isOpen, onClose, freeSearchesUsed, maxFreeSearche
         {/* Loss-aversion social proof */}
         <div className="bg-accent/10 border border-accent/20 rounded-lg p-3 flex items-center gap-2 justify-center">
           <TrendingUp className="h-4 w-4 text-accent" />
-          <span className="text-sm font-medium">Verify before you buy · Reviews on Trustpilot</span>
+          <span className="text-sm font-medium">Verify before you buy</span>
         </div>
 
         <div className="space-y-3 mt-2">
@@ -102,7 +102,7 @@ export const PaywallModal = ({ isOpen, onClose, freeSearchesUsed, maxFreeSearche
                     BEST VALUE
                   </span>
                 </div>
-                <p className="text-sm text-muted-foreground">Unlimited checks • Seller badges • Cancel anytime</p>
+                <p className="text-sm text-muted-foreground">Unlimited checks (20 phone blacklist searches/mo) • Seller badges • Cancel anytime</p>
               </div>
               <div className="text-right">
                 {isLoading === UNLIMITED_PRICE_ID ? (
@@ -182,10 +182,6 @@ export const PaywallModal = ({ isOpen, onClose, freeSearchesUsed, maxFreeSearche
             <span className="flex items-center gap-1">
               <Shield className="h-3 w-3" />
               30-day guarantee
-            </span>
-            <span className="flex items-center gap-1">
-              <Star className="h-3 w-3" />
-              Trustpilot
             </span>
           </div>
           <p className="text-center text-xs text-muted-foreground">

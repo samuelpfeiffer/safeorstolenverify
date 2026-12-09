@@ -65,11 +65,11 @@ export const AccountRequiredPrompt: React.FC<AccountRequiredPromptProps> = ({
           <ShieldCheck className="h-5 w-5 text-primary mt-0.5 shrink-0" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground">
-              Create a free account to run this check
+              Sign in or create a free account
             </p>
             <p className="text-xs text-muted-foreground mt-1">
-              Your entry is saved — we&apos;ll run the check as soon as you&apos;re in.
-              1 free check, no account needed, then $4.99 for 1 check or $10/month unlimited.
+              What you typed is saved, and we&apos;ll pick up as soon as you&apos;re in. Your first
+              check is free, then $4.99 for 1 check or $10/month unlimited. Every check is saved to your dashboard.
             </p>
           </div>
         </div>

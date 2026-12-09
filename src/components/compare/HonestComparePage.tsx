@@ -16,7 +16,7 @@ export type HonestCompare = {
   faqs: CompareFaq[];
 };
 
-const SOS_PRICE = '1 free check, no account needed, then $4.99 for 1 check or $10/month unlimited.';
+const SOS_PRICE = '1 free check when you sign up, then $4.99 for 1 check or $10/month unlimited.';
 
 export const COMPARES: Record<string, HonestCompare> = {
   'safeorstolen-vs-nicb-vincheck': {

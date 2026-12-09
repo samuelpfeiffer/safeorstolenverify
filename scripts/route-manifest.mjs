@@ -16,9 +16,12 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Paths that must never be indexed, sitemapped or prerendered. */
+/** Indexable pages that bypass app prerendering. The watch page is served from public/watch. */
+const SITEMAP_ONLY = ['/verify', '/watch/used-phone-imei-check.html'];
+
+/** Paths excluded from app prerendering and, with the exceptions above, from the sitemap. */
 const PRIVATE_EXACT = new Set([
-  '/verify',
+  ...SITEMAP_ONLY,
   '/dashboard',
   '/profile',
   '/delete-account',
@@ -38,6 +41,7 @@ const PRIVATE_EXACT = new Set([
   '/mobile-settings',
   '/mobile-verify',
   '/my-items',
+  '/sms-verify', // Nov 27 2026: "coming soon" page, noindex (soft-404 risk)
 ]);
 
 const PRIVATE_PREFIXES = [
@@ -98,10 +102,17 @@ export function redirectPaths() {
   return out;
 }
 
-/** Dynamic pages with a fixed, known list of params (Oct 5 2026: gun state lookup pages). */
+/** Dynamic pages with a fixed, known list of params (Oct 5 2026: gun state lookup pages; Dec 8 2026: California county pages). */
 export function dynamicRoutes() {
   const src = fs.readFileSync(path.join(ROOT, 'src/data/gunTheftStats.ts'), 'utf-8');
-  return [...src.matchAll(/slug: '([a-z-]+)'/g)].map((m) => `/gun-serial-number-lookup/${m[1]}`);
+  const states = [...src.matchAll(/slug: '([a-z-]+)'/g)].map((m) => `/gun-serial-number-lookup/${m[1]}`);
+  // Dec 8 2026: California county pages (/california-stolen-gun-statistics/<county>) are live but were
+  // missing from the published sitemap, because the route is dynamic. Only counties with hasPage get a page.
+  const ca = fs.readFileSync(path.join(ROOT, 'src/data/californiaCountyGunReports.ts'), 'utf-8');
+  const counties = [...ca.matchAll(/"slug":"([a-z-]+)"[^{}]*?"hasPage":true/g)].map(
+    (m) => `/california-stolen-gun-statistics/${m[1]}`,
+  );
+  return [...states, ...counties];
 }
 
 /** Public pages that point Google at another page (canonical), so they stay out of the sitemap (Oct 20 2026). */
@@ -110,9 +121,10 @@ const CANONICAL_ELSEWHERE = new Set(['/ai-verify', '/comprehensive-guide']);
 /** Final public URL list: router routes minus redirects minus private routes. */
 export function publicRoutes() {
   const redirects = redirectPaths();
-  return [...routesFromRouter(), ...dynamicRoutes()]
+  return [...new Set([...routesFromRouter(), ...dynamicRoutes()]
     .filter((p) => !redirects.has(p))
     .filter((p) => !isPrivateRoute(p))
     .filter((p) => !CANONICAL_ELSEWHERE.has(p))
+    .concat(SITEMAP_ONLY))]
     .sort();
 }

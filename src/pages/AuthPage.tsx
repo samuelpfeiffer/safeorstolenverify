@@ -45,7 +45,10 @@ const AuthPage = () => {
   const handleToggleMode = () => {
     const newTab = activeTab === 'signin' ? 'signup' : 'signin';
     setActiveTab(newTab);
-    navigate(`/auth?tab=${newTab}`, { replace: true });
+    // Dec 8 2026: keep ?redirect= when switching between sign in and sign up, so a
+    // new visitor who signs up from a check or a report lands back on it, not the homepage.
+    const redirectPath = searchParams.get('redirect');
+    navigate(`/auth?tab=${newTab}${redirectPath ? `&redirect=${encodeURIComponent(redirectPath)}` : ''}`, { replace: true });
   };
 
   const handleWelcomeContinue = () => {

@@ -133,7 +133,7 @@ export const FreemiumPaywall: React.FC<FreemiumPaywallProps> = ({
           )}
           <div className="flex flex-col items-start">
             <span className="font-bold">Unlock Unlimited Verifications</span>
-            <span className="text-xs opacity-90">$10/mo • Unlimited checks • Cancel anytime</span>
+            <span className="text-xs opacity-90">$10/mo • Unlimited checks (20 phone blacklist searches/mo) • Cancel anytime</span>
           </div>
         </Button>
 
@@ -169,7 +169,7 @@ export const FreemiumPaywall: React.FC<FreemiumPaywallProps> = ({
 
         {/* Trust Badges */}
         <div className="text-xs text-muted-foreground space-y-1 pt-2 border-t">
-          <p>🔒 Secure Stripe Payment • ⭐ Trustpilot reviews • 💰 30-day money-back guarantee</p>
+          <p>🔒 Secure Stripe Payment • 💰 30-day money-back guarantee</p>
         </div>
       </CardContent>
     </Card>

@@ -18,6 +18,10 @@ export const SignUpFormSecure = ({ onSuccess }: SignUpFormSecureProps) => {
   const { toast } = useToast();
   const isAuthenticated = !!user;
   const [isLoading, setIsLoading] = useState(false);
+  // Nov 30 2026: after sign-up, show a "check your email" screen with a resend button instead of
+  // a toast that flipped the page to sign-in.
+  const [sentTo, setSentTo] = useState<SecureSignUpFormData | null>(null);
+  const [resendState, setResendState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const isMobile = useIsMobile();
   
   const form = useSecureSignUpForm({
@@ -40,17 +44,10 @@ export const SignUpFormSecure = ({ onSuccess }: SignUpFormSecureProps) => {
       const result = await signUp(data.email, data.password, data.fullName);
       
       if (result.success) {
-        // Show success message immediately
-        toast({
-          title: "🎉 Account Created Successfully!",
-          description: "Thank you for signing up! Please check your email to verify your account, then sign in.",
-          duration: 8000,
-        });
-        
-        // Reset form and call success callback
-        form.reset();
-        onSuccess?.();
-        
+        if (result.needsEmailConfirmation) {
+          setSentTo(data);
+        }
+        // Otherwise the account is ready and signed in; the auth page takes them back to their check.
       } else {
         toast({
           title: "Sign up failed",
@@ -76,6 +73,48 @@ export const SignUpFormSecure = ({ onSuccess }: SignUpFormSecureProps) => {
   // Don't show signup form if user is already authenticated
   if (isAuthenticated && user) {
     return null;
+  }
+
+  const handleResend = async () => {
+    if (!sentTo) return;
+    setResendState('sending');
+    const result = await signUp(sentTo.email, sentTo.password, sentTo.fullName);
+    if (result.success && result.needsEmailConfirmation === false) return; // signed in
+    setResendState(result.success ? 'sent' : 'idle');
+    if (!result.success) {
+      toast({ title: "Couldn't send it again", description: result.error, variant: 'destructive' });
+    }
+  };
+
+  if (sentTo) {
+    return (
+      <div className="space-y-4 text-center" role="status" aria-live="polite">
+        <h2 className="text-xl font-semibold text-white">Check your email</h2>
+        <p className="text-sm text-muted-foreground">
+          We sent a link to <span className="font-medium text-white">{sentTo.email}</span>. Tap it to confirm your
+          account, and you'll go straight back to your check, signed in.
+        </p>
+        <p className="text-xs text-muted-foreground">
+          It usually arrives within a minute. If you don't see it, check your spam or promotions folder.
+        </p>
+        <Button
+          type="button"
+          onClick={handleResend}
+          disabled={resendState === 'sending' || currentlyLoading}
+          variant="outline"
+          className="w-full"
+        >
+          {resendState === 'sending' ? 'Sending…' : resendState === 'sent' ? 'Sent again' : 'Send the email again'}
+        </Button>
+        <button
+          type="button"
+          onClick={() => { setSentTo(null); setResendState('idle'); }}
+          className="text-xs text-primary hover:underline"
+        >
+          Use a different email
+        </button>
+      </div>
+    );
   }
 
   return (

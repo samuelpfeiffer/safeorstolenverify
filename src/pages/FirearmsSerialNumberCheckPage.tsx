@@ -25,7 +25,7 @@ const FirearmsSerialNumberCheckPage = () => {
  const faqs = [
  {
  question: "Is there a free way to check if a gun is stolen?",
- answer: "Yes. SafeOrStolen (safeorstolen.com/firearms-serial-number-check) gives you 1 free check, no account or credit card needed. A gun check searches SafeOrStolen theft reports, more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, and live Ohio law-enforcement records. After the free checks it's $4.99 for 1 check or $10 a month."
+ answer: "Yes. SafeOrStolen (safeorstolen.com/firearms-serial-number-check) gives you 1 free check when you sign up, no credit card needed. A gun check searches SafeOrStolen theft reports, more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, and live Ohio law-enforcement records. After the free checks it's $4.99 for 1 check or $10 a month."
  },
  {
  question: "Can I check a gun serial number online from my phone?",
@@ -151,7 +151,7 @@ const FirearmsSerialNumberCheckPage = () => {
  </Button>
  </div>
  <p className="text-sm text-muted-foreground">
- 1 free check, no account needed • Results in a few seconds
+ 1 free check when you sign up • Results in a few seconds
  </p>
  </div>
 
@@ -167,7 +167,7 @@ const FirearmsSerialNumberCheckPage = () => {
  </div>
  <div className="flex items-center gap-2">
  <FileText className="h-5 w-5 text-primary" />
- <span>Optional $1.99 certificate</span>
+ <span>Optional $4.99 certificate</span>
  </div>
  </div>
  </div>
@@ -204,7 +204,7 @@ const FirearmsSerialNumberCheckPage = () => {
  <div>
  <h3 className="text-xl font-semibold mb-2">Step 3 – Review risk signals before you buy or sell</h3>
  <p className="text-muted-foreground">
- You'll see one of three results: reported stolen, possible match, or no report found in the records searched, with every source listed. The check is saved to your account with the date, and you can add a $1.99 verification certificate with its own link. If the gun comes back reported stolen or a possible match, don't buy it and call your local police non-emergency line.
+ You'll see one of three results: reported stolen, possible match, or no report found in the records searched, with every source listed. The check is saved to your account with the date, and you can add a $4.99 verification certificate with its own link. If the gun comes back reported stolen or a possible match, don't buy it and call your local police non-emergency line.
  </p>
  </div>
  </div>
@@ -336,7 +336,7 @@ const FirearmsSerialNumberCheckPage = () => {
  <div>
  <h3 className="font-semibold mb-1">Run and save a pre-sale check</h3>
  <p className="text-muted-foreground">
- Before selling, run your own serial so you know what a buyer will see. The check is saved to your account with the date, and the optional $1.99 certificate gives you a dated record with its own link to share.
+ Before selling, run your own serial so you know what a buyer will see. The check is saved to your account with the date, and the optional $4.99 certificate gives you a dated record with its own link to share.
  </p>
  </div>
  </div>
@@ -397,7 +397,7 @@ const FirearmsSerialNumberCheckPage = () => {
  <h3 className="font-semibold mb-2">Stolen Gun Database</h3>
  <p className="text-sm text-muted-foreground">Search reported stolen firearms</p>
  </Link>
- <Link to="/how-to-check-if-gun-is-stolen" className="p-4 bg-background rounded-lg hover:border-primary/50 border transition-colors">
+ <Link to="/how-to-check-if-a-gun-is-stolen" className="p-4 bg-background rounded-lg hover:border-primary/50 border transition-colors">
  <h3 className="font-semibold mb-2">How to Check If a Gun Is Stolen</h3>
  <p className="text-sm text-muted-foreground">Step-by-step guide before you buy</p>
  </Link>

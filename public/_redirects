@@ -119,7 +119,7 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /for-parents             /faq  301!
 /what-happens-if-you-buy-stolen-goods  /faq  301!
 /stolen-checker-app      /app  301!
-/check-dewalt-tools      /serial-number-checker  301!
+/check-dewalt-tools      /how-to-check-if-tools-stolen  301!
 
 # GSC 404 fix 2026-03-08: 10 true 404 URLs
 /minneapolis-stolen-item-check    /verify  301!
@@ -314,7 +314,6 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /how-to-check-if-car-is-stolen-before-buying       /check-car    301!
 /how-to-verify-car-not-stolen                      /check-car    301!
 /how-to-check-if-phone-is-stolen                   /check-phone  301!
-/how-to-check-if-laptop-stolen                     /check-laptop 301!
 # NOTE: /how-to-check-if-item-stolen has a real route in AppRoutes.tsx - DO NOT redirect
 
 # ============================================
@@ -452,7 +451,7 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /blog/tesla-model-3-vin-verification-*                          /blog  301!
 /blog/scan-and-verify-using-safeorstolen-camera-feature-*       /app  301!
 /blog/stolen-item-checker-in-new-york-city-complete-2025-guide-* /blog  301!
-/blog/los-angeles-imei-verification-phone-fraud-protection-*     /blog  301!
+/blog/los-angeles-imei-verification-phone-fraud-protection-*     /how-to-check-if-phone-stolen  301!
 /blog/understanding-imei-blacklists-and-what-they-mean-*         /blog  301!
 /blog/how-law-enforcement-tracks-stolen-goods-*                  /blog  301!
 /blog/iphone-16-pro-max-imei-check-complete-2025-buyer-protection-guide* /blog  301!
@@ -571,7 +570,7 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 # REMOVED: /imei-checker-app has real route (IMEICheckerAppPage) in AppRoutes.tsx
 /stolen-items-database                                          /stolen-database  301!
 /contact                                                        /about  301!
-/api-docs                                                       /about  301!
+/api-docs                                                       /api  301!
 /partnerships                                                   /for-businesses  301!
 # REMOVED: /for-consumers has real route (ForConsumersPage) in AppRoutes.tsx
 /mobile-verification                                            /app  301!
@@ -638,7 +637,7 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /blog/how-to-check-phone-stolen                           /blog/how-to-check-if-phone-stolen  301!
 /blog/playstation-5-serial-number-verification-guide-1    /check-ps5  301!
 /blog/stolen-item-checker-in-new-york-city-complete-2025-guide-1 /stolen-check-new-york-city  301!
-/blog/los-angeles-imei-verification-phone-fraud-protection-1 /stolen-check-los-angeles  301!
+/blog/los-angeles-imei-verification-phone-fraud-protection-1 /how-to-check-if-phone-stolen  301!
 /blog/iphone-16-pro-max-imei-check-complete-2025-buyer-protection-guide /blog/how-to-check-if-iphone-stolen  301!
 /blog/iphone-16-pro-max-imei-check-complete-2025-buyer-protection-guide-1 /blog/how-to-check-if-iphone-stolen  301!
 /blog/safeorstolen-mobile-app-complete-guide-to-on-the-go-verification /app  301!
@@ -652,7 +651,7 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /blog/protecting-yourself-from-stolen-goods-a-buyer-s-guide-1760346020281 /blog  301!
 /blog/how-law-enforcement-tracks-stolen-goods-1760086814875 /blog  301!
 /blog/scan-and-verify-using-safeorstolen-camera-feature   /app  301!
-/blog/los-angeles-imei-verification-phone-fraud-protection /stolen-check-los-angeles  301!
+/blog/los-angeles-imei-verification-phone-fraud-protection /how-to-check-if-phone-stolen  301!
 
 # ============================================
 # GSC NOINDEX FIX - Jan 2026 Complete List
@@ -732,7 +731,8 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 # YouTube subpages without real routes
 /youtube/vin-check                 /youtube  301!
 /youtube/marketplace-safety        /youtube  301!
-/youtube/imei-check                /youtube  301!
+/youtube/imei-check                /imei-checker  301!
+/youtube/stolen-item-check         /how-to-check-if-item-stolen  301!
 
 # ============================================
 # GSC PAGE WITH REDIRECT FIX - Complete list from validation
@@ -863,7 +863,6 @@ https://www.safeorstolen.com/* https://safeorstolen.com/:splat 301!
 /checkout-redirect     /index.html  200
 /verification-success  /index.html  200
 /ai-verify             /index.html  200
-/api-docs              /index.html  200
 /report-stolen         /index.html  200
 /trust-engine          /index.html  200
 /vs-stolenphonechecker /index.html  200

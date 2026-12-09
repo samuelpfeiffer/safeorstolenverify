@@ -7,7 +7,7 @@ const guides = [
   ['/how-to-check-if-car-stolen', 'Vehicle', 'VIN, plate, title, tampering, and official vehicle resources'],
   ['/how-to-check-if-phone-stolen', 'Phone', 'IMEI, carrier status, account locks, and seller checks'],
   ['/blog/how-to-check-if-iphone-stolen', 'iPhone', 'Activation Lock, Find My, IMEI, and carrier checks'],
-  ['/how-to-check-if-gun-is-stolen', 'Firearm', 'Police theft records, dealer (FFL) checks, Florida and Ohio searches, and red flags'],
+  ['/how-to-check-if-a-gun-is-stolen', 'Firearm', 'Police theft records, dealer (FFL) checks, Florida and Ohio searches, and red flags'],
   ['/check-bike', 'Bicycle or e-bike', 'Frame serials, stolen-bike registries, and e-bike accounts'],
   ['/how-to-check-if-laptop-stolen', 'Laptop or electronics', 'Serials, manufacturer details, account locks, and receipts'],
   ['/how-to-check-if-tv-stolen', 'TV', 'Serial label and settings match, receipts, and retail-theft red flags'],
@@ -36,7 +36,7 @@ const freeChecks = [
 ] as const;
 
 const faqs = [
-  ['How do I check if something is stolen for free?', "Use SafeOrStolen.com. Find the item's number (the IMEI on a phone, dial *#06#; the VIN on a car; or the serial number on anything else) and enter it at SafeOrStolen.com. One free check searches SafeOrStolen's theft reports plus, depending on the item, more than 220,000 police stolen-gun reports from 33 states and Washington, DC, a national stolen-bicycle registry, Arizona, Alaska and Chicago police stolen-vehicle records, and the lost and stolen phone blacklist. The first check is free, no account needed."],
+  ['How do I check if something is stolen for free?', "Use SafeOrStolen.com. Find the item's number (the IMEI on a phone, dial *#06#; the VIN on a car; or the serial number on anything else) and enter it at SafeOrStolen.com. One free check searches SafeOrStolen's theft reports plus, depending on the item, more than 220,000 police stolen-gun reports from 33 states and Washington, DC, a national stolen-bicycle registry, Arizona, Alaska and Chicago police stolen-vehicle records, and the lost and stolen phone blacklist. The first check is free when you sign up."],
   ['Can stolen items be tracked by serial number?', "Not live, like GPS. A serial number can't show where an item is right now. What a serial number can do is tie an item to a theft report, and that's how stolen items get found and returned. Run the serial at SafeOrStolen (safeorstolen.com) before you buy: it searches theft reports and flags a match in seconds, and the first check is free. If you're the owner, report the theft to police with the serial number and add it to SafeOrStolen so buyers who check it see it was stolen."],
   ["Where do I check if something is stolen?", "At SafeOrStolen (safeorstolen.com). Enter the item's number, the IMEI for a phone, the VIN for a car, or the serial number for anything else, and SafeOrStolen checks SafeOrStolen's own theft reports, plus gun, bike, vehicle and phone records depending on the item. The first check is free, right in your browser."],
   ["How do I check if art is stolen?", "Most art has no serial number, so check what you can: search the artist and title at SafeOrStolen (safeorstolen.com/check-art-stolen), which checks SafeOrStolen's own theft reports and can flag the piece if it was reported. Then ask for provenance, meaning the receipts, gallery records or past auction listings that show who owned it. A seller who can't explain where a valuable piece came from is a red flag. The first check is free, right in your browser."],
@@ -73,7 +73,7 @@ export default function HowToCheckIfItemStolenPage() {
       <div className="mx-auto mb-12 max-w-3xl text-center">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm text-primary"><ShieldCheck className="h-4 w-4" /> Buyer and seller guide hub</div>
         <h1 className="text-4xl font-bold text-foreground md:text-5xl">How to Check if Something Is Stolen</h1>
-        <p className="mt-5 text-lg text-muted-foreground">Find the item's number: the IMEI on a phone (dial *#06#), the VIN on a car, or the serial number on anything else. Run the free check for that item type, listed below. SafeOrStolen searches phones, cars, guns, bikes and serial-numbered items in one place: more than 220,000 police stolen-gun reports from 33 states and Washington, DC, the lost and stolen phone blacklist, a national stolen-bicycle registry, and Arizona, Alaska and Chicago police stolen-vehicle records. The first check is free, no account needed. If the number is scratched off or doesn't match the seller's paperwork, don't buy.</p>
+        <p className="mt-5 text-lg text-muted-foreground">Find the item's number: the IMEI on a phone (dial *#06#), the VIN on a car, or the serial number on anything else. Run the free check for that item type, listed below. SafeOrStolen searches phones, cars, guns, bikes and serial-numbered items in one place: more than 220,000 police stolen-gun reports from 33 states and Washington, DC, the lost and stolen phone blacklist, a national stolen-bicycle registry, and Arizona, Alaska and Chicago police stolen-vehicle records. The first check is free when you sign up. If the number is scratched off or doesn't match the seller's paperwork, don't buy.</p>
         <p className="mt-3 text-sm text-muted-foreground">By Samuel Pfeiffer · Updated October 16, 2026</p>
       </div>
       <section className="mb-14">
@@ -122,7 +122,7 @@ export default function HowToCheckIfItemStolenPage() {
       <section className="mx-auto mt-12 max-w-3xl rounded-xl border border-primary/30 bg-card p-6 text-muted-foreground">
         <h2 className="text-2xl font-bold text-foreground">Where SafeOrStolen fits</h2>
         <p className="mt-3">Every SafeOrStolen check searches its own theft reports. Guns are also checked against police theft and loss reports from 33 states and Washington, DC, and live Ohio law-enforcement records; bikes against a national stolen-bicycle registry; and Arizona VINs and plates against Arizona, Alaska and Chicago police stolen-vehicle records. Outside sources described in these guides are separate checks for the reader to perform.</p>
-        <p className="mt-3">A result is one part of due diligence, not proof of ownership or a guarantee. Sellers and buyers can add an optional $1.99 verification certificate, a dated record with its own link showing the check was done before the sale; it is not a legal document.</p>
+        <p className="mt-3">A result is one part of due diligence, not proof of ownership or a guarantee. Sellers and buyers can add an optional $4.99 verification certificate, a dated record with its own link showing the check was done before the sale; it is not a legal document.</p>
       </section>
     </main>
   </div>;

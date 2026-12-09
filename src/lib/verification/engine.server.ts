@@ -294,7 +294,7 @@ async function runInternalRegistry(
       provider: 'SafeOrStolen Database',
       status: 'unknown',
       confidence: 0,
-      message: 'Identifier format not supported for registry lookup',
+      message: "This number can't be searched in SafeOrStolen's theft reports",
       responseTime: Date.now() - startedAt,
     };
   }
@@ -338,6 +338,8 @@ async function runInternalRegistry(
           reportId: matches[0].id,
           reportedAt: matches[0].created_at,
           policeReportProvided: !!(matches[0].police_report_provided || matches[0].police_report_number),
+          // Nov 19 2026: a reviewer opened the owner's uploaded police report before approving.
+          policeReportVerified: !!matches[0].police_report_verified,
           generalArea: matches[0].state ?? null,
           reportIds: matches.map((m: any) => m.id),
         },
@@ -350,7 +352,7 @@ async function runInternalRegistry(
         provider: 'SafeOrStolen Database',
         status: 'unknown',
         confidence: 0,
-        message: 'Identifier too short to confirm a registry match',
+        message: "Too short to confirm a match in SafeOrStolen's theft reports",
         responseTime: Date.now() - startedAt,
       };
     }
@@ -630,6 +632,8 @@ async function anonymousGate(
 
 /** Monthly plan includes 20 phone blacklist searches a month; a single check includes one. */
 const MONTHLY_PHONE_BLACKLIST_LIMIT = 20;
+/** Nov 30 2026: the $49 Business plan (pawn shops, dealers) includes 100 a month. */
+const BUSINESS_PHONE_BLACKLIST_LIMIT = 100;
 
 async function phoneBlacklistAllowed(
   admin: AdminClient,
@@ -649,11 +653,12 @@ async function phoneBlacklistAllowed(
       .select('id');
     return !!claimed && claimed.length > 0;
   }
+  const monthlyLimit = gate.plan === 'business' ? BUSINESS_PHONE_BLACKLIST_LIMIT : MONTHLY_PHONE_BLACKLIST_LIMIT;
   if (!userId) {
     if (!gate.singleSubId) return false;
     const { data: row } = await admin.from('subscriptions').select('phone_lookups_used').eq('id', gate.singleSubId).maybeSingle();
     const used = row?.phone_lookups_used ?? 0;
-    if (used >= MONTHLY_PHONE_BLACKLIST_LIMIT) return false;
+    if (used >= monthlyLimit) return false;
     const { data: claimed } = await admin.from('subscriptions')
       .update({ phone_lookups_used: used + 1, updated_at: new Date().toISOString() })
       .eq('id', gate.singleSubId).eq('phone_lookups_used', used).select('id');
@@ -668,7 +673,7 @@ async function phoneBlacklistAllowed(
     .eq('user_id', userId)
     .in('item_type', ['phone', 'imei'])
     .gte('created_at', monthStart.toISOString());
-  return (count ?? 0) < MONTHLY_PHONE_BLACKLIST_LIMIT;
+  return (count ?? 0) < monthlyLimit;
 }
 
 /**
@@ -728,6 +733,21 @@ async function claimGuestPurchasesByEmail(admin: AdminClient, userId: string): P
     console.error('[gate] guest purchase claim failed', e);
     return false;
   }
+}
+
+/**
+ * Nov 21 2026: what we store for each source. Also records whether each police source actually
+ * answered, so certificates never claim a source was searched when it was offline.
+ */
+function savedProvider(p: SourceResult) {
+  const d = (p.details ?? {}) as any;
+  return {
+    provider: p.provider,
+    status: p.status,
+    confidence: p.confidence,
+    ...(p.provider === 'Vehicle_Verification' ? { azChecked: d?.theftaz?.checked === true } : {}),
+    ...(typeof d?.checked === 'boolean' ? { checked: d.checked } : {}),
+  };
 }
 
 export async function checkUsageGate(
@@ -952,11 +972,7 @@ export async function runVerification(
         confidence: result.confidence,
         riskLevel: result.riskLevel,
         message: result.message,
-        providers: providers.map((p) => ({
-          provider: p.provider,
-          status: p.status,
-          confidence: p.confidence,
-        })),
+        providers: providers.map(savedProvider),
         checkedSources: result.checkedSources,
       },
     }).select('id').single();
@@ -979,11 +995,7 @@ export async function runVerification(
       risk_assessment: {
         riskLevel: result.riskLevel,
         message: result.message,
-        providers: providers.map((p) => ({
-          provider: p.provider,
-          status: p.status,
-          confidence: p.confidence,
-        })),
+        providers: providers.map(savedProvider),
       },
     });
   } catch (error) {

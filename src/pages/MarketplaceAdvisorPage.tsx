@@ -162,7 +162,7 @@ export default function MarketplaceAdvisorPage() {
           <h2 className="text-lg font-bold text-foreground mb-3">Other ways to check a listing</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>
-              <Link to="/marketplace-url-checker" className="text-primary hover:underline">Facebook Marketplace scam checker</Link>: paste a link, no account needed. Gives a rule-based score and pulls out serial numbers with a Verify button.
+              <Link to="/marketplace-url-checker" className="text-primary hover:underline">Facebook Marketplace scam checker</Link>: paste a link once you sign in. Gives a rule-based score and pulls out serial numbers with a Verify button.
             </li>
             <li>
               <Link to="/scam-checker" className="text-primary hover:underline">Scam checker</Link>: paste the listing text from any site. Runs in your browser.

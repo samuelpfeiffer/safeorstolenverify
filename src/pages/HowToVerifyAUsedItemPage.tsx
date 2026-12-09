@@ -65,7 +65,7 @@ const HowToVerifyAUsedItemPage = () => (
  {
  heading: 'Paperwork worth keeping',
  paragraphs: [
- 'If an item you bought is later reported stolen, police will want to know how you got it. A dated receipt with the serial number, the original listing, your messages with the seller and your SafeOrStolen check record show you bought in good faith and checked first. If you want a shareable version of the check, add a $1.99 verification certificate: a dated record with its own link. It is free on the monthly plan.',
+ 'If an item you bought is later reported stolen, police will want to know how you got it. A dated receipt with the serial number, the original listing, your messages with the seller and your SafeOrStolen check record show you bought in good faith and checked first. If you want a shareable version of the check, add a $4.99 verification certificate: a dated record with its own link. It is free on the monthly plan.',
  ],
  },
  ]}
@@ -83,7 +83,7 @@ const HowToVerifyAUsedItemPage = () => (
  'Catches the swap trick: a clean serial in the photo, a different item at the meetup',
  'Catches phones and laptops still locked to the seller',
  'Gives you a dated record that you checked',
- '1 free check, no account or credit card needed',
+ '1 free check when you sign up, no credit card needed',
  ],
  process: [
  'Ask the seller for a photo of the serial number, IMEI or VIN on the item.',

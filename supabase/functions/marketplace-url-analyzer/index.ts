@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getCorsHeaders, handleCorsPreFlight } from '../_shared/cors.ts';
 import { callClaude, parseJsonResponse } from '../_shared/anthropic.ts';
 import { checkRateLimit } from '../_shared/rate-limit.ts';
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.7";
 
 // Marketplace URL patterns
 const MARKETPLACE_PATTERNS = {
@@ -123,6 +124,25 @@ serve(async (req) => {
     const rl = checkRateLimit(clientIp, { maxRequests: 10, windowMs: 60_000 });
     if (!rl.allowed) {
       return new Response(JSON.stringify({ success: false, error: 'Rate limit exceeded. Try again in a minute.' }), { status: 429, headers: jsonHeaders });
+    }
+
+    // Nov 30 2026 (owner): everyone signs in before using the checker. Reading a listing is part
+    // of the checker, so a signed-out caller gets 401 and the site asks them to sign in first.
+    const authHeader = req.headers.get('authorization') ?? '';
+    const jwt = authHeader.replace(/^Bearer\s+/i, '').trim();
+    let signedIn = false;
+    if (jwt && jwt.split('.').length === 3) {
+      const authClient = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const { data: userData } = await authClient.auth.getUser(jwt);
+      signedIn = !!userData?.user?.id;
+    }
+    if (!signedIn) {
+      return new Response(
+        JSON.stringify({ success: false, code: 'AUTH_REQUIRED', error: 'Sign in or create a free account to read a listing.' }),
+        { status: 401, headers: jsonHeaders },
+      );
     }
 
     const { url } = await req.json();

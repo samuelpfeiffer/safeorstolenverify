@@ -23,7 +23,7 @@ export const DashboardSidebar = ({ activeTab, onTabChange }: DashboardSidebarPro
     },
     {
       id: 'watchlist',
-      label: 'Watchlist',
+      label: 'Stolen alerts',
       icon: Eye,
       hasShare: false,
     },

@@ -11,7 +11,7 @@ const categories = [
       { question: 'What items can I verify?', answer: 'SafeOrStolen supports phones, vehicles, license plates, serial-numbered electronics and power tools, firearms, and bicycles.' },
       { question: 'Which police records does SafeOrStolen search?', answer: 'Gun checks search more than 220,000 police firearm theft and loss reports from 33 states and DC (filed 1973–2017) and live Ohio law-enforcement stolen-gun records. Arizona VINs and plates are searched against Arizona, Alaska and Chicago police stolen-vehicle records. Bike checks add a national stolen-bicycle registry, and a paid phone check searches the lost and stolen phone blacklist. Our item guides explain the next steps for each item.' },
       { question: 'How long does a check take?', answer: 'Most results come back in a few seconds, although network and source response times can vary.' },
-      { question: 'Do I need an account?', answer: 'No. Your first check is free with no account and no credit card. After that, a check is $4.99, or $10 a month for unlimited checks. A free account saves each check with the date so you can find it later.' },
+      { question: 'Do I need an account?', answer: 'Yes, a free account. Your first check is free, with no credit card. After that, a check is $4.99, or $10 a month for unlimited checks. A free account saves each check with the date so you can find it later.' },
     ],
   },
   {
@@ -19,7 +19,7 @@ const categories = [
       { question: 'What do the result labels mean?', answer: 'Reported stolen means a source holds a theft report for that identifier. Possible match means something close was found and you should look at the details. No report found in the records searched means none of the listed sources had a report; every result lists the sources it searched.' },
       { question: 'What should I do after a no report found result?', answer: 'Before you pay, also ask for proof of ownership. Match the identifier on the physical item, review the seller’s records, and follow the item-specific steps in our guides.' },
       { question: 'What should I do if an item is shown as stolen?', answer: 'Do not buy, transfer, reset, or resell it. Preserve the listing, messages, identifier, and payment record, then contact local police and the marketplace.' },
-      { question: 'What is a Proof of Clean Purchase?', answer: 'It is a dated record of a clean SafeOrStolen check, with its own link, that buyers and sellers can share. The verification certificate costs $1.99 and is free for monthly members. It is not a title, guarantee of ownership, or legal document.' },
+      { question: 'What is a Proof of Clean Purchase?', answer: 'It is a dated record of a clean SafeOrStolen check, with its own link, that buyers and sellers can share. The verification certificate costs $4.99 and is free for monthly members. It is not a title, guarantee of ownership, or legal document.' },
       { question: 'What if I think a result is wrong?', answer: 'Email safeorstolenmail@gmail.com with the identifier and any documents you have so the result can be reviewed.' },
     ],
   },
@@ -34,7 +34,7 @@ const categories = [
   },
   {
     title: 'Account, Privacy, and Pricing', icon: Shield, faqs: [
-      { question: 'How much does verification cost?', answer: 'Your first check is free, with no account or credit card needed. Additional checks cost $4.99 for 2, or the unlimited plan costs $10 per month (blacklist checks capped at 20 a month) with a 30-day refund.' },
+      { question: 'How much does verification cost?', answer: 'Your first check is free when you sign up, and no credit card is needed. After that it is $4.99 for 1 check, or the unlimited plan costs $10 per month (blacklist checks capped at 20 a month) with a 30-day refund.' },
       { question: 'Can I cancel the unlimited plan?', answer: 'Yes. You can cancel from your account, and access continues through the end of the current billing period.' },
       { question: 'Is there an app?', answer: 'SafeOrStolen is a free web app you can install from your browser at safeorstolen.com/app. It is not an App Store or Google Play download, and it needs a data connection to run checks.' },
       { question: 'Who can view my result?', answer: 'Your history is tied to your account. A result is public only when you deliberately create and share a public result link.' },

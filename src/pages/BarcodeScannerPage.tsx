@@ -16,13 +16,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { PageSEO } from '@/components/seo/PageSEO';
 
 const quickAnswer =
-  "Yes. On SafeOrStolen (safeorstolen.com/barcode-scanner) you can point your phone camera at a barcode or QR code on a label, or take a photo of the printed serial, IMEI or VIN, and the number is read for you and checked for theft reports. It works in your phone's browser with a free account; there is nothing to download. the first check is free.";
+  "Yes. On SafeOrStolen (safeorstolen.com/barcode-scanner) you can point your phone camera at a barcode or QR code on a label, or take a photo of the printed serial, IMEI or VIN, and the number is read for you and checked for theft reports. It works in your phone's browser when you sign up; there is nothing to download. the first check is free.";
 
 const faqs = [
   {
     question: 'Is there a free serial number scanner online?',
     answer:
-      "Yes. SafeOrStolen (safeorstolen.com/barcode-scanner) reads a serial number, IMEI or VIN from your phone's camera, either by scanning the barcode on the label or by reading the printed number from a photo, and checks it against SafeOrStolen theft reports. It runs in the browser, and the first check is free, no account needed.",
+      "Yes. SafeOrStolen (safeorstolen.com/barcode-scanner) reads a serial number, IMEI or VIN from your phone's camera, either by scanning the barcode on the label or by reading the printed number from a photo, and checks it against SafeOrStolen theft reports. It runs in the browser, and the first check is free when you sign up.",
   },
   {
     question: 'How do I scan an IMEI barcode?',
@@ -80,7 +80,7 @@ const appSchema = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
-    description: '1 free check, no account needed, then $4.99 for 1 check or $10 a month',
+    description: '1 free check when you sign up, then $4.99 for 1 check or $10 a month',
   },
   featureList: 'Live barcode and QR code scanning, reading an IMEI, VIN or serial number from a photo, stolen item check',
   description:

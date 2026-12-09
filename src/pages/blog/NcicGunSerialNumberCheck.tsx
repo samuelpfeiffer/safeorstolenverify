@@ -15,7 +15,7 @@ export default function NcicGunSerialNumberCheck() {
       h1="Can You Run a Gun Serial Number Through NCIC?"
       itemType="Firearm"
       searchType="firearm"
-      dateModified="2026-11-10"
+      dateModified="2026-11-29"
       searchPlaceholder="Enter the gun's serial number"
       keywords={[
         'ncic gun serial number check',
@@ -54,6 +54,7 @@ export default function NcicGunSerialNumberCheck() {
         {
           heading: 'What a match means',
           paragraphs: [
+            "The FBI made the dealer check available in August 2025. As of October 31, 2026, the NCIC Gun File held more than 4 million active stolen-gun entries, and by late October dealers had found 228 confirmed matches with it, according to the FBI's November 10, 2026 announcement.",
             "Gun serial numbers can repeat across manufacturers, so a match on SafeOrStolen is shown as a possible match with the make listed in the police report. If the make matches the gun in front of you, don't buy it, don't confront the seller, and give the serial number to local police. They can confirm it in NCIC.",
           ],
         },
@@ -71,7 +72,7 @@ export default function NcicGunSerialNumberCheck() {
           'Search 220,000+ police reports of stolen and lost guns from 33 states and DC',
           'Live Ohio law-enforcement records on every gun check',
           'Every result lists the sources searched',
-          'First check free, no account needed',
+          'First check free when you sign up',
         ],
         process: [
           'Find the serial number stamped on the frame or receiver.',

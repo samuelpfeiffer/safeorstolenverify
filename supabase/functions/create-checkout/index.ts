@@ -9,12 +9,60 @@ const PRODUCTION_BASE_URL = 'https://safeorstolen.com';
 // New checkouts use one universal check. Existing Stripe sessions and prices remain valid.
 const UNIVERSAL_PRICE_ID = 'price_1UaFfUGxnZLw8J7OhpJBpwCB';
 const MONTHLY_PRICE_ID = 'price_1T8uToGxnZLw8J7O6GcOuV1w';
-const CERTIFICATE_AMOUNT = 199;
+const CERTIFICATE_AMOUNT = 499;
+// Dec 8 2026 (owner said yes): the Business plan, $49 a month per store location, paid online.
+// The price is found by its lookup key and made once if it doesn't exist yet; stripe-webhook maps
+// the same key to plan 'business' (unlimited checks, 100 phone blacklist checks, stolen alerts).
+const BUSINESS_LOOKUP_KEY = 'sos_business_4900';
+const BUSINESS_AMOUNT = 4900;
+const MAX_BUSINESS_LOCATIONS = 50;
+
+async function businessPriceId(stripe: any): Promise<string> {
+  const found = await stripe.prices.list({ lookup_keys: [BUSINESS_LOOKUP_KEY], active: true, limit: 1 });
+  if (found?.data?.[0]?.id) return found.data[0].id;
+  const created = await stripe.prices.create({
+    currency: 'usd',
+    unit_amount: BUSINESS_AMOUNT,
+    recurring: { interval: 'month' },
+    lookup_key: BUSINESS_LOOKUP_KEY,
+    product_data: { name: 'SafeOrStolen Business plan (per store location)' },
+  });
+  return created.id;
+}
 
 function cleanFingerprint(fp: unknown): string {
   if (typeof fp !== 'string') return '';
   const s = fp.trim();
   return /^[A-Za-z0-9_\-:.]{6,200}$/.test(s) ? s : '';
+}
+
+
+/**
+ * Dec 8 2026: abandoned-checkout recovery (Samuel approved Dec 8). Every session asks Stripe to keep
+ * a recovery link for 30 days after it expires and shows Stripe's promotional-email checkbox
+ * (US only). When a session expires, stripe-webhook queues a reminder only for buyers who ticked
+ * that box; process-abandoned-checkouts sends it. If Stripe ever refuses these two options for a
+ * session, the session is created without them, so checkout itself can never break because of this.
+ * Stripe refuses consent_collection until the account owner accepts Stripe's promotional-email
+ * terms (Dashboard > Settings > Checkout). After a refusal this server instance skips the options
+ * for an hour, so buyers don't wait on a second Stripe call every time.
+ */
+let recoveryRefusedAt = 0;
+async function createSession(stripe: any, config: any) {
+  if (Date.now() - recoveryRefusedAt < 3600_000) return await stripe.checkout.sessions.create(config);
+  try {
+    return await stripe.checkout.sessions.create({
+      ...config,
+      consent_collection: { promotions: 'auto' },
+      after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
+    });
+  } catch (e: any) {
+    const text = `${e?.param ?? ''} ${e?.message ?? ''}`;
+    if (!/after_expiration|consent|promotion|recovery|privacy/i.test(text)) throw e;
+    recoveryRefusedAt = Date.now();
+    console.warn(`[CREATE-CHECKOUT] Recovery options refused, creating session without them: ${e?.message}`);
+    return await stripe.checkout.sessions.create(config);
+  }
 }
 
 serve(async (req) => {
@@ -145,12 +193,65 @@ serve(async (req) => {
         status: 'pending',
       }).select('id').single();
 
-      const certSession = await stripe.checkout.sessions.create(certConfig);
+      const certSession = await createSession(stripe, certConfig);
       if (certPurchase?.id) {
         await supabaseClient.from('purchases').update({ stripe_session_id: certSession.id }).eq('id', certPurchase.id);
       }
       console.log(`[CREATE-CHECKOUT] Certificate session ${certSession.id} for ${proofId}`);
       return new Response(JSON.stringify({ url: certSession.url, sessionId: certSession.id }),
+        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
+    if (body?.plan === 'business') {
+      // A store's plan belongs to its account, so the owner signs in (or signs up) first.
+      if (!user) {
+        return new Response(JSON.stringify({ error: "Please sign in to continue", code: "NO_AUTH" }),
+          { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+      const n = Math.floor(Number(body?.locations));
+      const locations = Number.isFinite(n) ? Math.min(Math.max(n, 1), MAX_BUSINESS_LOCATIONS) : 1;
+      const priceIdBusiness = await businessPriceId(stripe);
+      let bizCustomerId: string | undefined;
+      if (user.email) {
+        const customers = await stripe.customers.list({ email: user.email, limit: 1 });
+        bizCustomerId = customers.data.length > 0 ? customers.data[0].id : undefined;
+      }
+      const bizMetadata: Record<string, string> = {
+        user_id: user.id,
+        guest: 'false',
+        fingerprint,
+        plan_name: 'Business',
+        purchase_type: 'business',
+        locations: String(locations),
+      };
+      const bizConfig: any = {
+        mode: 'subscription',
+        line_items: [{ price: priceIdBusiness, quantity: locations }],
+        metadata: bizMetadata,
+        subscription_data: { metadata: bizMetadata },
+        success_url: `${PRODUCTION_BASE_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}&plan=business`,
+        cancel_url: `${PRODUCTION_BASE_URL}/business-plan?checkout=cancelled`,
+        allow_promotion_codes: true,
+        automatic_tax: { enabled: true },
+        billing_address_collection: 'auto',
+      };
+      if (bizCustomerId) { bizConfig.customer = bizCustomerId; bizConfig.customer_update = { address: 'auto', name: 'auto' }; }
+      else if (user.email) bizConfig.customer_email = user.email;
+
+      const { data: bizPurchase } = await supabaseClient.from('purchases').insert({
+        user_id: user.id,
+        fingerprint: fingerprint || null,
+        stripe_session_id: 'creating',
+        amount: 0,
+        currency: 'usd',
+        status: 'pending',
+      }).select('id').single();
+      const bizSession = await createSession(stripe, bizConfig);
+      if (bizPurchase?.id) {
+        await supabaseClient.from('purchases').update({ stripe_session_id: bizSession.id }).eq('id', bizPurchase.id);
+      }
+      console.log(`[CREATE-CHECKOUT] Business session ${bizSession.id} locations=${locations}`);
+      return new Response(JSON.stringify({ url: bizSession.url, sessionId: bizSession.id }),
         { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
@@ -206,7 +307,9 @@ serve(async (req) => {
       metadata,
       allow_promotion_codes: true,
       automatic_tax: { enabled: true },
-      billing_address_collection: 'required',
+      // Nov 21 2026: 'auto' (was 'required'). Stripe Tax only needs country + ZIP; a full street
+      // address for a $4.99 online check scared buyers off (2 of 3 who opened checkout left).
+      billing_address_collection: 'auto',
     };
     if (!isSubscription) sessionConfig.payment_intent_data = { metadata };
     if (customerId) { sessionConfig.customer = customerId; sessionConfig.customer_update = { address: 'auto' }; }
@@ -225,7 +328,7 @@ serve(async (req) => {
     }).select('id').single();
     if (purchaseError) console.log(`[CREATE-CHECKOUT] Purchase record error:`, purchaseError);
 
-    const session = await stripe.checkout.sessions.create(sessionConfig);
+    const session = await createSession(stripe, sessionConfig);
     console.log(`[CREATE-CHECKOUT] Session created: ${session.id} (${isGuest ? 'guest' : 'user'}) ${planLabel} item=${itemType || 'unknown'} ${resolvedPriceId ? 'price=' + resolvedPriceId : ''}`);
 
     if (purchaseRecord?.id) {

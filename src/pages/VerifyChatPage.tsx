@@ -36,6 +36,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { requestVerification } from '@/lib/verification/verifyClient';
 import { toCanonicalItemType } from '@/lib/itemType';
 import { useAuth } from '@/lib/auth';
+import { REQUIRE_ACCOUNT_FOR_CHECKS, ACCOUNT_PROMPT_TEXT } from '@/lib/checkAccess';
 import { toast } from 'sonner';
 import { useVoiceSearch } from '@/hooks/useVoiceSearch';
 import { canNativeScan, nativeScan } from '@/mobile/utils/nativeScan';
@@ -43,6 +44,7 @@ import { useVerifyGate, getOrCreateFingerprint } from '@/hooks/useVerifyGate';
 import { usePendingVerification } from '@/hooks/usePendingVerification';
 import { AccountRequiredPrompt } from '@/components/verify-chat/AccountRequiredPrompt';
 import { LimitPayOffer } from '@/components/verify-chat/LimitPayOffer';
+import { SaveHistoryPrompt } from '@/components/verify-chat/SaveHistoryPrompt';
 import { BulkChatRun, parseRows, remainingRows, MAX_ROWS, type BulkRow } from '@/components/premium/BulkVerification';
 import { ResultsPane, type ChatVerifyResult } from '@/components/verify-chat/ResultsPane';
 import { ConversationSidebar } from '@/components/verify-chat/ConversationSidebar';
@@ -50,6 +52,8 @@ import { useChatThreads, type ChatMessage, type Attachment } from '@/hooks/useCh
 import { streamChatReply } from '@/components/verify-chat/streamChatReply';
 import { resolveVerificationInputType } from '@/lib/verificationInputType';
 import { coverageQuestion, coverageReply, extractIdentifier, hintForCategory } from '@/lib/chatIntent';
+// Nov 23 2026: live barcode scanner (IMEI Code 128, VIN Code 39, serial labels, QR) on the public check page.
+const BarcodeScanner = React.lazy(() => import('@/components/hero/QrScanner'));
 
 const URL_REGEX = /^https?:\/\/[^\s]+$/i;
 const IDENTIFIER_REGEX = /^[A-Z0-9\-\s]{4,30}$/i;
@@ -57,10 +61,16 @@ const IDENTIFIER_REGEX = /^[A-Z0-9\-\s]{4,30}$/i;
 // Nov 1 2026: tapping one of these no longer fills a made-up number (that wasted a visitor's
 // only free check). It focuses the box and shows where to find that number instead.
 const EXAMPLE_PROMPTS = [
+ // Nov 25 2026 (owner): show every kind of item people can check, not just four.
  { tag: 'IMEI', itemType: 'phone', label: 'Phone', text: "Enter the phone's IMEI (dial *#06# to see it)" },
+ { tag: 'GUN', itemType: 'firearm', label: 'Gun', text: 'Enter the serial number stamped on the frame or receiver' },
  { tag: 'VIN', itemType: 'vehicle', label: 'Car or truck', text: 'Enter the 17-character VIN' },
- { tag: 'SERIAL', itemType: 'serial', label: 'Serial number', text: 'Enter the serial number from the label' },
  { tag: 'PLATE', itemType: 'plate', label: 'License plate', text: 'Enter the license plate number' },
+ { tag: 'BIKE', itemType: 'bicycle', label: 'Bike', text: 'Enter the frame serial (under the bottom bracket)' },
+ { tag: 'CONSOLE', itemType: 'serial', label: 'Game console', text: "Enter the console's serial (in its system settings)" },
+ { tag: 'TOOL', itemType: 'serial', label: 'Tool', text: "Enter the serial from the tool's nameplate" },
+ { tag: 'APPLIANCE', itemType: 'serial', label: 'Appliance', text: 'Enter the serial from the rating label' },
+ { tag: 'ELECTRONICS', itemType: 'serial', label: 'Laptop or electronics', text: 'Enter the serial number from the label or settings' },
 ];
 
 
@@ -77,7 +87,7 @@ const IN_PAGE_VIEWS: Record<string, { title: string; Comp: React.LazyExoticCompo
 const VerifyChatPage: React.FC = () => {
  // ─── ALL HOOKS DECLARED UP-FRONT, IN A STABLE ORDER ─────────────────
  const navigate = useNavigate();
- const { user } = useAuth();
+ const { user, initialized: authReady } = useAuth();
  const { checkGate, checksRemaining } = useVerifyGate();
  const [searchParams, setSearchParams] = useSearchParams();
 
@@ -114,6 +124,7 @@ const VerifyChatPage: React.FC = () => {
 
  const fileInputRef = useRef<HTMLInputElement>(null);
  const cameraInputRef = useRef<HTMLInputElement>(null);
+ const [barcodeOpen, setBarcodeOpen] = useState(false);
  const scrollRef = useRef<HTMLDivElement>(null);
  const textareaRef = useRef<HTMLTextAreaElement>(null);
  const consumedParamRef = useRef(false);
@@ -132,7 +143,7 @@ const VerifyChatPage: React.FC = () => {
  const isAuthenticated = !!user;
  const messages = active?.messages || [];
  const sessionResults = active?.results || [];
- const showWelcome = messages.length <= 1 && !isThinking;
+ const showWelcome = !messages.some((m) => m.role === 'user') && !isThinking;
 
  // ─── EFFECTS ───────────────────────────────────────────────────────
  useEffect(() => {
@@ -194,6 +205,12 @@ const VerifyChatPage: React.FC = () => {
 
  const startBulk = useCallback((rows: BulkRow[], label: string) => {
  addMessage({ role: 'user', content: label });
+ // Nov 30 2026: bulk checks need a free account too (see src/lib/checkAccess.ts).
+ if (REQUIRE_ACCOUNT_FOR_CHECKS && !user) {
+ setPendingIdentifier('');
+ addMessage({ role: 'assistant', content: ACCOUNT_PROMPT_TEXT });
+ return;
+ }
  if (rows.length > MAX_ROWS) {
  addMessage({ role: 'assistant', content: `That list has ${rows.length} items. I can check up to ${MAX_ROWS} at a time, so split it into smaller lists and send them one by one.` });
  return;
@@ -203,7 +220,7 @@ const VerifyChatPage: React.FC = () => {
  content: `Checking ${rows.length} items. Results appear below as each one finishes, and you can download them all as a spreadsheet when it's done.`,
  bulk: { rows },
  });
- }, [addMessage]);
+ }, [addMessage, user]);
 
  const handleFile = useCallback((file: File) => {
  // Nov 3 2026: bulk checking lives here now. A CSV or text list runs as a bulk check in the chat.
@@ -232,10 +249,10 @@ const VerifyChatPage: React.FC = () => {
  }, [startBulk]);
 
  // Nov 14 2026: in the Google Play / App Store app, Scan opens the phone's native barcode scanner
- // (IMEI, serial and VIN barcodes) and fills the box. The website keeps the photo capture below.
+ // (IMEI, serial and VIN barcodes) and fills the box. The website keeps its live web scanner.
  const handleScan = useCallback(async () => {
  if (!canNativeScan()) {
- cameraInputRef.current?.click();
+ setBarcodeOpen(true);
  return;
  }
  try {
@@ -252,7 +269,7 @@ const VerifyChatPage: React.FC = () => {
  }
  } catch (err) {
  console.error('Native scan failed:', err);
- cameraInputRef.current?.click();
+ setBarcodeOpen(true);
  }
  }, []);
 
@@ -354,8 +371,7 @@ const VerifyChatPage: React.FC = () => {
       }
       updateMessage(assistantId, {
         loading: false,
-        content:
-          "**Create a free account to run this check.** It takes a few seconds — sign up with Google or email below and I'll pick up right where we left off. You get 1 free check, no account needed.",
+        content: ACCOUNT_PROMPT_TEXT,
       });
     },
     [savePendingVerification, updateMessage],
@@ -364,8 +380,13 @@ const VerifyChatPage: React.FC = () => {
 
   const runVerification = useCallback(
  async (assistantId: string, identifier: string) => {
- // No account needed for the 1 free check (Sept 30 2026). The server enforces
- // the limit; signed-out visitors are asked to sign up once it's used.
+ // Nov 30 2026 (owner, Nov 10): a free account comes first, so every check saves to the
+ // person's dashboard. One switch turns this off: REQUIRE_ACCOUNT_FOR_CHECKS in src/lib/checkAccess.ts.
+ // The server still enforces the 1 free check either way.
+ if (REQUIRE_ACCOUNT_FOR_CHECKS && !user) {
+ requireAccount(assistantId, identifier);
+ return;
+ }
  try {
  const { data: detect, error: detectErr } = await supabase.functions.invoke(
  'ai-detect-identifier',
@@ -412,7 +433,7 @@ const VerifyChatPage: React.FC = () => {
          if (!allowed) {
            updateMessage(assistantId, {
              loading: false,
-             content: `Your free check is used. Pick an option below to run this check. No account needed.`,
+             content: `Your free check is used. Pick an option below to run this check.`,
              payOffer: { identifier: cleanedIdentifier, itemType },
            });
            return;
@@ -432,7 +453,7 @@ const VerifyChatPage: React.FC = () => {
            savePendingCheck(cleanedIdentifier, itemType);
            updateMessage(assistantId, {
              loading: false,
-             content: `Your free check is used. Pick an option below to run this check. No account needed.`,
+             content: `Your free check is used. Pick an option below to run this check.`,
              payOffer: { identifier: cleanedIdentifier, itemType },
            });
            return;
@@ -457,6 +478,7 @@ const VerifyChatPage: React.FC = () => {
  providers: verify?.providers?.map((p) => ({ ...p, responseTime: p.responseTime ?? 0 })),
  timestamp: verify?.timestamp || new Date().toISOString(),
  checkId: verify?.checkId ?? null,
+ lookupActivity: verify?.lookupActivity ?? null,
  };
 
                 const uncertaintyNote = '';
@@ -476,16 +498,17 @@ const VerifyChatPage: React.FC = () => {
  result.status === 'stolen'
  ? ['What should I do now?', 'How do I report this seller?', 'Can I get my money back?']
  : result.status === 'safe'
- ? ['What does this confidence score mean?', 'Tips for buying safely', 'Generate a share link']
+ ? ['What should I check before I pay?', 'Tips for buying safely', 'Generate a share link']
  : result.status === 'lost'
  ? ['How do I contact the owner?', 'Is it legal to buy this?']
- : ['Why is this inconclusive?', 'What else can I check?'];
+ : ['What does this result mean?', 'Tips for buying safely', 'What else can I check?'];
 
  updateMessage(assistantId, {
  loading: false,
  content: headline,
  result,
  suggestions,
+ savePrompt: !user,
  });
  publishResult(result);
  } catch (err: any) {
@@ -521,14 +544,14 @@ const VerifyChatPage: React.FC = () => {
  if (!ocr?.found || !ocr?.identifiers?.length) {
  updateMessage(assistantId, {
  loading: false,
- content: `I couldn't spot an identifier in that image. ${ocr?.tip || 'Try a clearer, well-lit photo of the IMEI/VIN/serial label.'}`,
+ content: `I couldn't find a serial number, IMEI or VIN in that photo. ${ocr?.tip || 'Try a clearer, well-lit photo of the label.'}`,
  });
  return;
  }
 
  const first = ocr.identifiers[0];
  updateMessage(assistantId, {
- content: `📸 Found a **${first.type.toUpperCase()}** in your photo: \`${first.extractedValue}\` (${first.confidence}% confidence). Checking now…`,
+ content: `📸 Found a **${first.type.toUpperCase()}** in your photo: \`${first.extractedValue}\`. Checking it now…`,
  });
  await runVerification(assistantId, first.extractedValue);
  } catch (err: any) {
@@ -601,6 +624,15 @@ const VerifyChatPage: React.FC = () => {
 
  const assistantId = addMessage({ role: 'assistant', content: '', loading: true });
 
+ // Nov 30 2026 (owner): "they have to have an account... the same way you have to sign in"
+ // on Claude. Signed-out visitors sign in before anything runs, questions included. What they
+ // typed is kept and runs as soon as they're in.
+ if (REQUIRE_ACCOUNT_FOR_CHECKS && !user) {
+ requireAccount(assistantId, currentAttachment ? '' : text);
+ setIsThinking(false);
+ return;
+ }
+
  try {
  if (currentAttachment?.kind === 'image') {
  await runImageVerification(assistantId, currentAttachment.dataUrl);
@@ -634,7 +666,7 @@ const VerifyChatPage: React.FC = () => {
  updateMessage(assistantId, {
  loading: false,
  content:
- "Got it — happy to verify that. **Paste the identifier** and I'll check multiple sources:\n\n• **Phone** → 15-digit IMEI (dial `*#06#`)\n• **Car / motorcycle** → 17-character VIN (dashboard or driver-door sticker)\n• **Bike / electronics / firearm** → serial number on the frame or label\n• **License plate** → plate + state\n• **Marketplace listing** → paste the URL (eBay, FB Marketplace, Craigslist, OfferUp)",
+ "Sure. **Send me the item's number** and I'll check it:\n\n• **Phone** → 15-digit IMEI (dial `*#06#`)\n• **Car / motorcycle** → 17-character VIN (dashboard or driver-door sticker)\n• **Bike / electronics / firearm** → serial number on the frame or label\n• **License plate** → plate + state\n• **Marketplace listing** → paste the URL (eBay, FB Marketplace, Craigslist, OfferUp)",
  suggestions: [
  'How do I find my IMEI?',
  'Where is the VIN on a car?',
@@ -662,6 +694,8 @@ const VerifyChatPage: React.FC = () => {
  looksLikeVerifyIntent,
  updateMessage,
  startBulk,
+ user,
+ requireAccount,
  ]);
 
  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -689,6 +723,10 @@ const VerifyChatPage: React.FC = () => {
  // Inbound query-params: ?q= / ?url=
  useEffect(() => {
  if (consumedParamRef.current) return;
+ // Nov 30 2026: wait until we know whether the visitor is signed in. Coming back from Google
+ // sign-in, the session lands a moment after the page, and running ?q= before that showed a
+ // signed-in person the sign-in card again.
+ if (!authReady) return;
  const q = searchParams.get('q');
  const url = searchParams.get('url');
  // Accept every format our tool pages use (Oct 1 2026 fix: ?identifier=, ?serial=, ?plate=, ?value= were ignored,
@@ -710,7 +748,7 @@ const VerifyChatPage: React.FC = () => {
  setSearchParams(next, { replace: true });
  setTimeout(() => handleSend(incoming), 50);
  // eslint-disable-next-line react-hooks/exhaustive-deps
- }, [searchParams]);
+ }, [searchParams, authReady]);
 
  // ─── RENDER ────────────────────────────────────────────────────────
  return (
@@ -743,8 +781,8 @@ const VerifyChatPage: React.FC = () => {
  <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
  <p><strong>Check if an item is stolen with SafeOrStolen</strong></p>
  <p>Type or paste a phone's IMEI, a car's VIN, a license plate, a gun's serial number, a bike's frame serial, any other serial number, or a marketplace listing link. In a few seconds SafeOrStolen shows whether it is reported stolen, a possible match, or not found in the records searched, with every source listed.</p>
- <p>Every check searches SafeOrStolen's own theft reports. Guns are also checked against more than 220,000 police stolen-gun reports from 33 states and Washington, DC and live Ohio law-enforcement records; bikes against a national stolen-bicycle registry; phones by IMEI to confirm the make and model; and Arizona plates and VINs against Arizona, Alaska and Chicago police stolen-vehicle records.</p>
- <p>Your first check is free with no account needed. After that, $4.99 buys 1 check, or $10 a month for unlimited checks.</p>
+ <p>Every check searches SafeOrStolen's own theft reports. Guns are also checked against more than 220,000 police stolen-gun reports from 33 states and Washington, DC and live Ohio law-enforcement records; bikes against a national stolen-bicycle registry; phones by IMEI to confirm the make and model, with paid checks also searching the lost and stolen phone blacklist; and Arizona plates and VINs against Arizona, Alaska and Chicago police stolen-vehicle records.</p>
+ <p>Create a free account and your first check is free. After that, $4.99 buys 1 check, or $10 a month for unlimited checks. Every check is saved to your dashboard.</p>
  </div>
  </noscript>
 
@@ -768,7 +806,7 @@ const VerifyChatPage: React.FC = () => {
  </div>
  <div className="min-w-0">
  <p className="text-sm font-semibold leading-tight truncate tracking-tight">
- {active?.title || 'Verification stream'}
+ {active?.title || 'New check'}
  </p>
 
  </div>
@@ -892,21 +930,15 @@ const VerifyChatPage: React.FC = () => {
  <div
  className={cn(
  'flex-1 flex flex-col min-w-0 relative',
+ // Nov 24 2026 (owner: Claude look and feel): on the welcome screen the greeting and the
+ // composer sit together in the middle of the page; once a chat starts, the composer docks below.
+ showWelcome && 'justify-center',
  mainView && IN_PAGE_VIEWS[mainView] && 'hidden')}
  >
- {/* Subtle ambient glow */}
- <div
- className="pointer-events-none absolute inset-0 opacity-60"
- style={{
- background:
- 'radial-gradient(60% 40% at 50% -10%, hsl(var(--primary) / 0.08), transparent 70%)',
- }}
- />
-
- <div ref={scrollRef} className="flex-1 overflow-y-auto relative">
+ <div ref={scrollRef} className={cn('relative', showWelcome ? 'shrink-0' : 'flex-1 overflow-y-auto')}>
  <div className={cn(
- "mx-auto px-4 py-8",
- showWelcome ? "max-w-5xl" : "max-w-2xl"
+ "mx-auto px-4 max-w-3xl",
+ showWelcome ? "pt-6 pb-2" : "py-8"
  )}>
  {showWelcome ? (
  <LuminalWelcome
@@ -919,7 +951,7 @@ const VerifyChatPage: React.FC = () => {
  ) : (
  <div className="space-y-6">
  <AnimatePresence initial={false}>
- {messages.map((msg, idx) => (
+ {messages.map((msg, idx) => msg.id === 'welcome' ? null : (
  <ChatBubble
  key={msg.id}
  msg={msg}
@@ -950,7 +982,7 @@ const VerifyChatPage: React.FC = () => {
  </div>
 
  {/* Composer — Luminal style */}
- <div className="border-t border-border bg-card/40 backdrop-blur-xl shrink-0 relative">
+ <div className={cn('shrink-0 relative', !showWelcome && 'bg-background')}>
  {/* Account required before any check can run */}
  {!isAuthenticated && pendingIdentifier !== null && (
  <div className="pt-3">
@@ -964,7 +996,7 @@ const VerifyChatPage: React.FC = () => {
  />
  </div>
  )}
-<div className="max-w-2xl mx-auto px-4 py-3.5">
+<div className="max-w-3xl mx-auto px-4 pt-2 pb-4">
  {attachment && (
  <div className="mb-2 inline-flex items-center gap-2 bg-muted/60 border border-border rounded-lg px-3 py-1.5">
  <ImageIcon className="w-3.5 h-3.5 text-primary" />
@@ -981,7 +1013,7 @@ const VerifyChatPage: React.FC = () => {
  </div>
  )}
 
- <div className="bg-background/80 rounded-2xl border-2 border-primary/40 focus-within:border-primary/70 focus-within:ring-2 focus-within:ring-primary/20 transition-all shadow-[0_0_40px_-10px_hsl(var(--primary)/0.4)]">
+ <div className="bg-card rounded-[1.5rem] border border-border focus-within:border-foreground/25 transition-colors shadow-[0_4px_20px_-8px_rgba(0,0,0,0.55)]">
  <Textarea
  ref={textareaRef}
  value={input}
@@ -991,9 +1023,9 @@ const VerifyChatPage: React.FC = () => {
  placeholder={hint || "Enter an IMEI, VIN, serial number, plate or listing link"}
  rows={1}
  disabled={isThinking}
- className="w-full resize-none bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 text-sm px-4 py-3 min-h-0 max-h-40 placeholder:text-muted-foreground/70"
+ className="w-full resize-none bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 text-[15px] px-4 pt-4 pb-1 min-h-0 max-h-48 placeholder:text-muted-foreground/70"
  />
- <div className="flex items-center justify-between px-2 py-1.5 border-t border-border/80">
+ <div className="flex items-center justify-between px-2.5 pb-2.5 pt-1">
  <div className="flex items-center gap-0.5">
  <ToolButton
  icon={Paperclip}
@@ -1003,10 +1035,17 @@ const VerifyChatPage: React.FC = () => {
  disabled={isThinking}
  />
  <ToolButton
- icon={Camera}
- label="Scan with camera"
+ icon={ScanLine}
+ label="Scan a barcode with your camera"
  shortLabel="Scan"
  onClick={handleScan}
+ disabled={isThinking}
+ />
+ <ToolButton
+ icon={Camera}
+ label="Take a photo of the label and read the number"
+ shortLabel="Photo"
+ onClick={() => cameraInputRef.current?.click()}
  disabled={isThinking}
  />
  {voice.isSupported && (
@@ -1035,25 +1074,33 @@ const VerifyChatPage: React.FC = () => {
  hidden
  onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
  />
+ {barcodeOpen && (
+ <React.Suspense fallback={null}>
+ <BarcodeScanner
+ isOpen={barcodeOpen}
+ onOpenChange={setBarcodeOpen}
+ onScanSuccess={(text) => {
+ const value = text.trim();
+ setBarcodeOpen(false);
+ if (value) void handleSend(value);
+ }}
+ />
+ </React.Suspense>
+ )}
  </div>
 
  <Button
  onClick={() => handleSend()}
  disabled={(!input.trim() && !attachment) || isThinking}
- size="sm"
- className="rounded-lg h-10 sm:h-9 min-w-[64px] px-3.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-md shadow-primary/20 disabled:shadow-none"
- aria-label="Submit"
+ size="icon"
+ className="size-9 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-40"
+ aria-label={isThinking ? 'Checking' : 'Send'}
+ title={isThinking ? 'Checking…' : 'Send'}
  >
  {isThinking ? (
- <>
  <Loader2 className="w-4 h-4 animate-spin" />
- <span className="ml-1.5 text-xs">Analyzing</span>
- </>
  ) : (
- <>
- <span className="text-xs">Submit</span>
- <ArrowUp className="w-4 h-4 ml-1" />
- </>
+ <ArrowUp className="w-4 h-4" />
  )}
  </Button>
  </div>
@@ -1061,8 +1108,19 @@ const VerifyChatPage: React.FC = () => {
 
  {!user && (
  <p className="text-xs text-muted-foreground text-center mt-2">
- Your first check is free. No sign-up needed.
+ {REQUIRE_ACCOUNT_FOR_CHECKS
+ ? 'Sign up free and your first check is free. Every check saves to your dashboard.'
+ : 'Your first check is free. No sign-up needed.'}
  </p>
+ )}
+ {showWelcome && (
+ <WelcomeShortcuts
+ onPick={(text, itemType) => {
+ setHint(text);
+ typeHintRef.current = itemType;
+ textareaRef.current?.focus();
+ }}
+ />
  )}
  </div>
  </div>
@@ -1123,47 +1181,51 @@ export default VerifyChatPage;
  * Luminal welcome screen
  * ──────────────────────────────────────────────────────────────────── */
 
-const LuminalWelcome: React.FC<{ onPick: (text: string, itemType: string) => void }> = ({ onPick }) => {
+const LuminalWelcome: React.FC<{ onPick: (text: string, itemType: string) => void }> = () => {
+ // Nov 24 2026: Claude-style greeting. Shortcuts render under the composer (WelcomeShortcuts).
  return (
  <motion.div
  initial={{ opacity: 0, y: 8 }}
  animate={{ opacity: 1, y: 0 }}
  transition={{ duration: 0.4 }}
- className="flex flex-col items-center text-center pt-8 sm:pt-14"
+ className="flex flex-col items-center text-center"
  >
- <ShieldLogo size={48} className="mb-5" />
-
- <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+ <div className="flex items-center gap-3">
+ <ShieldLogo size={36} />
+ <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
  Is it safe or stolen?
  </h1>
+ </div>
  <p className="text-base text-muted-foreground mt-3 max-w-md">
  Enter an IMEI, VIN, serial number, license plate or listing link. You'll see the result in a few seconds.
  </p>
+ </motion.div>
+ );
+};
 
- <div className="mt-8 flex flex-wrap justify-center gap-2">
+const WelcomeShortcuts: React.FC<{ onPick: (text: string, itemType: string) => void }> = ({ onPick }) => (
+ <div className="flex flex-col items-center text-center mt-4">
+ <div className="flex flex-wrap justify-center gap-2">
  {EXAMPLE_PROMPTS.map((p) => (
  <button
  key={p.tag}
  type="button"
  onClick={() => onPick(p.text, p.itemType)}
- className="rounded-full border border-border px-4 py-2 text-sm text-foreground/90 hover:border-primary/60 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+ className="rounded-lg border border-border bg-card/40 px-3.5 py-1.5 text-sm text-foreground/85 hover:bg-card hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
  >
  {p.label}
  </button>
  ))}
  </div>
-
  <a
  href="/app"
- className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+ className="mt-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
  >
- <Smartphone className="w-4 h-4" /> Get the free app
+ <Smartphone className="w-4 h-4" /> Get the free app to check items in person
  </a>
- <p className="text-xs text-muted-foreground mt-2">Check items in person, right from your phone.</p>
- <p className="text-xs text-muted-foreground mt-6">Checking a list? Paste one number per line, or tap Attach and add a .csv file.</p>
- </motion.div>
- );
-};
+ <p className="text-xs text-muted-foreground mt-2">Checking a list? Paste one number per line, or tap Attach and add a .csv file.</p>
+ </div>
+);
 
 const ActionTile: React.FC<{
  tag: string;
@@ -1206,8 +1268,8 @@ const MiniSidebar: React.FC<{
  <div className="w-6 h-px bg-border/60 my-1" />
  <button
  onClick={onNew}
- title="New verification (⌘⇧N)"
- aria-label="New verification"
+ title="New check (⌘⇧N)"
+ aria-label="New check"
  className="size-9 rounded-lg flex items-center justify-center text-primary hover:bg-primary/10 border border-primary/30 transition-colors"
  >
  <Plus className="w-4 h-4" />
@@ -1292,13 +1354,12 @@ const ChatBubble: React.FC<{
  </div>
  )}
 
- <div className={cn('flex flex-col max-w-[85%] min-w-0', isUser && 'items-end')}>
+ <div className={cn('flex flex-col min-w-0', isUser ? 'items-end max-w-[85%]' : 'flex-1')}>
  <div
  className={cn(
- 'rounded-xl px-4 py-3 text-sm leading-relaxed',
  isUser
- ? 'bg-primary text-primary-foreground rounded-br-sm shadow-md shadow-primary/10'
- : 'bg-card/60 border border-border text-foreground rounded-bl-sm backdrop-blur-sm')}
+ ? 'rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed bg-muted text-foreground'
+ : 'pt-1 text-foreground font-serif text-[15.5px] leading-7')}
  >
  {msg.attachment?.kind === 'image' && msg.attachment.dataUrl && (
  <img
@@ -1315,11 +1376,11 @@ const ChatBubble: React.FC<{
  <span className="size-1.5 rounded-full bg-primary/60 animate-bounce [animation-delay:-0.15s]" />
  <span className="size-1.5 rounded-full bg-primary/60 animate-bounce" />
  </span>
- <span className="text-xs font-mono tracking-wide">ANALYZING</span>
+ <span className="text-xs">Checking…</span>
  </div>
  ) : (
  <div
- className="prose prose-sm prose-invert max-w-none [&_a]:text-primary [&_a]:underline [&_p]:my-1.5 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0"
+ className={cn("prose prose-invert max-w-none text-[inherit] leading-[inherit] [&_a]:text-primary [&_a]:underline [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_strong]:text-foreground", isUser && "[&_p]:my-0")}
  dangerouslySetInnerHTML={{ __html: renderInline(msg.content) }}
  />
  )}
@@ -1357,6 +1418,8 @@ const ChatBubble: React.FC<{
  {!isUser && !msg.loading && msg.payOffer && (
  <LimitPayOffer identifier={msg.payOffer.identifier} itemType={msg.payOffer.itemType} />
  )}
+
+ {!isUser && !msg.loading && msg.savePrompt && <SaveHistoryPrompt />}
 
  {!isUser && msg.bulk && (
  <BulkChatRun
