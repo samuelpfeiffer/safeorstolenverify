@@ -38,7 +38,10 @@ const titleCase = (slug: string) =>
 // Oct 5 2026: only states with their own data sources keep a page; the rest 301
 // to /license-plate-lookup and /vin-checker (see legacyRedirectMap).
 const STATES_WITH_PAGES = ['arizona', 'florida'];
-const PLATE_STATE_SLUGS = STATES_WITH_PAGES;
+// Nov 13 2026: nine state plate pages restored (see legacyRedirectMap). Their content says plainly what is
+// searched (SafeOrStolen theft reports and the police stolen-vehicle records listed on each page) and that owner
+// details are never shown.
+const PLATE_STATE_SLUGS = [...STATES_WITH_PAGES, 'california', 'texas', 'washington', 'illinois', 'ohio', 'idaho', 'pennsylvania', 'virginia', 'new-york'];
 
 // Oct 7 2026: Arizona's VIN page was merged into its plate page, which covers both.
 const VIN_STATE_SLUGS = ['florida'];

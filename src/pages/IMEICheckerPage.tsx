@@ -11,7 +11,7 @@ const IMEICheckerPage = () => {
   return (
     <ItemLandingPageTemplate
       title="Free IMEI Check: Stolen Phone and Blacklist Checker | SafeOrStolen"
-      metaDescription="Free IMEI check for any phone. Enter the 15-digit IMEI to see the make and model and search theft reports and the web, with a paid lost/stolen blacklist check."
+      metaDescription="Free IMEI check for any phone. Enter the 15-digit IMEI to see the make and model and search SafeOrStolen theft reports, with a paid lost/stolen blacklist check."
       h1="Free IMEI Check: Is This Phone Stolen?"
       itemType="Phone"
       dateModified="2026-12-06"
@@ -43,7 +43,7 @@ const IMEICheckerPage = () => {
             rows: [
               ['What make and model is this IMEI?', 'Yes, free', 'Shown with every IMEI check, so you can compare it to the phone in the listing'],
               ['Has an owner reported this phone stolen on SafeOrStolen?', 'Yes, free', "Searches SafeOrStolen's own theft reports"],
-              ['Is it on the carrier lost/stolen blacklist?', 'Yes, paid', 'The blacklist check. Monthly members get up to 20 a month'],
+              ['Is it on the carrier lost/stolen blacklist?', 'Yes, paid', 'The blacklist check'],
               ['Is it still on someone\'s Apple Account or Google account?', 'No', 'Check on the phone: the seller erases it and you start setup'],
               ['Is there money owed on it, or is it carrier-locked?', 'No', 'Ask the original carrier, and check the lock status in the phone\'s settings'],
             ],
@@ -67,7 +67,7 @@ const IMEICheckerPage = () => {
           heading: 'Stolen vs blacklisted: why there are two checks',
           paragraphs: [
             "A theft report and a blacklist entry are different things. A theft report says someone lost this phone to a thief. A blacklist entry means a carrier blocked the IMEI, which can happen after a theft or loss report, and a blocked phone won't make calls or use mobile data on participating networks.",
-            "A phone can have a theft report and no blacklist entry if the owner never called their carrier, or a blacklist entry with no police report. That's why the free check searches theft reports and the web, and the paid check looks at the blacklist. Our guide to what a blacklisted IMEI means explains the blacklist in more detail.",
+            "A phone can have a theft report and no blacklist entry if the owner never called their carrier, or a blacklist entry with no police report. That's why the free check searches theft reports, and the paid check looks at the blacklist. Our guide to what a blacklisted IMEI means explains the blacklist in more detail.",
           ],
         },
         {
@@ -115,7 +115,7 @@ const IMEICheckerPage = () => {
           {
             question: 'How do I check if an IMEI is blacklisted?',
             answer:
-              "Run a blacklist check. On SafeOrStolen it's a paid check that looks at the carrier lost/stolen blacklist, and monthly members get up to 20 a month. A blacklisted phone generally won't get service on participating carriers.",
+              "Run a blacklist check. On SafeOrStolen it's a paid check that looks at the carrier lost/stolen blacklist. A blacklisted phone generally won't get service on participating carriers.",
           },
           {
             question: 'Does an IMEI check show if a phone is iCloud locked?',

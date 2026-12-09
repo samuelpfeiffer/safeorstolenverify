@@ -7,6 +7,13 @@ import { checkRateLimit } from '../_shared/rate-limit.ts';
 // Always returns an OpenAI-style SSE stream so the website code does not need to change.
 // Nov 11 2026: this file now matches the deployed function (the repo copy was out of date).
 
+// Nov 12 2026: skip a provider for 15 minutes after it fails (out of credit, bad key),
+// so every chat reply no longer waits on two dead calls before the working one answers.
+const COOLDOWN_MS = 15 * 60_000;
+const downUntil: Record<string, number> = {};
+const isDown = (p: string) => (downUntil[p] || 0) > Date.now();
+const markDown = (p: string) => { downUntil[p] = Date.now() + COOLDOWN_MS; };
+
 const enc = new TextEncoder();
 function sseChunk(text: string) {
   return enc.encode(`data: ${JSON.stringify({ choices: [{ delta: { content: text } }] })}\n\n`);
@@ -121,10 +128,10 @@ serve(async (req) => {
 
     let out: Response | null = null;
     const anthropicKey = Deno.env.get('ANTHROPIC_API_KEY') || Deno.env.get('CLAUDE_API_KEY');
-    if (anthropicKey) out = await streamFromAnthropic(anthropicKey, system, msgs);
+    if (anthropicKey && !isDown('anthropic')) { out = await streamFromAnthropic(anthropicKey, system, msgs); if (!out) markDown('anthropic'); }
 
     const xaiKey = Deno.env.get('XAI_API_KEY') || Deno.env.get('GROK_API_KEY');
-    if (!out && xaiKey) out = await streamOpenAICompatible('https://api.x.ai/v1/chat/completions', xaiKey, Deno.env.get('XAI_CHAT_MODEL') || 'grok-3-mini', system, msgs);
+    if (!out && xaiKey && !isDown('xai')) { out = await streamOpenAICompatible('https://api.x.ai/v1/chat/completions', xaiKey, Deno.env.get('XAI_CHAT_MODEL') || 'grok-3-mini', system, msgs); if (!out) markDown('xai'); }
 
     const lovableKey = Deno.env.get('LOVABLE_API_KEY');
     if (!out && lovableKey) out = await streamOpenAICompatible('https://ai.gateway.lovable.dev/v1/chat/completions', lovableKey, 'google/gemini-2.5-flash', system, msgs);

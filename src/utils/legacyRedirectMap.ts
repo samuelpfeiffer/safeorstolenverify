@@ -4,6 +4,9 @@
  * NEVER delete entries - URL preservation mandate.
  */
 export const LEGACY_REDIRECT_MAP: Record<string, string> = {
+  // Restored 9 state license plate pages (CA, TX, WA, IL, OH, ID, PA, VA, NY). The Oct 5 2026 merge sent
+  // them to /license-plate-lookup; afterward plate searches outside Florida fell from ~60 to ~10 Google impressions
+  // a day, and CA/TX/IL/PA are on the owner's protected-URL list. Each page has its own ~1,000 words of state content.
   "/safeorstolen.com/safeorstolen-checker": "/",
   // Nov 9 2026: recover legitimate old guides reported in Search Console. Junk asset/placeholder
   // URLs remain real 404s; existing redirect entries and destinations are unchanged.
@@ -148,7 +151,6 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/arkansas-vin-lookup": "/vin-checker",
   "/arkansas-license-plate-lookup": "/license-plate-lookup",
   "/california-vin-lookup": "/vin-checker",
-  "/california-license-plate-lookup": "/license-plate-lookup",
   "/colorado-vin-lookup": "/vin-checker",
   "/colorado-license-plate-lookup": "/license-plate-lookup",
   "/connecticut-vin-lookup": "/vin-checker",
@@ -160,9 +162,7 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/hawaii-vin-lookup": "/vin-checker",
   "/hawaii-license-plate-lookup": "/license-plate-lookup",
   "/idaho-vin-lookup": "/vin-checker",
-  "/idaho-license-plate-lookup": "/license-plate-lookup",
   "/illinois-vin-lookup": "/vin-checker",
-  "/illinois-license-plate-lookup": "/license-plate-lookup",
   "/indiana-vin-lookup": "/vin-checker",
   "/indiana-license-plate-lookup": "/license-plate-lookup",
   "/iowa-vin-lookup": "/vin-checker",
@@ -200,19 +200,16 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/new-mexico-vin-lookup": "/vin-checker",
   "/new-mexico-license-plate-lookup": "/license-plate-lookup",
   "/new-york-vin-lookup": "/vin-checker",
-  "/new-york-license-plate-lookup": "/license-plate-lookup",
   "/north-carolina-vin-lookup": "/vin-checker",
   "/north-carolina-license-plate-lookup": "/license-plate-lookup",
   "/north-dakota-vin-lookup": "/vin-checker",
   "/north-dakota-license-plate-lookup": "/license-plate-lookup",
   "/ohio-vin-lookup": "/vin-checker",
-  "/ohio-license-plate-lookup": "/license-plate-lookup",
   "/oklahoma-vin-lookup": "/vin-checker",
   "/oklahoma-license-plate-lookup": "/license-plate-lookup",
   "/oregon-vin-lookup": "/vin-checker",
   "/oregon-license-plate-lookup": "/license-plate-lookup",
   "/pennsylvania-vin-lookup": "/vin-checker",
-  "/pennsylvania-license-plate-lookup": "/license-plate-lookup",
   "/rhode-island-vin-lookup": "/vin-checker",
   "/rhode-island-license-plate-lookup": "/license-plate-lookup",
   "/south-carolina-vin-lookup": "/vin-checker",
@@ -222,15 +219,12 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/tennessee-vin-lookup": "/vin-checker",
   "/tennessee-license-plate-lookup": "/license-plate-lookup",
   "/texas-vin-lookup": "/vin-checker",
-  "/texas-license-plate-lookup": "/license-plate-lookup",
   "/utah-vin-lookup": "/vin-checker",
   "/utah-license-plate-lookup": "/license-plate-lookup",
   "/vermont-vin-lookup": "/vin-checker",
   "/vermont-license-plate-lookup": "/license-plate-lookup",
   "/virginia-vin-lookup": "/vin-checker",
-  "/virginia-license-plate-lookup": "/license-plate-lookup",
   "/washington-vin-lookup": "/vin-checker",
-  "/washington-license-plate-lookup": "/license-plate-lookup",
   "/washington-dc-vin-lookup": "/vin-checker",
   "/washington-dc-license-plate-lookup": "/license-plate-lookup",
   "/west-virginia-vin-lookup": "/vin-checker",
@@ -664,7 +658,7 @@ export const LEGACY_REDIRECT_MAP: Record<string, string> = {
   "/new-york": "/vin-checker",
   "/ny": "/vin-checker",
   "/az-license-plate-lookup": "/arizona-license-plate-lookup",
-  "/ca-license-plate-lookup": "/license-plate-lookup",
+  "/ca-license-plate-lookup": "/california-license-plate-lookup",
   "/tx-license-plate-lookup": "/license-plate-lookup",
   "/fl-license-plate-lookup": "/florida-license-plate-lookup",
   "/ny-license-plate-lookup": "/license-plate-lookup",
