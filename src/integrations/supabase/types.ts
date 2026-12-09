@@ -642,6 +642,55 @@ export type Database = {
         }
         Relationships: []
       }
+      checkout_recoveries: {
+        Row: {
+          attempts: number
+          converted_at: string | null
+          created_at: string
+          email: string
+          id: string
+          last_error: string | null
+          plan_name: string | null
+          recovery_expires_at: string | null
+          recovery_url: string
+          sent_at: string | null
+          skipped_reason: string | null
+          stripe_session_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          converted_at?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          last_error?: string | null
+          plan_name?: string | null
+          recovery_expires_at?: string | null
+          recovery_url: string
+          sent_at?: string | null
+          skipped_reason?: string | null
+          stripe_session_id: string
+          user_id?: string | null
+        }
+        Update: {
+          attempts?: number
+          converted_at?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          last_error?: string | null
+          plan_name?: string | null
+          recovery_expires_at?: string | null
+          recovery_url?: string
+          sent_at?: string | null
+          skipped_reason?: string | null
+          stripe_session_id?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       checkout_sessions: {
         Row: {
           amount: number
@@ -817,6 +866,25 @@ export type Database = {
           identifier_type?: string | null
           source?: string | null
           verdict?: string | null
+        }
+        Relationships: []
+      }
+      email_opt_outs: {
+        Row: {
+          created_at: string
+          email: string
+          note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          note?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          note?: string | null
         }
         Relationships: []
       }
