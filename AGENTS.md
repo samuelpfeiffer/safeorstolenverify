@@ -104,3 +104,8 @@ Pages that help right now (Search Console Oct 10 – Nov 6 2026), in addition to
 - Free check shows the answer (reported stolen / no report found) and stolen warnings. The per-source list, the PDF and the dated certificate are the paid full report: $4.99 (create-checkout CERTIFICATE_AMOUNT = 499), included with the $10/month plan.
 - Reason: 30 days to Nov 27, 3,477 devices ran a check and 99.5% ran exactly one, so revenue was ~$170/month.
 - Never paywall a stolen warning.
+
+## Store app (Nov 14 2026)
+- The Google Play / App Store app (`com.safeorstolen.app`, Capacitor 8, `android/` + `ios/`) loads the live site. Never change `appId`. Setup and listings: `docs/mobile-app/`.
+- App-only behavior must go behind `isNativeApp()` / `useIsNativeApp()` (`src/mobile/utils/nativeApp.ts`), so the website, SSR output and protected pages stay unchanged.
+- Keep `/delete-account` working: both stores require account deletion, and Google Play's listing links to it.

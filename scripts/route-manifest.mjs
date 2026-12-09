@@ -24,6 +24,7 @@ const PRIVATE_EXACT = new Set([
   ...SITEMAP_ONLY,
   '/dashboard',
   '/profile',
+  '/delete-account',
   '/auth',
   '/account',
   '/settings',
