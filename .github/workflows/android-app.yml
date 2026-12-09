@@ -1,6 +1,8 @@
 # Builds the SafeOrStolen Android app (com.safeorstolen.app).
 #
-# - Every pull request that touches the app builds it once, unsigned, to catch breakage early.
+# Backup only: app builds run on Codemagic (codemagic.yaml). This GitHub copy runs only when started
+# by hand from the Actions tab, for when GitHub Actions is available on the account again.
+#
 # - "Run workflow" (Actions tab) builds a signed release bundle (.aab) and, once the
 #   Play Console secrets are set, uploads it to Google Play's internal testing track as a draft.
 #
@@ -16,14 +18,6 @@ on:
         description: "Version shown in Google Play (e.g. 1.0.0)"
         required: true
         default: "1.0.0"
-  pull_request:
-    paths:
-      - "android/**"
-      - "capacitor.config.ts"
-      - "mobile-shell/**"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/android-app.yml"
 
 concurrency:
   group: android-app-${{ github.ref }}
@@ -56,11 +50,6 @@ jobs:
 
       - name: Copy app settings into the Android project
         run: npx cap sync android
-
-      - name: Build unsigned (pull requests)
-        if: github.event_name == 'pull_request'
-        working-directory: android
-        run: ./gradlew --no-daemon bundleRelease
 
       - name: Write upload key
         if: github.event_name == 'workflow_dispatch'

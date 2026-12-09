@@ -32,54 +32,67 @@ Merge the pull request and publish in Lovable. Then check that https://safeorsto
 **Google Play rule for new personal accounts:** you must run a **closed test with at least 12 testers for 14 days
 in a row** before you can publish to everyone. Organization accounts don't have this rule.
 
-## Step 3. Android: put the upload key in GitHub
+## Step 3. Connect Codemagic (builds the apps for free)
 
-The upload key was created for you. It's in this session's private scratchpad folder `android-upload-key/`:
-- `upload.jks`: the key file. **Save it, and `README-KEEP-SECRET.txt`, in your password manager.**
-- `ANDROID_KEYSTORE_BASE64.txt`: the same key as text, for GitHub.
-- `README-KEEP-SECRET.txt`: the password and alias.
+Builds run on **Codemagic**, using `codemagic.yaml` in this repo. A personal account gets 500 free build
+minutes a month on Apple M2 machines. One Android plus one iPhone build should use roughly 30–40 minutes.
+Builds only start when you press **Start new build**. GitHub Actions copies of the same builds are kept as a
+backup, but GitHub won't run them while the account has a billing lock.
 
-In GitHub, open **samuelpfeiffer/safeorstolenverify → Settings → Secrets and variables → Actions → New repository secret**
-and add these four:
+1. Go to https://codemagic.io/signup and choose **Sign up with GitHub** (account **samuelpfeiffer**).
+2. Click **Add application**, pick **GitHub**, then the repository **samuelpfeiffer/safeorstolenverify**.
+   When asked for the project type, choose **Other**. Codemagic reads `codemagic.yaml` from the branch you build.
+3. Use the **personal** account, not a Team: free minutes only apply to personal accounts.
 
-| Name | Value |
-|---|---|
-| `ANDROID_KEYSTORE_BASE64` | all of `ANDROID_KEYSTORE_BASE64.txt` |
-| `ANDROID_KEYSTORE_PASSWORD` | password from `README-KEEP-SECRET.txt` |
-| `ANDROID_KEY_PASSWORD` | the same password |
-| `ANDROID_KEY_ALIAS` | `safeorstolen-upload` |
+## Step 4. Android: upload key, then build
 
-## Step 4. iPhone: register the app and create an API key
+The upload key was created for you (`upload.jks` and `README-KEEP-SECRET.txt`, sent to you in chat).
+**Save both in your password manager first.** Codemagic won't let you download the key again.
 
+1. In Codemagic, open **Settings → codemagic.yaml settings → Code signing identities → Android keystores**.
+2. Upload `upload.jks` and fill in:
+   - Keystore password and Key password: the password in `README-KEEP-SECRET.txt` (both are the same)
+   - Key alias: `safeorstolen-upload`
+   - Reference name: **`safeorstolen_upload`** (must match exactly)
+3. Open the app in Codemagic → **Start new build** → workflow **Android release (.aab)** → branch `main`.
+4. When it finishes (you also get an email), download the `.aab` from the build page.
+5. In Play Console: **Test and release → Testing → Internal testing → Create new release**, and upload the
+   `.aab`. Google requires the first upload to be done by hand. Automatic uploads can be turned on later
+   (see the comments in `codemagic.yaml`).
+
+## Step 5. iPhone: Apple key, certificate, profile, then build
+
+**In Apple's websites:**
 1. **Register the App ID.** In https://developer.apple.com/account/resources/identifiers, click **+**, then
-   **App IDs**, then **App**. Description: `SafeOrStolen`. Bundle ID: **Explicit**, `com.safeorstolen.app`. Leave
-   capabilities as they are and click **Register**.
-2. **Create the app record.** In https://appstoreconnect.apple.com, go to **Apps → + → New App**: platform iOS, name
-   `SafeOrStolen`, language English (U.S.), bundle ID `com.safeorstolen.app`, SKU `safeorstolen-ios`.
-3. **Create an API key.** Go to **Users and Access → Integrations → App Store Connect API → Team Keys → +**.
-   Name: `GitHub builds`. Access: **Admin** (needed so the build can create its own signing certificate).
-   Download the `.p8` file. Apple only lets you download it once.
-4. Add these GitHub secrets (same place as Step 3):
+   **App IDs**, then **App**. Description `SafeOrStolen`, Bundle ID **Explicit** `com.safeorstolen.app`,
+   then **Register**.
+2. **Create the app record.** In https://appstoreconnect.apple.com, go to **Apps → + → New App**: iOS, name
+   `SafeOrStolen`, English (U.S.), bundle ID `com.safeorstolen.app`, SKU `safeorstolen-ios`.
+3. **Create an API key.** In App Store Connect, go to **Users and Access → Integrations → App Store Connect API
+   → Team Keys → +**. Name `Codemagic`, Access **Admin**. Download the `.p8` file (Apple only allows one
+   download). Note the **Key ID** and the **Issuer ID**.
 
-| Name | Where to find it |
-|---|---|
-| `APPLE_TEAM_ID` | https://developer.apple.com/account → Membership details → Team ID (10 characters) |
-| `APP_STORE_CONNECT_KEY_ID` | the Key ID shown next to the key |
-| `APP_STORE_CONNECT_ISSUER_ID` | the Issuer ID shown above the keys list |
-| `APP_STORE_CONNECT_KEY_P8` | open the `.p8` file in a text editor and paste everything, including the BEGIN/END lines |
+**In Codemagic:**
+4. Open **Settings → Integrations → Developer Portal → Connect** (or **Manage keys → Add key**).
+   - App Store Connect API key name: **`safeorstolen_asc`** (must match exactly)
+   - Enter the Issuer ID and Key ID, upload the `.p8`, then **Save**.
+5. Open **Code signing identities → iOS certificates → Generate certificate**: reference name
+   `safeorstolen_distribution`, type **Apple Distribution**, key `safeorstolen_asc`, **Create certificate**.
+   Download it, note the password, then upload it on the **Upload certificate** tab as Codemagic asks.
 
-## Step 5. Build the apps (one click each)
+**Back in Apple's website:**
+6. At https://developer.apple.com/account/resources/profiles/add, choose **App Store Connect**, then App ID
+   `com.safeorstolen.app`, then the certificate you just created. Name it `SafeOrStolen App Store` and
+   click **Generate**.
 
-In GitHub, open **Actions**, pick the workflow, then **Run workflow**, and enter a version like `1.0.0`.
+**In Codemagic:**
+7. **Code signing identities → iOS provisioning profiles → Fetch profiles**. Select `SafeOrStolen App Store`,
+   give it any reference name, then **Download selected**.
+8. Open the app → **Start new build** → workflow **iOS release (TestFlight)** → branch `main`.
+   The build uploads itself to App Store Connect and shows up in **TestFlight** about 10–30 minutes later.
 
-- **Android app** builds a signed `.aab`. The first time, download it from the run's **Artifacts** and upload it
-  by hand in Play Console (**Test and release → Testing → Internal testing → Create new release**). Google
-  requires the first upload to be manual.
-  - After that, automatic uploads can be turned on: in Google Cloud, create a service account with a JSON key, invite
-    its email in Play Console (**Users and permissions**, with release permissions), and save the JSON as the
-    `PLAY_SERVICE_ACCOUNT_JSON` secret.
-- **iOS app** builds, signs and uploads straight to App Store Connect. The build appears in **TestFlight**
-  about 10–30 minutes later.
+**New version later:** change `APP_VERSION_NAME` in `codemagic.yaml` (for example `1.0.1`). Build numbers go
+up automatically.
 
 ## Step 6. Fill in the store listings
 
@@ -106,5 +119,5 @@ Copy the text from `STORE_LISTING.md`. The icon and Play banner are in `store-as
   `'@capacitor/push-notifications'` back in `includePlugins` in `capacitor.config.ts`, and turn on the
   Push Notifications capability in Xcode.
 - **Other countries on iPhone:** add Apple in-app purchases for the $4.99 check and the $10/month plan.
-- **Changing the app shell** (icon, permissions, plugins): edit, then run both workflows again with a higher version.
+- **Changing the app shell** (icon, permissions, plugins): edit, then run both Codemagic builds again with a higher `APP_VERSION_NAME`.
   Website changes don't need a new release.

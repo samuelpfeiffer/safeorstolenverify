@@ -1,6 +1,8 @@
 # Builds the SafeOrStolen iPhone app (com.safeorstolen.app) on GitHub's Mac machines.
 #
-# - Every pull request that touches the app builds it once for the simulator (no signing) to catch breakage.
+# Backup only: app builds run on Codemagic (codemagic.yaml). This GitHub copy runs only when started
+# by hand from the Actions tab, for when GitHub Actions is available on the account again.
+#
 # - "Run workflow" (Actions tab) archives a signed build and uploads it to App Store Connect / TestFlight.
 #   Signing is automatic: Xcode creates or reuses the distribution certificate and profile through the
 #   App Store Connect API key, so no certificates are stored in GitHub.
@@ -16,14 +18,6 @@ on:
         description: "Version shown in the App Store (e.g. 1.0.0)"
         required: true
         default: "1.0.0"
-  pull_request:
-    paths:
-      - "ios/**"
-      - "capacitor.config.ts"
-      - "mobile-shell/**"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/ios-app.yml"
 
 concurrency:
   group: ios-app-${{ github.ref }}
@@ -53,14 +47,6 @@ jobs:
 
       - name: Show Xcode version
         run: xcodebuild -version
-
-      - name: Build for simulator (pull requests)
-        if: github.event_name == 'pull_request'
-        working-directory: ios/App
-        run: |
-          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build
 
       - name: Check signing secrets
         if: github.event_name == 'workflow_dispatch'

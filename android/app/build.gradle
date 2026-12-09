@@ -1,5 +1,9 @@
 apply plugin: 'com.android.application'
 
+// Upload key paths: Codemagic sets CM_KEYSTORE_*, the GitHub workflow sets ANDROID_KEYSTORE_*.
+def env = { String cm, String gh -> System.getenv(cm) ?: System.getenv(gh) }
+def keystorePath = env("CM_KEYSTORE_PATH", "ANDROID_KEYSTORE_PATH")
+
 android {
     namespace = "com.safeorstolen.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -17,21 +21,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Upload key for Google Play. CI writes the keystore from a GitHub secret; nothing is committed.
+    // Upload key for Google Play. Nothing is committed: Codemagic provides it as CM_KEYSTORE_* from its
+    // "Code signing identities" store; the GitHub workflow writes it to ANDROID_KEYSTORE_* from secrets.
     signingConfigs {
         release {
-            def ks = System.getenv("ANDROID_KEYSTORE_PATH")
-            if (ks) {
-                storeFile file(ks)
-                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("ANDROID_KEY_ALIAS")
-                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword env("CM_KEYSTORE_PASSWORD", "ANDROID_KEYSTORE_PASSWORD")
+                keyAlias env("CM_KEY_ALIAS", "ANDROID_KEY_ALIAS")
+                keyPassword env("CM_KEY_PASSWORD", "ANDROID_KEY_PASSWORD")
             }
         }
     }
     buildTypes {
         release {
-            if (System.getenv("ANDROID_KEYSTORE_PATH")) {
+            if (keystorePath) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled false

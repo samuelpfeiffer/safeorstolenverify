@@ -1,0 +1,95 @@
+# SafeOrStolen app builds on Codemagic (com.safeorstolen.app).
+# Setup steps: docs/mobile-app/SETUP.md. Builds start only when you press "Start new build" in Codemagic
+# (no automatic triggers), so the free monthly macOS minutes are only spent when you want a release.
+#
+# Both workflows run on the Apple M2 machine, because that's the machine type with free minutes.
+# Android builds fine there too.
+
+definitions:
+  versions: &versions
+    xcode: latest # Capacitor 8 needs Xcode 26+, and App Store Connect only accepts iOS 26 SDK builds
+    node: 22
+    java: 21 # @capacitor/android 8 compiles with Java 21
+  install: &install
+    name: Install packages and copy the app settings into the native projects
+    script: |
+      npm ci --legacy-peer-deps --no-audit --no-fund
+      npx cap sync
+
+workflows:
+  android-release:
+    name: Android release (.aab)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      <<: *versions
+      android_signing:
+        - safeorstolen_upload # name you give the upload key in Codemagic > Code signing identities
+      vars:
+        APP_VERSION_NAME: "1.0.0" # change this for each new store version
+    scripts:
+      - name: Point Gradle at the Android SDK
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+      - *install
+      - name: Build the signed release bundle
+        script: |
+          # BUILD_NUMBER is Codemagic's run counter for this workflow, so every upload is higher than the last.
+          export APP_BUILD_NUMBER=$BUILD_NUMBER
+          cd android
+          ./gradlew --no-daemon bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      email:
+        recipients:
+          - safeorstolenmail@gmail.com
+        notify:
+          success: true
+          failure: true
+      # Google requires the very first .aab to be uploaded by hand in Play Console. After that, to have
+      # Codemagic upload automatically: add the Play service account JSON as variable
+      # GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS in a group named google_play, add "groups: [google_play]"
+      # under environment above, and uncomment this block.
+      # google_play:
+      #   credentials: $GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS
+      #   track: internal
+      #   submit_as_draft: true
+
+  ios-release:
+    name: iOS release (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: safeorstolen_asc # name you give the App Store Connect key in Codemagic
+    environment:
+      <<: *versions
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.safeorstolen.app
+      vars:
+        APP_VERSION_NAME: "1.0.0" # change this for each new store version
+    scripts:
+      - *install
+      - name: Apply the App Store signing profile to the Xcode project
+        script: xcode-project use-profiles
+      - name: Set version and build number
+        script: |
+          cd "$CM_BUILD_DIR/ios/App"
+          agvtool new-marketing-version "$APP_VERSION_NAME"
+          agvtool new-version -all "$BUILD_NUMBER"
+      - name: Build the signed .ipa
+        script: |
+          cd "$CM_BUILD_DIR/ios/App"
+          xcode-project build-ipa --workspace App.xcworkspace --scheme App
+    artifacts:
+      - ios/App/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      email:
+        recipients:
+          - safeorstolenmail@gmail.com
+        notify:
+          success: true
+          failure: true
+      app_store_connect:
+        auth: integration # uploads the .ipa; it appears in TestFlight for your internal testers
