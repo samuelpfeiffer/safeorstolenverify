@@ -42,6 +42,7 @@ import { useVoiceSearch } from '@/hooks/useVoiceSearch';
 import { useVerifyGate, getOrCreateFingerprint } from '@/hooks/useVerifyGate';
 import { usePendingVerification } from '@/hooks/usePendingVerification';
 import { AccountRequiredPrompt } from '@/components/verify-chat/AccountRequiredPrompt';
+import { CertificateOffer } from '@/components/proof/CertificateOffer';
 import { LimitPayOffer } from '@/components/verify-chat/LimitPayOffer';
 import { SaveHistoryPrompt } from '@/components/verify-chat/SaveHistoryPrompt';
 import { BulkChatRun, parseRows, remainingRows, MAX_ROWS, type BulkRow } from '@/components/premium/BulkVerification';
@@ -1360,6 +1361,14 @@ const ChatBubble: React.FC<{
  )}
 
  {msg.result && <InlineResultMini result={msg.result} onOpen={onOpenResult ? () => onOpenResult(msg.result!) : undefined} />}
+ {isLast && !msg.loading && msg.result?.checkId &&
+ (msg.result.status === 'safe' || msg.result.status === 'unknown') &&
+ msg.result.riskLevel !== 'high' && msg.result.riskLevel !== 'critical' &&
+ !/possible match/i.test(msg.result.message ?? '') && !!msg.result.sources?.length && (
+ <div className="mt-3">
+ <CertificateOffer checkId={msg.result.checkId} sourceCount={msg.result.sources.length} inChat />
+ </div>
+ )}
  </div>
 
  {!isUser && !msg.loading && msg.content && (
