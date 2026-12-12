@@ -169,14 +169,19 @@ function waitUntil(ctx: unknown, task: Promise<unknown>) {
   else task.catch(() => {});
 }
 
-// Nov 29 2026: the router answers a trailing slash with a temporary 307 before any route code runs
-// (/check-firearm/ -> 307 /check-firearm -> 301 /firearms-check). Send ONE 301 to the final URL here.
-function trailingSlashRedirect(request: Request): Response | null {
+// Handle aliases the router normalizes before route code runs, so a legacy URL gets one 301.
+function normalizePathRedirect(request: Request): Response | null {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const url = new URL(request.url);
   const path = url.pathname;
+  const withoutSlash = path.replace(/\/+$/, "");
+  // TanStack treats a bare "$" as a route token and redirects to / with a 307.
+  if (withoutSlash === "/$" || withoutSlash === "/%24") {
+    const location = resolveLegacyRedirect("/$");
+    if (location) return new Response(null, { status: 301, headers: { location } });
+  }
   if (path.length <= 1 || !path.endsWith("/") || path.startsWith("/api/")) return null;
-  const normalized = lowerSitePath(path.replace(/\/+$/, "")) || "/";
+  const normalized = lowerSitePath(withoutSlash) || "/";
   const legacyTarget = resolveLegacyRedirect(normalized);
   const location = legacyTarget ?? normalized + url.search;
   return new Response(null, { status: 301, headers: { location } });
@@ -184,8 +189,8 @@ function trailingSlashRedirect(request: Request): Response | null {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    const slashRedirect = trailingSlashRedirect(request);
-    if (slashRedirect) return slashRedirect;
+    const pathRedirect = normalizePathRedirect(request);
+    if (pathRedirect) return pathRedirect;
     try {
       const cache = edgeCache();
       const pageKey = edgeCacheKey(request);

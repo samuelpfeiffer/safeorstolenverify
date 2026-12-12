@@ -5,6 +5,8 @@ type Stage =
   | "verification_failed"
   | "verification_limit_reached"
   | "verification_paywall_viewed"
+  | "certificate_offer_shown"
+  | "certificate_checkout_failed"
   | "checkout_failed";
 type Plan = "single" | "monthly";
 export type ConfirmedPurchase = {
@@ -43,16 +45,20 @@ export function trackShareCheck(method: "native_share" | "copy_link", itemType: 
   return send("share", { method, content_type: itemType || "unknown" });
 }
 
-export function trackCheckout(plan: Plan): boolean {
+export function trackCheckout(plan: Plan | "certificate"): boolean {
   const value = plan === "monthly" ? 10 : 4.99;
+  const itemName = {
+    monthly: "Unlimited monthly",
+    single: "One verification check",
+    certificate: "Verification certificate",
+  }[plan];
   return send("begin_checkout", {
     currency: "USD",
     value,
     items: [
       {
         item_id: plan,
-        item_name:
-          plan === "monthly" ? "Unlimited monthly" : "One verification check",
+        item_name: itemName,
         price: value,
         quantity: 1,
       },
