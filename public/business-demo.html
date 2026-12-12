@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Try a simulated SafeOrStolen phone trade-in check with sample data. No account or real phone identifier needed.">
+  <meta name="theme-color" content="#101f29">
+  <title>Phone Trade-In Demo | SafeOrStolen</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/business-demo/demo.css">
+  <script src="/assets/business-demo/demo.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="/">SafeOrStolen<span class="brand-dot" aria-hidden="true">.</span></a>
+    <a class="nav-link" href="/business-plan">Business plan <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">INTERACTIVE DEMO · PHONE TRADE-IN</p>
+      <h1 id="page-title">Check a phone before you buy it.</h1>
+      <p>See how a shop can review a phone check and document the result at the counter. No account or real IMEI needed.</p>
+    </section>
+    <noscript><p class="notice">This interactive demo needs JavaScript. You can still <a href="/business-plan">see the Business plan</a>.</p></noscript>
+    <div class="layout">
+      <section class="card" aria-labelledby="scenarios">
+        <div class="kicker">STEP 1</div>
+        <h2 id="scenarios">Pick a sample trade-in</h2>
+        <form id="demo-form">
+          <fieldset>
+            <legend class="sr">Sample phones</legend>
+            <label class="choice"><input type="radio" name="scenario" value="clear" checked><span><strong>No report found</strong><small>See what a no-match result means.</small></span></label>
+            <label class="choice"><input type="radio" name="scenario" value="flagged"><span><strong>Reported stolen</strong><small>See what a flag looks like at intake.</small></span></label>
+            <label class="choice"><input type="radio" name="scenario" value="limited"><span><strong>Incomplete check</strong><small>See what happens when a source is unavailable.</small></span></label>
+          </fieldset>
+          <button class="button run" type="submit">Run sample check <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+      <section class="card result" aria-labelledby="results">
+        <div class="kicker">STEP 2</div>
+        <h2 id="results">Review the result</h2>
+        <div id="result-body" aria-live="polite" aria-atomic="true">
+          <div class="placeholder"><strong>No sample check run yet</strong><p>Choose a scenario and run the sample check. You’ll see a verdict and an example of the record a shop can keep.</p></div>
+        </div>
+      </section>
+    </div>
+    <p class="notice"><strong>Simulated results only.</strong> No device, theft database, or carrier is queried. A real no-match result does not establish ownership or guarantee that an item is safe to buy.</p>
+    <section class="offer" aria-label="SafeOrStolen Business plan">
+      <div><h2>Want to use it at your counter?</h2><p>See what’s included in the Business plan, at $49/month per location.</p></div>
+      <a class="button secondary" href="/business-plan#start">View Business plan <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="wrap">SafeOrStolen · Trade-in workflow preview</footer>
+</body>
+</html>
