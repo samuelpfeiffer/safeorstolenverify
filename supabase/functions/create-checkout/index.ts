@@ -160,6 +160,7 @@ serve(async (req) => {
       const certMetadata: Record<string, string> = {
         purchase_type: 'certificate',
         proof_id: proofId,
+        ...(body.offerSource === 'verify_chat' ? { offer_source: 'verify_chat' } : {}),
         user_id: user?.id || '',
         guest: isGuest ? 'true' : 'false',
       };
