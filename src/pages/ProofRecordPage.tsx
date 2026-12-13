@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from '@/lib/router-compat';
 import { ShieldCheck, Loader2, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,7 @@ import { ProofDisclaimer } from '@/components/proof/ProofDisclaimer';
 import { CertificateShareKit } from '@/components/proof/CertificateShareKit';
 import { getPublicProofRecord, getProofPaidAt, type PublicProofRecord } from '@/features/proof/api';
 import { PROOF_CATEGORY_LABELS, PROOF_RESULT_LABELS } from '@/features/proof/constants';
+import { trackCheckout, trackFunnelStage } from '@/lib/funnelAnalytics';
 
 const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div className="py-3 border-b border-border last:border-0">
@@ -23,7 +24,12 @@ const ProofRecordPage: React.FC = () => {
   const [record, setRecord] = useState<PublicProofRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
+  const openingCheckout = useRef(false);
   const [payError, setPayError] = useState<string | null>(null);
+  const [confirmationAttempt, setConfirmationAttempt] = useState(0);
+  const [confirmationDelayed, setConfirmationDelayed] = useState(false);
+  const returningFromPayment = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('paid') === '1';
+  const pendingProofId = record && !record.paid_at && !record.deleted_at && record.id === id.toUpperCase() ? record.id : null;
   // Nov 30 2026: free certificates earned from invites ("give a certificate, get a certificate").
   const { user } = useAuth();
   const [credits, setCredits] = useState(0);
@@ -47,19 +53,34 @@ const ProofRecordPage: React.FC = () => {
     };
   }, [id]);
 
-  // Back from Stripe (?paid=1): the webhook can take a few seconds to mark it paid.
+  // The Stripe return URL is a hint. Only the server can confirm that the certificate was issued.
   useEffect(() => {
-    if (!record || record.paid_at || typeof window === 'undefined') return;
-    if (!new URLSearchParams(window.location.search).has('paid')) return;
-    let tries = 0;
-    const timer = setInterval(async () => {
-      tries += 1;
-      const paidAt = await getProofPaidAt(record.id).catch(() => null);
-      if (paidAt) { setRecord({ ...record, paid_at: paidAt }); clearInterval(timer); }
-      if (tries >= 15) clearInterval(timer);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, [record]);
+    setConfirmationDelayed(false);
+    if (!pendingProofId || !returningFromPayment) return;
+    let stopped = false;
+    let nextPoll: ReturnType<typeof setTimeout>;
+    const deadline = setTimeout(() => {
+      stopped = true;
+      clearTimeout(nextPoll);
+      setConfirmationDelayed(true);
+    }, 30_000);
+    const poll = async () => {
+      const paidAt = await getProofPaidAt(pendingProofId).catch(() => null);
+      if (stopped) return;
+      if (paidAt) {
+        clearTimeout(deadline);
+        setRecord(current => current?.id === pendingProofId ? { ...current, paid_at: paidAt } : current);
+        return;
+      }
+      nextPoll = setTimeout(poll, 2_000);
+    };
+    void poll();
+    return () => {
+      stopped = true;
+      clearTimeout(deadline);
+      clearTimeout(nextPoll);
+    };
+  }, [pendingProofId, returningFromPayment, confirmationAttempt]);
 
   useEffect(() => {
     if (!user) return;
@@ -94,24 +115,28 @@ const ProofRecordPage: React.FC = () => {
   };
 
   const pay = async () => {
-    if (!record) return;
+    if (!record || openingCheckout.current) return;
+    openingCheckout.current = true;
     setPaying(true);
     setPayError(null);
-    const { data, error } = await supabase.functions.invoke('create-checkout', {
-      body: { product: 'certificate', proofId: record.id },
-    });
-    if (error || !data?.url) {
+    try {
+      const { data, error } = await supabase.functions.invoke('create-checkout', {
+        body: { product: 'certificate', proofId: record.id },
+      });
+      if (error || typeof data?.url !== 'string' || !data.url.trim()) throw new Error('Checkout unavailable');
+      if (data.sessionId && !data.alreadyPaid) trackCheckout('certificate');
+      window.location.href = data.url;
+    } catch {
+      trackFunnelStage('certificate_checkout_failed');
       setPayError('Could not open checkout. Please try again.');
+      openingCheckout.current = false;
       setPaying(false);
-      return;
     }
-    window.location.href = data.url;
   };
 
   const created = record ? new Date(record.created_at) : null;
   const isDeleted = !!record?.deleted_at;
   const isIssued = !!record?.paid_at;
-  const returningFromPayment = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('paid');
 
   return (
     <>
@@ -152,12 +177,21 @@ const ProofRecordPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <Award className="w-5 h-5 text-primary" aria-hidden="true" />
                     <span className="font-semibold text-foreground">
-                      {returningFromPayment ? 'Issuing your certificate…' : 'This certificate has not been issued yet'}
+                      {returningFromPayment ? 'Confirming your certificate' : 'This certificate has not been issued yet'}
                     </span>
                   </div>
-                  {returningFromPayment ? (
-                    <p className="text-sm text-muted-foreground flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin" /> Payment received. This usually takes a few seconds.
+                  {returningFromPayment ? confirmationDelayed ? (
+                    <div className="space-y-3" role="status">
+                      <p className="text-sm text-muted-foreground">
+                        Your certificate is still pending. If you have a Stripe receipt and the certificate stays pending,{' '}
+                        <a href="mailto:safeorstolenmail@gmail.com" className="text-primary underline">email support</a>{' '}
+                        with the record ID above.
+                      </p>
+                      <Button onClick={() => setConfirmationAttempt(attempt => attempt + 1)}>Check again</Button>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground flex items-center gap-2" role="status">
+                      <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Waiting for payment confirmation…
                     </p>
                   ) : (
                     <>
@@ -166,14 +200,14 @@ const ProofRecordPage: React.FC = () => {
                         for $4.99 to show the full result, the records searched and the tamper-evident hash at this link.
                       </p>
                       {credits > 0 && (
-                        <Button onClick={applyFreeCertificate} disabled={redeeming} variant="secondary" className="w-full">
+                        <Button onClick={applyFreeCertificate} disabled={redeeming || paying} variant="secondary" className="w-full">
                           {redeeming ? <Loader2 className="w-4 h-4 animate-spin" /> : `Use a free certificate (${credits} left)`}
                         </Button>
                       )}
-                      <Button onClick={pay} disabled={paying} className="w-full">
+                      <Button onClick={pay} disabled={paying || redeeming} className="w-full">
                         {paying ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Get the certificate — $4.99'}
                       </Button>
-                      {payError && <p className="text-xs text-red-500">{payError}</p>}
+                      {payError && <p className="text-xs text-red-500" role="alert">{payError}</p>}
                     </>
                   )}
                 </div>
