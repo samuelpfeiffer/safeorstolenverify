@@ -1,4 +1,5 @@
 import { purchasedCheckLimit } from './purchasedCheckLimit';
+import { FREE_SEARCHES_PAUSED, PAID_SEARCH_REQUIRED } from '../searchPricingPolicy';
 /**
  * Server-only verification engine.
  *
@@ -61,7 +62,7 @@ export interface VerifyResponse {
 
 export interface GateDenied {
   allowed: false;
-  reason: 'free_limit' | 'monthly_limit' | 'single_used';
+  reason: 'free_limit' | 'monthly_limit' | 'single_used' | typeof PAID_SEARCH_REQUIRED;
   plan: string;
   checksUsed?: number;
   checksLimit?: number;
@@ -760,6 +761,9 @@ export async function checkUsageGate(
     if (!fingerprint) return { allowed: false, reason: 'free_limit', plan: 'free', checksLimit: FREE_LIMIT };
     const paid = await guestPaidGate(admin, fingerprint);
     if (paid) return paid;
+    if (FREE_SEARCHES_PAUSED) {
+      return { allowed: false, reason: PAID_SEARCH_REQUIRED, plan: 'free', checksLimit: 0 };
+    }
     return anonymousGate(admin, fingerprint, clientIp);
   }
   // A user can have several rows (e.g. two single-check purchases), so load
@@ -852,6 +856,10 @@ export async function checkUsageGate(
     if (active) {
       return { allowed: true, plan: profile.subscription_tier, checksRemaining: null };
     }
+  }
+
+  if (FREE_SEARCHES_PAUSED) {
+    return { allowed: false, reason: PAID_SEARCH_REQUIRED, plan: 'free', checksLimit: 0 };
   }
 
   if (hasUsedSingle) {
