@@ -38,7 +38,7 @@ const NICBVINCheckAlternative = () => {
         multipleItems: true,
         mobileApp: true,
         instantResults: true,
-        freeTier: '1 free check',
+        freeTier: 'A single check costs $4.99',
         database: 'SafeOrStolen theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records',
         itemTypes: 'Cars, phones, bikes, tools, etc.'
       },
@@ -82,7 +82,7 @@ const NICBVINCheckAlternative = () => {
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Button asChild size="lg" className="font-semibold">
-                  <Link to="/verify">Try 1 Free Check</Link>
+                  <Link to="/verify">Try $4.99 per check</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg">
                   <a href="#alternatives">See the Features</a>
@@ -183,8 +183,7 @@ const NICBVINCheckAlternative = () => {
                       <ul className="space-y-2 text-muted-foreground">
                         <li className="flex items-center gap-2">
                           <Check className="w-4 h-4 text-primary" />
-                          1 free search, no credit card
-                        </li>
+                          $4.99 per check</li>
                         <li className="flex items-center gap-2">
                           <Check className="w-4 h-4 text-primary" />
                           VIN, IMEI, and serial number checks
@@ -240,7 +239,7 @@ const NICBVINCheckAlternative = () => {
                     </tr>
                     <tr className="bg-muted/50">
                       <td className="p-4 border-b border-border font-medium">Free Tier</td>
-                      <td className="p-4 text-center border-b border-border bg-green-500/5">1 free check</td>
+                      <td className="p-4 text-center border-b border-border bg-green-500/5">A single check costs $4.99</td>
                     </tr>
                     <tr>
                       <td className="p-4 border-b border-border font-medium">Phone/IMEI Check</td>
@@ -299,7 +298,7 @@ const NICBVINCheckAlternative = () => {
                   <CardContent className="p-6">
                     <h3 className="font-semibold mb-2">Is SafeOrStolen free?</h3>
                     <p className="text-muted-foreground">
-                      SafeOrStolen includes 1 free check, then $4.99 for 1 check or $10/month for
+                      SafeOrStolen includes $4.99 for 1 check or $10/month for
                       unlimited checks.
                     </p>
                   </CardContent>

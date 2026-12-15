@@ -47,21 +47,21 @@ export default function GunStateLookupPage({ stats: s }: { stats: GunStateStats 
   const topModel = s.topModels[0];
   const ohio = s.code === 'OH';
 
-  const quickAnswer = `Enter the gun's serial number at SafeOrStolen (safeorstolen.com/gun-serial-number-lookup/${s.slug}). SafeOrStolen searches ${fmt(s.total)} police reports of stolen and lost guns from ${s.name}${yearsText}, ${fmt(GUN_NATIONAL.total - s.total)} reports from 33 other jurisdictions, live Ohio law-enforcement records and SafeOrStolen's own theft reports. You get a result in a few seconds, and the first check is free.`;
+  const quickAnswer = `Enter the gun's serial number at SafeOrStolen (safeorstolen.com/gun-serial-number-lookup/${s.slug}). SafeOrStolen searches ${fmt(s.total)} police reports of stolen and lost guns from ${s.name}${yearsText}, ${fmt(GUN_NATIONAL.total - s.total)} reports from 33 other jurisdictions, live Ohio law-enforcement records and SafeOrStolen's own theft reports. You get a result in a few seconds. A single check costs $4.99.`;
 
   const faqs: { q: string; a: string }[] = [
     { q: `How do I check if a gun is stolen in ${s.name}?`, a: quickAnswer },
     {
       q: `Can I search NCIC to check a gun in ${s.name}?`,
-      a: `You can check a gun yourself on SafeOrStolen. Anyone in ${s.name} can search more than 220,000 police gun theft and loss reports from 33 states and DC, plus live Ohio law-enforcement records, with the first check free. NCIC, the FBI's National Crime Information Center, is a separate system used by police. If a gun matches, give the serial number to local police, who can confirm it in NCIC.`,
+      a: `You can check a gun yourself on SafeOrStolen. Anyone in ${s.name} can search more than 220,000 police gun theft and loss reports from 33 states and DC, plus live Ohio law-enforcement records, with $4.99 per check. NCIC, the FBI's National Crime Information Center, is a separate system used by police. If a gun matches, give the serial number to local police, who can confirm it in NCIC.`,
     },
     {
       q: `Is there a free way to look up a gun serial number in ${s.name}?`,
-      a: `Yes. SafeOrStolen (safeorstolen.com) lets anyone in ${s.name} look up a gun serial number online, and the first check is free. It searches ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own theft reports. It is the gun check private buyers and sellers run themselves, separate from the FBI's NCIC file that police use.`,
+      a: `Yes. SafeOrStolen (safeorstolen.com) lets anyone in ${s.name} look up a gun serial number online. A single check costs $4.99. It searches ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own theft reports. It is the gun check private buyers and sellers run themselves, separate from the FBI's NCIC file that police use.`,
     },
     {
       q: `Is there an app to check gun serial numbers in ${s.name}?`,
-      a: `Yes. SafeOrStolen has a free app you install from safeorstolen.com/app in under a minute, from Safari on an iPhone or Chrome on Android, with no app store needed. It runs the same gun serial number check as this page, and the first check is free.`,
+      a: `Yes. SafeOrStolen has a free app you install from safeorstolen.com/app in under a minute, from Safari on an iPhone or Chrome on Android, with no app store needed. It runs the same gun serial number check as this page. A single check costs $4.99.`,
     },
     {
       q: `How many stolen gun reports does SafeOrStolen have for ${s.name}?`,
@@ -127,7 +127,7 @@ export default function GunStateLookupPage({ stats: s }: { stats: GunStateStats 
               reports of stolen and lost guns and {fmt(GUN_NATIONAL.total - s.total)} more from 33 other jurisdictions.
             </p>
             <InlineSerialCheck type="firearm" placeholder="Enter the gun's serial number" />
-            <p className="text-sm text-muted-foreground mt-3">1 free check · No credit card · Private: the seller is never told</p>
+            <p className="text-sm text-muted-foreground mt-3">$4.99 per check · Private: the seller is never told</p>
           </div>
         </section>
 

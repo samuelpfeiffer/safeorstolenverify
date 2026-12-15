@@ -63,7 +63,7 @@ const CheckVinPage = () => {
       }
       relatedGuides={[
         {
-          title: 'What a free VIN check actually shows',
+          title: 'What a VIN check actually shows',
           href: '/blog/free-vin-check-what-it-shows',
           blurb: 'The gap between marketing and the real data — and how to use free tiers wisely.',
         },

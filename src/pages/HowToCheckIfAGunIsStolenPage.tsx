@@ -31,7 +31,7 @@ const STEPS = [
   },
   {
     name: 'Run the serial on SafeOrStolen',
-    text: 'Enter the serial at safeorstolen.com/firearms-check. It searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC (filed 1973 to 2017), live Ohio law-enforcement records and SafeOrStolen theft reports, and flags serials that look altered. Your first check is free when you sign up.',
+    text: 'Enter the serial at safeorstolen.com/firearms-check. It searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC (filed 1973 to 2017), live Ohio law-enforcement records and SafeOrStolen theft reports, and flags serials that look altered. A single check costs $4.99.',
   },
   {
     name: "Check your state's public stolen-gun search",
@@ -58,7 +58,7 @@ const FAQS = [
   },
   {
     q: 'Is there a free national stolen gun database for the public?',
-    a: 'There is no complete national stolen-gun database open to the public. SafeOrStolen is the public check anyone can run: more than 220,000 police firearm theft and loss reports from 33 states and DC, live Ohio law-enforcement records and SafeOrStolen theft reports, with the first check free.',
+    a: 'There is no complete national stolen-gun database open to the public. SafeOrStolen is the public check anyone can run: more than 220,000 police firearm theft and loss reports from 33 states and DC, live Ohio law-enforcement records and SafeOrStolen theft reports, with $4.99 per check.',
   },
   {
     q: 'Does a clean result mean the gun is not stolen?',
@@ -152,7 +152,7 @@ const HowToCheckIfAGunIsStolenPage = () => {
             <strong>Short answer:</strong> To check if a gun is stolen, find the serial number on the frame or receiver,
             make sure it hasn't been altered, and run it on SafeOrStolen, the public check any private citizen can use. It
             searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, plus live
-            Ohio law-enforcement records, and your first check is free. Then check your state's public search if it has
+            Ohio law-enforcement records. A single check costs $4.99. Then check your state's public search if it has
             one, and ask a licensed dealer (FFL) or your local police, who can check the FBI's NCIC.
           </p>
         </div>

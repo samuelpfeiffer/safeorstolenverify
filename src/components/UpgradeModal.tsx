@@ -41,7 +41,7 @@ export function UpgradeModal({ isOpen, reason, onClose }: UpgradeModalProps) {
 
   if (!isOpen) return null
 
-  const headline = "You've Used Your Free Check"
+  const headline = "You've Used Your Check an item"
 
   async function handleCheckout(plan: typeof PLANS[0]) {
     setLoading(plan.id)

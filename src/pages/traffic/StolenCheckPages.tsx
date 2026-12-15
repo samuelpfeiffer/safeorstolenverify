@@ -6,8 +6,8 @@ import { StolenCheckLanding } from '@/components/traffic/StolenCheckLanding';
 export const CheckStolenPhone = () => (
  <StolenCheckLanding
  itemType="Phone"
- title="Is My Phone Stolen? Free IMEI Check"
- description="Check if a phone is stolen before you buy. Enter the IMEI to see the make and model and search for theft reports in a few seconds. 1 free check."
+ title="Is My Phone Stolen? IMEI Check"
+ description="Check if a phone is stolen before you buy. Enter the IMEI to see the make and model and search for theft reports in a few seconds. A single check costs $4.99."
  keywords={[
  'is my phone stolen',
  'check if phone is stolen',
@@ -29,7 +29,7 @@ export const CheckStolenPhone = () => (
  },
  {
  q: 'Is this check really free?',
- a: 'Yes. You get 1 free check when you sign up, no credit card required. After that it\'s $4.99 for 1 check or $10 a month for unlimited checks.'
+ a: '$4.99 for 1 check or $10 a month for unlimited checks.'
  },
  {
  q: 'How accurate is the stolen phone database?',
@@ -42,8 +42,8 @@ export const CheckStolenPhone = () => (
 export const CheckStolenCar = () => (
  <StolenCheckLanding
  itemType="Car"
- title="Is This Car Stolen? Free VIN Check"
- description="Check if a car is stolen before you buy. Enter the VIN to decode the year, make and model, see open recalls and search for theft reports. 1 free check."
+ title="Is This Car Stolen? VIN Check"
+ description="Check if a car is stolen before you buy. Enter the VIN to decode the year, make and model, see open recalls and search for theft reports. A single check costs $4.99."
  keywords={[
  'is this car stolen',
  'check if car is stolen',
@@ -78,7 +78,7 @@ export const CheckStolenCar = () => (
 export const CheckStolenLaptop = () => (
  <StolenCheckLanding
  itemType="Laptop"
- title="Is This Laptop Stolen? Free Serial Number Check"
+ title="Is This Laptop Stolen? Serial Number Check"
  description="Check if a laptop is stolen before you buy. Enter the serial number and search for theft reports in a few seconds. Works for MacBooks, Dell, HP and more."
  keywords={[
  'is this laptop stolen',
@@ -113,8 +113,8 @@ export const CheckStolenLaptop = () => (
 export const CheckStolenBike = () => (
  <StolenCheckLanding
  itemType="Bicycle"
- title="Is This Bike Stolen? Free Serial Number Check"
- description="Check if a bike is stolen before you buy. Enter the serial number to search a national stolen-bicycle registry and SafeOrStolen theft reports. 1 free check."
+ title="Is This Bike Stolen? Serial Number Check"
+ description="Check if a bike is stolen before you buy. Enter the serial number to search a national stolen-bicycle registry and SafeOrStolen theft reports. A single check costs $4.99."
  keywords={[
  'is this bike stolen',
  'check if bike is stolen',
@@ -148,7 +148,7 @@ export const CheckStolenFirearm = () => (
  <>
  <StolenCheckLanding
  itemType="Firearm"
- title="Is This Gun Stolen? Free Serial Number Check"
+ title="Is This Gun Stolen? Serial Number Check"
  description="Check if a gun is stolen before you buy. Search the serial against police theft reports from 33 states and DC, live Ohio records and SafeOrStolen reports."
  keywords={[
  'is this gun stolen',

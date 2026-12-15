@@ -74,13 +74,13 @@ function GuidePage() {
         howItWorks:
           'Before you buy, enter the serial number, IMEI or VIN above. SafeOrStolen searches its own theft reports, plus extra sources for guns, bikes, phones and Arizona vehicles, and shows "reported stolen", "possible match" or "no report found in the records searched" with every source listed. The check is saved to your account with the date, which is a record that you looked.',
         whyCheck:
-          'A thief generally can\'t pass ownership to anyone, so even a careful, honest buyer can lose the item. Checking first is the only way to avoid that loss, and a dated check is evidence of good faith if questions come up later. the first check is free.',
+          'A thief generally can\'t pass ownership to anyone, so even a careful, honest buyer can lose the item. Checking first is the only way to avoid that loss, and a dated check is evidence of good faith if questions come up later. A single check costs $4.99.',
         benefits: [
           "Find out if the number is reported in SafeOrStolen theft reports",
           "Every source listed with the result",
           "Dated record of the check saved to your account",
           "Optional $4.99 verification certificate with its own link",
-          "1 free check with no credit card",
+          "A single check costs $4.99",
         ],
         process: [
           "Ask the seller for the serial number, IMEI or VIN before you meet.",

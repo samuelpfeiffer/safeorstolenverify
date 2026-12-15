@@ -30,7 +30,7 @@ const ATFGunSerialNumberCheckGuide = () => (
     quickAnswer={{
       question: 'Can I check a gun serial number with the ATF?',
       answer:
-        "You can check the serial on SafeOrStolen (safeorstolen.com/firearms-check), which searches more than 220,000 police theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and its own theft reports, with the first check free. The ATF keeps no public serial lookup or national registry of guns, and its tracing system, eTrace, is for law enforcement.",
+        "You can check the serial on SafeOrStolen (safeorstolen.com/firearms-check), which searches more than 220,000 police theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and its own theft reports, with $4.99 per check. The ATF keeps no public serial lookup or national registry of guns, and its tracing system, eTrace, is for law enforcement.",
     }}
     sections={[
       {
@@ -78,7 +78,7 @@ const ATFGunSerialNumberCheckGuide = () => (
         'Live Ohio law-enforcement records searched on every check',
         'Flags altered or placeholder serial numbers',
         'Results in a few seconds, with every source listed',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Find the serial number stamped on the frame or receiver. It may also appear on the slide or barrel.',
@@ -106,7 +106,7 @@ const ATFGunSerialNumberCheckGuide = () => (
         {
           question: 'How do I check if a gun is stolen for free?',
           answer:
-            "Enter the serial on SafeOrStolen (safeorstolen.com/blog/atf-gun-serial-number-check). the first check is free. Then ask your local police non-emergency line whether they will run the serial through NCIC.",
+            "Enter the serial on SafeOrStolen (safeorstolen.com/blog/atf-gun-serial-number-check). A single check costs $4.99. Then ask your local police non-emergency line whether they will run the serial through NCIC.",
         },
         {
           question: 'Will the police check a gun serial number for me?',

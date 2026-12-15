@@ -141,7 +141,7 @@ export const DetailedFAQSection: React.FC = () => {
  questions: [
  {
  question: "How much does stolen item verification cost?",
- answer: "We offer 1 free search when you sign up, then affordable per-search pricing or unlimited monthly plans. Consider the cost of verification versus the potential loss from buying stolen goods - our service pays for itself with just one prevented fraud.",
+ answer: "We offer $4.99 per check, then affordable per-search pricing or unlimited monthly plans. Consider the cost of verification versus the potential loss from buying stolen goods - our service pays for itself with just one prevented fraud.",
  searches: ["stolen item checker cost", "verification pricing", "free stolen check"],
  popular: true
  },
@@ -157,7 +157,7 @@ export const DetailedFAQSection: React.FC = () => {
  const quickAnswers = [
  {
  question: "Can I check if something is stolen for free?",
- answer: "Yes, 1 free search with signup",
+ answer: "A single search costs $4.99",
  icon: DollarSign
  },
  {
@@ -282,7 +282,7 @@ export const DetailedFAQSection: React.FC = () => {
  <div className="flex flex-col sm:flex-row gap-4 justify-center">
  <Link to="/auth?tab=signup">
  <Button size="lg" className="bg-sos-orange hover:bg-sos-orange/90">
- Start Free Verification
+ Check an item
  <ArrowRight className="ml-2 h-4 w-4" />
  </Button>
  </Link>

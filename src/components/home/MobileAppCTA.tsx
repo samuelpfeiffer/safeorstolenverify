@@ -55,7 +55,7 @@ export const MobileAppCTA = () => {
                   </div>
                   <div>
                     <p className="font-semibold">Free to Install</p>
-                    <p className="text-sm text-muted-foreground">1 free search included</p>
+                    <p className="text-sm text-muted-foreground">$4.99 per check</p>
                   </div>
                 </div>
               </div>

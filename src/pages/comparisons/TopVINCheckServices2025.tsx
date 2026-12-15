@@ -20,7 +20,7 @@ const TopVINCheckServices2025 = () => {
         "item": {
           "@type": "Service",
           "name": "SafeOrStolen",
-          "description": "Best for checking whether a vehicle is reported stolen: 1 free check, then $4.99 for 1 check or $10 a month unlimited"
+          "description": "Best for checking whether a vehicle is reported stolen: $4.99 for 1 check or $10 a month unlimited"
         }
       },
       {
@@ -242,7 +242,7 @@ const TopVINCheckServices2025 = () => {
                 <Card>
                   <CardContent className="p-6 text-center">
                     <DollarSign className="w-10 h-10 mx-auto mb-3 text-amber-500" />
-                    <h3 className="font-bold mb-2">Basic Free Check</h3>
+                    <h3 className="font-bold mb-2">Basic Check an item</h3>
                     <p className="text-sm text-muted-foreground mb-4">
                       Just need basic theft/salvage info, no budget
                     </p>
@@ -404,7 +404,7 @@ const TopVINCheckServices2025 = () => {
                         Before Meeting the Seller
                       </h3>
                       <p className="text-muted-foreground">
-                        Run the VIN through <strong>SafeOrStolen</strong> (your first check is free) to see 
+                        Run the VIN through <strong>SafeOrStolen</strong> ($4.99 per check) to see
                         whether it's reported stolen and has open recalls. If it's flagged, you skip the trip.
                       </p>
                     </div>
@@ -421,7 +421,7 @@ const TopVINCheckServices2025 = () => {
                   </div>
                   <div className="mt-6 pt-6 border-t border-border flex flex-wrap gap-4">
                     <Button asChild size="lg" className="font-semibold">
-                      <Link to="/verify">Start Free VIN Check</Link>
+                      <Link to="/verify">Start VIN Check</Link>
                     </Button>
                     <Button asChild variant="outline" size="lg">
                       <Link to="/vin-checker">Learn More About VIN Checks</Link>
@@ -438,7 +438,7 @@ const TopVINCheckServices2025 = () => {
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-6">Check Any Vehicle for Free</h2>
             <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              SafeOrStolen offers 1 free VIN check with no credit card required. 
+              SafeOrStolen offers 1 VIN check with no credit card required.
               Verify if a car, motorcycle, or RV is stolen before you buy.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
@@ -461,7 +461,7 @@ const TopVINCheckServices2025 = () => {
               <div className="space-y-6">
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-2">Is a free VIN check reliable?</h3>
+                    <h3 className="font-semibold mb-2">Is a VIN check reliable?</h3>
                     <p className="text-muted-foreground">
                       A free check is fine for one question: is this car reported stolen in the records that 
                       service searches? Each one searches different records, so read what's covered. For accidents, 

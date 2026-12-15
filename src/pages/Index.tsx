@@ -1,3 +1,4 @@
+import { FREE_SEARCHES_PAUSED } from '@/lib/searchPricingPolicy';
 import { Link } from '@/lib/router-compat';
 import { PageSEO } from '@/components/seo/PageSEO';
 import { CompetitorTargetingSEO } from '@/components/seo/CompetitorTargetingSEO';
@@ -97,7 +98,7 @@ const FOR_SELLERS_FEATURES = [
 const FAQ_ITEMS = [
  {
  q: 'How do I check if something is stolen before I buy it?',
- a: "Find its serial number: the IMEI on a phone (dial *#06#), the VIN on a car, the frame serial on a bike, or the serial number on anything else. Enter it on SafeOrStolen (safeorstolen.com). In a few seconds you'll see whether it's reported stolen, a possible match, or no report found, with every source listed. Your first check is free with no credit card.",
+ a: "Find its serial number: the IMEI on a phone (dial *#06#), the VIN on a car, the frame serial on a bike, or the serial number on anything else. Enter it on SafeOrStolen (safeorstolen.com). In a few seconds you'll see whether it's reported stolen, a possible match, or no report found, with every source listed." + (FREE_SEARCHES_PAUSED ? " A single check costs $4.99." : " Your first check is free with no credit card."),
  },
  {
  q: 'How do I check if a phone is stolen?',
@@ -121,7 +122,7 @@ const FAQ_ITEMS = [
  },
  {
  q: 'How much does SafeOrStolen cost?',
- a: 'Your first check is free when you sign up, and no credit card is needed. After that it is $4.99 for 1 check, or $10 a month for unlimited checks, with a 30-day refund on the monthly plan.',
+ a: (FREE_SEARCHES_PAUSED ? 'A single check is ' : 'Your first check is free when you sign up, and no credit card is needed. After that it is ') + '$4.99, or $10 a month for unlimited checks, with a 30-day refund on the monthly plan.',
  },
  {
  q: 'Can a license plate lookup tell me who owns a car?',
@@ -161,8 +162,8 @@ const Index = () => {
  return (
  <div className="min-h-screen bg-background text-foreground">
  <PageSEO
- title="Free Stolen Item Check: Phone, Car, Gun, Bike | SafeOrStolen"
- description="Check if a phone, car, gun, tool, console, appliance, or bike was reported stolen. Enter the IMEI, VIN, plate or serial number. Every source is listed. 1 free check."
+ title="Stolen Item Check: Phone, Car, Gun, Bike | SafeOrStolen"
+ description={`Check if a phone, car, gun, tool, console, appliance, or bike was reported stolen. Enter the IMEI, VIN, plate or serial number. Every source is listed.${FREE_SEARCHES_PAUSED ? "" : " 1 free check."}`}
  keywords="stolen item checker, check if something is stolen, free serial number search, imei check free, vin check stolen, gun serial number lookup free, stolen bike check, license plate lookup"
  canonical="/"
  />
@@ -172,7 +173,7 @@ const Index = () => {
  <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
  <p><strong>Check if a phone, car, gun, tool, console, appliance, or bike was reported stolen.</strong></p>
  <p>SafeOrStolen checks whether a used item is reported stolen. Type a phone's IMEI, a car's VIN, a license plate, a gun's serial number, a bike's frame serial or any other serial number, and in a few seconds you see whether it is reported stolen, a possible match, or not found in the records searched, with every source listed.</p>
- <p>Every check searches SafeOrStolen's own theft reports. Guns are also checked against more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC and live Ohio law-enforcement records, bikes against a national stolen-bicycle registry, and Arizona plates and VINs against Arizona, Alaska and Chicago police stolen-vehicle records. Your first check is free; then $4.99 for 1 check or $10 a month for unlimited checks.</p>
+ <p>Every check searches SafeOrStolen's own theft reports. Guns are also checked against more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC and live Ohio law-enforcement records, bikes against a national stolen-bicycle registry, and Arizona plates and VINs against Arizona, Alaska and Chicago police stolen-vehicle records. {!FREE_SEARCHES_PAUSED && "Your first check is free. Then "} $4.99 for 1 check or $10 a month for unlimited checks.</p>
  </div>
  </noscript>
  {/* ── AI CHAT HERO ──────────────────────────── */}
@@ -185,7 +186,7 @@ const Index = () => {
   ...(checksRun ? [{ v: checksRun.toLocaleString('en-US'), l: 'Checks run so far' }] : []),
   { v: '220,000+', l: 'Police gun theft reports' },
   { v: '33 states + DC', l: 'Covered by those reports' },
-  { v: 'Free', l: 'Your first check, no card' },
+  { v: FREE_SEARCHES_PAUSED ? '$4.99' : 'Free', l: FREE_SEARCHES_PAUSED ? 'One search' : 'Your first check, no card' },
  ].map((s) => (
  <div key={s.l} className="text-center py-5 px-4">
  <div className="text-2xl font-black text-primary">{s.v}</div>
@@ -205,10 +206,10 @@ const Index = () => {
  <Shield className="w-3.5 h-3.5" /> Simple, honest pricing
  </div>
  <h2 className="text-2xl sm:text-3xl font-black text-foreground mb-3">
- <span className="text-primary">Check for free</span>. No credit card.
+ <span className="text-primary">Check an item</span> before you buy.
  </h2>
  <p className="text-muted-foreground max-w-2xl mx-auto mb-6 text-sm sm:text-base leading-relaxed">
- After your free check, it's <strong className="text-foreground">$4.99 for one check</strong>, or <strong className="text-foreground">$10 a month for unlimited checks</strong> with certificates included.
+ {FREE_SEARCHES_PAUSED ? "Pay " : "After your free check, it’s "}<strong className="text-foreground">$4.99 for one check</strong>, or <strong className="text-foreground">$10 a month for unlimited checks</strong> with certificates included.
  Cancel anytime, with a 30-day refund on the monthly plan.
  </p>
  <div className="flex flex-wrap items-center justify-center gap-3">
@@ -292,7 +293,7 @@ const Index = () => {
  <Link to="/where-to-find-serial-number" className="text-primary hover:underline">Where to find the serial number</Link>
  </nav>
  <nav aria-label="Gun serial number lookup by state" className="mt-3 text-center text-sm text-muted-foreground">
- <span className="font-semibold text-foreground">Gun serial number lookup free: </span>
+ <span className="font-semibold text-foreground">Gun serial number lookup: </span>
  <Link to="/gun-serial-number-lookup/tennessee" className="text-primary hover:underline">Tennessee</Link>{' · '}
  <Link to="/gun-serial-number-lookup/arizona" className="text-primary hover:underline">Arizona</Link>{' · '}
  <Link to="/gun-serial-number-lookup/georgia" className="text-primary hover:underline">Georgia</Link>{' · '}
@@ -591,17 +592,17 @@ const Index = () => {
  </h2>
  <p className="text-muted-foreground mb-8 text-lg">
  If you buy something that turns out to be stolen, police can return it to the owner and you usually lose what you paid.
- It takes a few seconds, and your first check is free.
+ {FREE_SEARCHES_PAUSED ? "It takes a few seconds. A single check costs $4.99." : "It takes a few seconds, and your first check is free."}
  </p>
  <Link
  to="/verify"
  className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-black px-10 py-5 rounded-2xl text-xl transition-all button-glow hover:scale-[1.02]"
  >
  <Shield className="w-6 h-6" />
- Run a free check
+ {FREE_SEARCHES_PAUSED ? "Check an item" : "Run a free check"}
  </Link>
  <p className="text-muted-foreground/50 text-sm mt-4">
- 1 free check · No credit card · Every source listed
+ {FREE_SEARCHES_PAUSED ? "$4.99 per check · Every source listed" : "1 free check · No credit card · Every source listed"}
  </p>
  </div>
  </section>
@@ -613,7 +614,7 @@ const Index = () => {
  __html: JSON.stringify({
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "SafeOrStolen: Free Stolen Item Checker",
+ "name": "SafeOrStolen: Stolen Item Checker",
  "url": "https://safeorstolen.com",
  "description": "Check whether a phone, car, license plate, gun, bike or any serial-numbered item is reported stolen before you buy it. Every result lists the sources searched.",
  "speakable": {
@@ -640,7 +641,7 @@ const Index = () => {
  "applicationCategory": "SecurityApplication",
  "operatingSystem": "Web",
  "offers": [
- { "@type": "Offer", "name": "Free Tier", "price": "0", "priceCurrency": "USD", "description": "1 free verification" },
+ ...(!FREE_SEARCHES_PAUSED ? [{ "@type": "Offer", "name": "Free Tier", "price": "0", "priceCurrency": "USD", "description": "1 free verification" }] : []),
  { "@type": "Offer", "name": "Unlimited", "price": "10.00", "priceCurrency": "USD", "description": "Unlimited verifications, all item types" }
  ],
  "dateModified": "2026-10-07"

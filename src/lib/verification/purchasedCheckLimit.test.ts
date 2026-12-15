@@ -26,3 +26,25 @@ test('older two-check pack still permits both checks',async()=>{
  assert.equal((await checkUsageGate(db,null,'test-fingerprint',null)).allowed,true);
  assert.equal(row.checks_used_this_month,2);
 });
+
+test('the temporary policy requires payment without consuming the lifetime allowance', async () => {
+  for (const userId of [null, 'new-account']) {
+    const db = database({ id: 'inactive', plan: 'complete', checks_used_this_month: 1, stripe_price_id: UNIVERSAL_CHECK_PRICE_ID });
+    db.rpc = async () => { throw new Error('Free allowance must not be consumed while searches are paid'); };
+    const result = await checkUsageGate(db as never, userId, 'test-fingerprint');
+    assert.deepEqual(result, {
+      allowed: false,
+      reason: 'paid_search_required',
+      plan: 'free',
+      checksLimit: 0,
+    });
+  }
+});
+
+test('existing subscribers can keep checking without buying another search', async () => {
+  const row = { id: 'monthly', plan: 'pro', checks_used_this_month: 5 };
+  const result = await checkUsageGate(database(row) as never, 'existing-account', null);
+  assert.equal(result.allowed, true);
+  assert.equal(result.plan, 'pro');
+  assert.equal(row.checks_used_this_month, 6);
+});

@@ -115,7 +115,7 @@ const FloridaLicensePlateLookupPage = () => {
  "Search SafeOrStolen's own stolen reports by plate",
  "Works the same for Florida plates in every city, from Pensacola and Jacksonville to Miami and Key West",
  "Spot swapped plates by comparing the plate check with the VIN check",
- "1 free check to start"
+ "$4.99 per check"
  ],
  process: [
  "Write down the plate exactly as shown. Florida only requires a rear plate.",
@@ -127,7 +127,7 @@ const FloridaLicensePlateLookupPage = () => {
  faqs: [
  {
   question: "What is the most accurate license plate search in Florida?",
-  answer: "For a stolen check, SafeOrStolen: enter a Florida plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, with your first check free. No legitimate public site can show a Florida plate owner's name or address, because federal and Florida privacy law keep that private; sites that promise it are usually selling people-search data. Run the VIN too, since plates can be swapped between cars.",
+  answer: "For a stolen check, SafeOrStolen: enter a Florida plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, with $4.99 per check. No legitimate public site can show a Florida plate owner's name or address, because federal and Florida privacy law keep that private; sites that promise it are usually selling people-search data. Run the VIN too, since plates can be swapped between cars.",
  },
  {
   question: "Can I do an accurate license plate search in Jacksonville or Miami, FL?",
@@ -139,7 +139,7 @@ const FloridaLicensePlateLookupPage = () => {
  },
  {
  question: "Can I check if a car is stolen in Florida by license plate?",
- answer: "Yes. Search the plate on SafeOrStolen; your first check is free when you sign up. Because plates can be swapped between cars, also check the VIN before you buy."
+ answer: "Yes. Search the plate on SafeOrStolen. A single check costs $4.99. Because plates can be swapped between cars, also check the VIN before you buy."
  },
  {
  question: "Can a license plate lookup tell me who owns the car?",
@@ -151,11 +151,11 @@ const FloridaLicensePlateLookupPage = () => {
  },
  {
  question: "Is there a free Florida license plate lookup?",
- answer: "Yes, for stolen checks. Check the plate on SafeOrStolen (safeorstolen.com/florida-license-plate-lookup) with your first check free. There is no free public lookup of a Florida plate's owner."
+ answer: "Yes, for stolen checks. Check the plate on SafeOrStolen (safeorstolen.com/florida-license-plate-lookup) with $4.99 per check. There is no free public lookup of a Florida plate's owner."
  },
  {
  question: "Is there a Florida DMV license plate lookup?",
- answer: "Not a public one for other people's cars. FLHSMV releases a plate owner's details only through form HSMV 90510 and only for reasons the law allows, such as insurance claims, court cases and towing. To see whether a Florida plate or car is reported stolen, search it on SafeOrStolen; your first check is free."
+ answer: "Not a public one for other people's cars. FLHSMV releases a plate owner's details only through form HSMV 90510 and only for reasons the law allows, such as insurance claims, court cases and towing. To see whether a Florida plate or car is reported stolen, search it on SafeOrStolen. A single check costs $4.99."
  },
  {
  question: "Is it legal to look up a Florida license plate owner?",

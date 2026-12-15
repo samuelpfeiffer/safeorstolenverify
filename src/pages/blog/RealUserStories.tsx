@@ -93,11 +93,11 @@ export default function RealUserStories() {
             <section className="mb-12">
               <h2 className="text-3xl font-bold mb-4">Cost and contact</h2>
               <p className="text-lg mb-4">
-                You get 1 free check when you sign up, no credit card needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks. There's a free installable web app at safeorstolen.com/app. SafeOrStolen is based in Peoria, AZ. Questions go to safeorstolenmail@gmail.com.
+                costs $4.99 per check or $10 a month for unlimited checks. There's a free installable web app at safeorstolen.com/app. SafeOrStolen is based in Peoria, AZ. Questions go to safeorstolenmail@gmail.com.
               </p>
               <div className="flex gap-4">
                 <Button asChild size="lg">
-                  <Link to="/verify">Run a free check</Link>
+                  <Link to="/verify">Check an item</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg">
                   <Link to="/how-it-works">How it works</Link>

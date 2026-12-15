@@ -12,7 +12,7 @@ export default function CheckFirearmPage() {
   return (
     <>
       <PageSEO
-        title="Check If a Gun Is Stolen - Free Gun Serial Number Lookup | SafeOrStolen"
+        title="Check If a Gun Is Stolen - Gun Serial Number Lookup | SafeOrStolen"
         description="Check a gun's serial number before you buy: SafeOrStolen searches police firearm theft and loss reports from 33 states and DC, live Ohio records and its own theft reports."
         keywords="check if gun stolen, firearm serial number lookup, stolen gun check, verify firearm, gun serial lookup"
         canonical="https://safeorstolen.com/check-firearm"
@@ -189,7 +189,7 @@ export default function CheckFirearmPage() {
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Check Before You Buy</h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              A gun serial check takes a few seconds. Your first check is free when you sign up.
+              A gun serial check takes a few seconds. A single check costs $4.99.
             </p>
             <Button size="lg" asChild>
               <Link to="/verify">

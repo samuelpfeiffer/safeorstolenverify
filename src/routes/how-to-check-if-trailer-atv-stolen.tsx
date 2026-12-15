@@ -84,7 +84,7 @@ function GuidePage() {
           "Searches SafeOrStolen theft reports",
           "Decodes standard 17-character VINs so you can spot a mismatch",
           "Each check saved to your account with the date",
-          "1 free check with no credit card",
+          "A single check costs $4.99",
         ],
         process: [
           "Ask the seller for the VIN before you drive out, and check it here.",

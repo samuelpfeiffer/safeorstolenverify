@@ -8,6 +8,7 @@
  * "no questions asked" refunds, and emoji.
  */
 import { useRef, useState } from 'react';
+import { FREE_SEARCHES_PAUSED } from '@/lib/searchPricingPolicy';
 import { Link } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { getOrCreateFingerprint } from '@/hooks/useVerifyGate';
@@ -18,15 +19,15 @@ import { UNLIMITED_PRICE_ID, PAY_PER_CHECK_PRICE_ID } from '@/features/pricing/c
 import { trackCheckout, trackFunnelStage } from '@/lib/funnelAnalytics';
 
 const FAQS = [
- { q: 'How much does SafeOrStolen cost?', a: 'Your first check is free. After that, one verification check costs $4.99, or unlimited checks cost $10 per month. Applicable tax is calculated at checkout.' },
+ { q: 'How much does SafeOrStolen cost?', a: (FREE_SEARCHES_PAUSED ? '' : 'Your first check is free. After that, ') + 'A verification check costs $4.99, or unlimited checks cost $10 per month. Applicable tax is calculated at checkout.' },
  { q: 'Do firearms or other categories cost extra?', a: 'No. One chat handles every supported item type. The same price applies to phones, vehicles, firearms, bikes, electronics, tools and other serial-numbered items.' },
  { q: 'What does a paid check include?', a: 'One item identifier is checked against the sources available for its category, with the sources listed in the result. The paid check includes a verification certificate and one phone blacklist search if the item is a phone. A no-match result is not proof of ownership or a guarantee.' },
  { q: 'What does unlimited mean?', a: 'The $10 monthly plan includes unlimited standard item checks, certificates and stolen alerts. Phone carrier blacklist searches are limited to 20 per month. The plan renews monthly; cancel anytime.' },
- { q: 'What are stolen alerts?', a: 'With the $10 monthly plan or the Business plan, tap "Alert me if this is reported stolen" after a check. SafeOrStolen re-checks that item every morning for 30 days and emails you if it is reported stolen. Stolen alerts come with a subscription; one-time checks and the free check do not include them.' },
+ { q: 'What are stolen alerts?', a: 'With the $10 monthly plan or the Business plan, tap "Alert me if this is reported stolen" after a check. SafeOrStolen re-checks that item every morning for 30 days and emails you if it is reported stolen. Stolen alerts come with a subscription; one-time checks do not include them.' },
  { q: 'When is monthly better value?', a: 'Three separate paid checks cost $14.97. If you need three or more checks in a month, the $10 monthly plan costs less, before applicable tax.' },
  { q: 'Is there a plan for pawn shops and dealers?', a: 'Yes. The Business plan is $49 a month per store location, with unlimited checks for your staff, bulk checks of 100 items, 100 phone blacklist checks a month and setup help. See safeorstolen.com/business-plan.' },
  { q: 'What happens to checks I already purchased?', a: 'Existing two-check packs keep their original allowance. Existing subscriptions keep their current billing terms. The $4.99 price applies to new one-check purchases.' },
- { q: 'Do I need an account?', a: 'Yes, a free account. Sign up with Google or email in a few seconds and your first check is free. Every check you run is saved to your dashboard, and you stay signed in on your device.' },
+ { q: 'Do I need an account?', a: 'Yes, a free account. Sign up with Google or email in a few seconds. Every check you run is saved to your dashboard, and you stay signed in on your device.' },
  { q: 'Can I cancel or request a refund?', a: 'Cancel monthly billing from your account. Access continues until the end of the paid period. For the monthly plan’s 30-day refund, contact safeorstolenmail@gmail.com. One-time checks do not renew.' },
 ];
 
@@ -68,8 +69,8 @@ const PricingPage = () => {
  <>
  <div className="min-h-screen bg-background text-foreground pt-20">
  <PageSEO
- title="SafeOrStolen Pricing: 1 Free Check, $4.99/Check, $10/Month"
- description="One chat for every item. Get 1 free check, then pay $4.99 per verification or $10/month for unlimited standard checks. Applicable tax calculated at checkout."
+ title={FREE_SEARCHES_PAUSED ? "SafeOrStolen Pricing: $4.99/Check, $10/Month" : "SafeOrStolen Pricing: 1 Free Check, $4.99/Check, $10/Month"}
+ description={FREE_SEARCHES_PAUSED ? "One chat for every item. Pay $4.99 per verification or $10/month for unlimited standard checks. Applicable tax calculated at checkout." : "One chat for every item. Get 1 free check, then pay $4.99 per verification or $10/month for unlimited standard checks. Applicable tax calculated at checkout."}
  keywords="safeorstolen pricing, how much does safeorstolen cost, stolen item check cost, imei check price, vin check price, free stolen check"
  canonical="/pricing"
  modifiedTime="2026-11-10"
@@ -78,15 +79,15 @@ const PricingPage = () => {
  <div className="max-w-5xl mx-auto px-4 py-14">
  <div className="text-center mb-10">
  <h1 className="text-4xl md:text-5xl font-black mb-4">One chat. Every item. Simple pricing.</h1>
- <p className="text-lg text-muted-foreground">1 free check. Then $4.99 per check or $10/month unlimited.</p>
+ <p className="text-lg text-muted-foreground">{FREE_SEARCHES_PAUSED ? "$4.99 per check or $10/month unlimited." : "1 free check. Then $4.99 per check or $10/month unlimited."}</p>
  <p className="text-sm text-muted-foreground mt-3">Same pricing for firearms, vehicles, phones, bikes, electronics and tools. Applicable tax calculated at checkout.</p>
  </div>
- <div className="grid gap-6 md:grid-cols-3">
- <section className="rounded-2xl border border-border bg-card p-6 flex flex-col">
+ <div className={FREE_SEARCHES_PAUSED ? "grid gap-6 md:grid-cols-2" : "grid gap-6 md:grid-cols-3"}>
+ {!FREE_SEARCHES_PAUSED && <section className="rounded-2xl border border-border bg-card p-6 flex flex-col">
  <h2 className="text-xl font-bold">Try it free</h2><p className="text-4xl font-black my-4">$0</p>
  <p className="text-muted-foreground mb-6">1 free check, no credit card needed. See whether a theft report was found. The full report lists the sources searched.</p>
  <Link to="/verify" className="mt-auto block rounded-xl bg-muted px-4 py-3 text-center font-bold">Start my free check</Link>
- </section>
+ </section>}
  <section className="rounded-2xl border-2 border-primary bg-card p-6 flex flex-col">
  <h2 className="text-xl font-bold">One verification check</h2><p className="text-4xl font-black my-4">$4.99</p>
  <p className="text-muted-foreground mb-4">One item. Any supported category. Paid once.</p>
@@ -149,13 +150,13 @@ const PricingPage = () => {
 
  {/* Bottom CTA */}
  <div className="text-center pb-20 px-4">
- <p className="text-muted-foreground mb-4">1 free check, then $4.99 per check or $10/month. Same prices across all categories.</p>
+ <p className="text-muted-foreground mb-4">{FREE_SEARCHES_PAUSED ? "$4.99 per check or $10/month. Same prices across all categories." : "1 free check, then $4.99 per check or $10/month. Same prices across all categories."}</p>
  <div className="flex flex-col sm:flex-row gap-3 justify-center">
  <Link
  to="/verify"
  className="inline-flex items-center justify-center gap-2 bg-muted hover:bg-muted/80 text-foreground font-bold px-8 py-4 rounded-2xl text-lg transition-all"
  >
- Start free
+ {FREE_SEARCHES_PAUSED ? "Check an item" : "Start free"}
  </Link>
  <button
  onClick={() => handleCheckout(UNLIMITED_PRICE_ID, 'Unlimited', true)}
@@ -177,10 +178,10 @@ const PricingPage = () => {
  "@context": "https://schema.org",
  "@type": "Service",
  "name": "SafeOrStolen stolen item check",
- "description": "Check if a phone, vehicle, plate, gun, bike or serial-numbered item is reported stolen. 1 free check, then $4.99 per check or $10/month for unlimited standard checks.",
+ "description": "Check if a phone, vehicle, plate, gun, bike or serial-numbered item is reported stolen. $4.99 per check or $10/month for unlimited standard checks.",
  "brand": { "@type": "Brand", "name": "SafeOrStolen" },
  "offers": [
- { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "1 free check, no card required" },
+ ...(!FREE_SEARCHES_PAUSED ? [{ "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "1 free check, no card required" }] : []),
  { "@type": "Offer", "name": "One verification check", "price": "4.99", "priceCurrency": "USD", "description": "One item, any supported category. One-time purchase. Applicable tax calculated at checkout." },
  { "@type": "Offer", "name": "Unlimited monthly", "price": "10.00", "priceCurrency": "USD", "description": "Unlimited standard checks. Renews monthly. Applicable tax calculated at checkout." },
  ]

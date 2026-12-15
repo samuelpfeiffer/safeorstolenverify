@@ -9,7 +9,7 @@ import { ChevronRight } from 'lucide-react';
 export const InternalLinkingStrategy: React.FC = () => {
   const linkGroups = {
     topPages: [
-      { title: 'Free IMEI Checker', path: '/imei-checker', keywords: 'check phone IMEI number' },
+      { title: 'IMEI Checker', path: '/imei-checker', keywords: 'check phone IMEI number' },
       { title: 'VIN Verification', path: '/vin-checker', keywords: 'verify car VIN stolen' },
       { title: 'Serial Number Lookup', path: '/serial-number-checker', keywords: 'check serial number' },
       { title: 'Firearms Serial Check', path: '/firearms-check', keywords: 'gun serial number verification' },
@@ -100,7 +100,7 @@ export const InternalLinkingStrategy: React.FC = () => {
           <div className="mt-12 pt-8 border-t border-border">
             <p className="text-sm text-muted-foreground text-center leading-relaxed">
               <strong className="text-foreground">Popular searches:</strong> 
-              {' '}<Link to="/imei-checker" className="hover:text-primary">free IMEI checker</Link>
+              {' '}<Link to="/imei-checker" className="hover:text-primary">IMEI checker</Link>
               {' • '}<Link to="/vin-checker" className="hover:text-primary">VIN verification</Link>
               {' • '}<Link to="/check-phone" className="hover:text-primary">check if phone is stolen</Link>
               {' • '}<Link to="/vin-checker" className="hover:text-primary">verify car not stolen</Link>

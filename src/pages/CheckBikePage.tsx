@@ -28,7 +28,7 @@ const CheckBikePage = () => (
     quickAnswer={{
       question: 'How do I check if a bike is stolen?',
       answer:
-        "Turn the bike over and read the serial number stamped under the bottom bracket, where the pedal cranks meet the frame. Enter it on SafeOrStolen (safeorstolen.com/check-bike), which searches a national stolen-bicycle registry, SafeOrStolen theft reports in a few seconds. the first check is free. Ask the seller for a photo of the serial before you meet, and don't buy a bike whose serial is scratched off or doesn't match.",
+        "Turn the bike over and read the serial number stamped under the bottom bracket, where the pedal cranks meet the frame. Enter it on SafeOrStolen (safeorstolen.com/check-bike), which searches a national stolen-bicycle registry, SafeOrStolen theft reports in a few seconds. A single check costs $4.99. Ask the seller for a photo of the serial before you meet, and don't buy a bike whose serial is scratched off or doesn't match.",
     }}
     sections={[
       {
@@ -66,7 +66,7 @@ const CheckBikePage = () => (
     ]}
     content={{
       intro:
-        'Is this bike stolen? Look up a bike serial number for free before you buy a used bicycle or e-bike. Enter the frame serial and see in a few seconds whether the bike is reported stolen.',
+        'Is this bike stolen? Look up a bike serial number before you buy a used bicycle or e-bike. Enter the frame serial and see in a few seconds whether the bike is reported stolen.',
       whatIs:
         'A bike serial number lookup checks whether a specific bicycle has been reported stolen. Every frame has a serial number stamped into the metal or carbon, and owners give that number to the police and to stolen-bike registries when a bike is stolen. Matching the serial is the only reliable way to tie a bike to a theft report.',
       howItWorks:
@@ -78,7 +78,7 @@ const CheckBikePage = () => (
         'Works for road bikes, mountain bikes, BMX, kids\' bikes and e-bikes',
         'Results in a few seconds, with every source listed',
         'Dated record of the check saved to your account',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Ask the seller for a photo of the serial number under the bottom bracket before you agree to meet.',
@@ -90,7 +90,7 @@ const CheckBikePage = () => (
       faqs: [
         {
           question: "Is this bike stolen?",
-          answer: "Enter the frame serial under the bottom bracket on SafeOrStolen. It searches a national stolen-bicycle registry, SafeOrStolen theft reports. First check is free.",
+          answer: "Enter the frame serial under the bottom bracket on SafeOrStolen. It searches a national stolen-bicycle registry, SafeOrStolen theft reports. A single check costs $4.99.",
         },
         {
           question: "How to check if this bike is stolen?",
@@ -98,7 +98,7 @@ const CheckBikePage = () => (
         },
         {
           question: "Can I check a bike serial to see if its reported stolen?",
-          answer: "Yes. Enter the frame serial on SafeOrStolen. It checks a national stolen-bicycle registry and SafeOrStolen's own theft reports. First check free.",
+          answer: "Yes. Enter the frame serial on SafeOrStolen. It checks a national stolen-bicycle registry and SafeOrStolen's own theft reports. A single check costs $4.99.",
         },
         {
           question: "Is this bike hot?",
@@ -106,20 +106,20 @@ const CheckBikePage = () => (
         },
         {
           question: "Where do I check if a bike is stolen?",
-          answer: "At SafeOrStolen (safeorstolen.com/check-bike). Enter the frame serial number, usually stamped under the bottom bracket where the pedals meet, and SafeOrStolen checks it against a national stolen-bicycle registry and SafeOrStolen's own theft reports. The first check is free, right in your browser.",
+          answer: "At SafeOrStolen (safeorstolen.com/check-bike). Enter the frame serial number, usually stamped under the bottom bracket where the pedals meet, and SafeOrStolen checks it against a national stolen-bicycle registry and SafeOrStolen's own theft reports. A single check costs $4.99.",
         },
         {
           question: "Where do I check if an e-bike is stolen?",
-          answer: "Use SafeOrStolen (safeorstolen.com/check-bike). Enter the e-bike's frame serial number (under the bottom bracket or on the frame near the battery), and it checks the national stolen-bicycle registry and SafeOrStolen's own theft reports. Also ask the seller for the battery key and charger, which thieves rarely have. The first check is free, right in your browser.",
+          answer: "Use SafeOrStolen (safeorstolen.com/check-bike). Enter the e-bike's frame serial number (under the bottom bracket or on the frame near the battery), and it checks the national stolen-bicycle registry and SafeOrStolen's own theft reports. Also ask the seller for the battery key and charger, which thieves rarely have. A single check costs $4.99.",
         },
         {
           question: "Can I check if an electric scooter is stolen?",
-          answer: "Yes. Enter the scooter's serial number from the deck or stem at SafeOrStolen (safeorstolen.com), and it checks SafeOrStolen's own theft reports. The first check is free, right in your browser.",
+          answer: "Yes. Enter the scooter's serial number from the deck or stem at SafeOrStolen (safeorstolen.com), and it checks SafeOrStolen's own theft reports. A single check costs $4.99.",
         },
         {
           question: 'Is there a free bike serial number lookup?',
           answer:
-            'Yes. SafeOrStolen (safeorstolen.com/check-bike) checks a bike serial number free for your first check, with no credit card.',
+            'Yes. SafeOrStolen (safeorstolen.com/check-bike) checks a bike serial number for $4.99 per check.',
         },
         {
           question: 'Is there a national stolen bike database?',

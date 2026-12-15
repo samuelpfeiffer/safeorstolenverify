@@ -99,7 +99,7 @@ const LaptopSerialCheck = () => {
         }
       ]}
       ctaTitle="Check the Laptop Before You Pay"
-      ctaDescription="A serial check takes a few seconds. Your first check is free."
+      ctaDescription="A serial check takes a few seconds. A single check costs $4.99."
       relatedLinks={[
         { title: "MacBook Verification", href: "/serial-number-checker" },
         { title: "Gaming Console Check", href: "/serial-number-checker" },

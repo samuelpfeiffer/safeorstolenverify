@@ -7,13 +7,13 @@ export const QuestionBasedContent = () => {
  const questions = [
  {
  question: "How to check if a phone is stolen before buying?",
- answer: "Use the IMEI number (dial *#06# on the phone) to verify against our stolen phone reports. Enter the 15-digit IMEI into our checker and get instant results. Our system checks SafeOrStolen's reports and uses AI analysis to help you understand if a phone is likely stolen. 1 free check, then $4.99 for 1 check or $10/month unlimited.",
+ answer: "Use the IMEI number (dial *#06# on the phone) to verify against our stolen phone reports. Enter the 15-digit IMEI into our checker and get instant results. Our system checks SafeOrStolen's reports and uses AI analysis to help you understand if a phone is likely stolen. $4.99 for 1 check or $10/month unlimited.",
  icon: Search,
  link: "/verify"
  },
  {
  question: "Can I check if something is stolen before buying?",
- answer: "Yes! You can verify phones (IMEI), cars (VIN), electronics, and any item with a serial number. Our database checks against stolen-property registries and global stolen goods registries. 1 free check, then $4.99 for 1 check or $10/month unlimited.",
+ answer: "Yes! You can verify phones (IMEI), cars (VIN), electronics, and any item with a serial number. Our database checks against stolen-property registries and global stolen goods registries. $4.99 for 1 check or $10/month unlimited.",
  icon: Database,
  link: "/verify"
  },
@@ -25,7 +25,7 @@ export const QuestionBasedContent = () => {
  },
  {
  question: "Is there a free database to check stolen items?",
- answer: "Yes! SafeOrStolen offers 1 free check, then $4.99 for 1 check or $10/month unlimited. We check IMEI numbers, VIN numbers, and serial numbers against SafeOrStolen's reports and use AI analysis to help you understand if an item is likely stolen.",
+ answer: "Yes! SafeOrStolen offers $4.99 for 1 check or $10/month unlimited. We check IMEI numbers, VIN numbers, and serial numbers against SafeOrStolen's reports and use AI analysis to help you understand if an item is likely stolen.",
  icon: CheckCircle2,
  link: "/verify"
  }

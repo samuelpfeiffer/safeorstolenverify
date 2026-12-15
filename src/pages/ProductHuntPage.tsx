@@ -55,12 +55,12 @@ const ProductHuntPage = () => (
             SafeOrStolen is a stolen-item check for used phones, cars, guns, bikes and anything with a serial
             number, based in Peoria, AZ. Before you pay a stranger for something secondhand, type in its IMEI,
             VIN, plate or serial and see in a few seconds whether it has been reported stolen in the records
-            SafeOrStolen searches. The first check is free when you sign up, and no credit card is needed.
+            SafeOrStolen searches. A single check costs $4.99.
           </p>
           <p className="text-sm text-muted-foreground mb-8">Updated October 7, 2026</p>
           <Button size="lg" asChild>
             <Link to="/verify" className="gap-2">
-              Try a free check <ArrowRight className="h-5 w-5" />
+              Check an item <ArrowRight className="h-5 w-5" />
             </Link>
           </Button>
         </div>
@@ -103,7 +103,7 @@ const ProductHuntPage = () => (
         <div className="container mx-auto px-4 max-w-3xl">
           <h2 className="text-2xl font-bold mb-4">Pricing</h2>
           <ul className="space-y-2 text-muted-foreground list-disc pl-6 mb-6">
-            <li>1 free check when you sign up, no credit card needed</li>
+            <li>A single check costs $4.99</li>
             <li>$4.99 for 1 check</li>
             <li>$10 a month for unlimited checks, cancel anytime, 30-day refund</li>
             <li>A free installable web app at <Link to="/app" className="text-primary hover:underline">safeorstolen.com/app</Link></li>

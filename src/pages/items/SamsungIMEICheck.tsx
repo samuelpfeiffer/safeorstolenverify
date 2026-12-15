@@ -12,7 +12,7 @@ const SamsungIMEICheck = () => {
   return (
     <ItemLandingPageTemplate
       title="Check if a Samsung Phone Is Stolen: Galaxy IMEI Check | SafeOrStolen"
-      metaDescription="Check if a used Samsung Galaxy is stolen: find the IMEI, run a free IMEI check, and make the seller remove their Google and Samsung accounts before you pay."
+      metaDescription="Check if a used Samsung Galaxy is stolen: find the IMEI, run a IMEI check, and make the seller remove their Google and Samsung accounts before you pay."
       h1="How to Check if a Samsung Phone Is Stolen"
       itemType="Samsung Phone"
       dateModified="2026-12-08"
@@ -86,17 +86,17 @@ const SamsungIMEICheck = () => {
         intro:
           'Check a used Samsung Galaxy before you pay: run the IMEI, then make sure the seller removes their Google and Samsung accounts while you watch. This works for the S, A, Z Fold and Z Flip series and older Galaxy phones. For a Pixel, Motorola or OnePlus, see <a href="/check-android">how to check an Android phone</a>. Not sure where the IMEI is? See <a href="/where-is-the-serial-number-on-samsung-galaxy">where to find the IMEI on a Samsung Galaxy</a>, with diagrams.',
         whatIs:
-          'A stolen Galaxy is usually caught one of two ways: its IMEI shows up in a theft report, or it is still tied to the owner\'s Google or Samsung account. The IMEI check covers the first, and watching the seller remove their accounts covers the second. The <a href="/imei-checker">free IMEI check</a> page explains what each result means.',
+          'A stolen Galaxy is usually caught one of two ways: its IMEI shows up in a theft report, or it is still tied to the owner\'s Google or Samsung account. The IMEI check covers the first, and watching the seller remove their accounts covers the second. The <a href="/imei-checker">IMEI check</a> page explains what each result means.',
         howItWorks:
           "Enter the Galaxy's IMEI in the search box. SafeOrStolen shows the make and model so you can confirm it's the Galaxy in the listing, and searches its own theft reports. A paid blacklist check looks at the carrier lost/stolen blacklist. SafeOrStolen can't see Google or Samsung account locks, so do that check on the phone.",
         whyCheck:
           "If you buy a stolen Galaxy, the owner can lock it through Samsung Find, the carrier can block the IMEI, and police can return it to the owner without refunding you. A phone stuck at the Google account screen after a reset can't be set up by you at all.",
         benefits: [
-          'Free IMEI check that shows the Galaxy model',
+          'IMEI check that shows the Galaxy model',
           'Searches SafeOrStolen theft reports',
           'Paid carrier blacklist check available',
           'Step-by-step account removal check for Samsung phones',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           'Ask the seller for a screenshot of *#06# and check the IMEI here before you meet.',
@@ -107,9 +107,9 @@ const SamsungIMEICheck = () => {
         ],
         faqs: [
           {
-            question: 'How do I check a Samsung IMEI for free?',
+            question: 'How do I check a Samsung IMEI?',
             answer:
-              "Dial *#06# to show the IMEI, then enter it on SafeOrStolen (safeorstolen.com/check-samsung-stolen). The free check shows the Galaxy model and searches SafeOrStolen theft reports. Your first check is free when you sign up, and no credit card is needed. The carrier blacklist check is a paid check.",
+              "Dial *#06# to show the IMEI, then enter it on SafeOrStolen (safeorstolen.com/check-samsung-stolen). The free check shows the Galaxy model and searches SafeOrStolen theft reports. A single check costs $4.99. The carrier blacklist check is a paid check.",
           },
           {
             question: 'What is FRP lock on a Samsung?',

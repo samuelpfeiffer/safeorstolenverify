@@ -87,7 +87,7 @@ const SitemapPage = () => {
  icon: Zap,
  links: [
  { to: "/firearms-serial-number-check", label: "Firearms Serial Number Check" },
- { to: "/vin-checker", label: "Free Stolen Vehicle Check" },
+ { to: "/vin-checker", label: "Stolen Vehicle Check" },
  { to: "/stolen-gun-database", label: "Stolen Gun Database" },
  { to: "/gun-serial-number-lookup", label: "Gun Serial Number Lookup" },
  { to: "/stolen-phone-checker", label: "Stolen Phone Checker" },
@@ -217,7 +217,7 @@ const SitemapPage = () => {
  { to: "/blog/verify-item-before-meetup", label: "Verify Before Meetup" },
  { to: "/blog/how-to-check-if-iphone-stolen", label: "Check If iPhone Stolen" },
  { to: "/blog/how-to-sell-verified-items", label: "How to Sell Verified Items" },
- { to: "/blog/free-vin-lookup-guide", label: "Free VIN Lookup Guide" },
+ { to: "/blog/free-vin-lookup-guide", label: "VIN Lookup Guide" },
  { to: "/blog/ai-stolen-item-detection-2026", label: "AI Stolen Detection 2026" },
  { to: "/check-ps5", label: "PS5 Serial Number Check" },
  { to: "/blog/check-if-phone-stolen-guide", label: "Check Phone Stolen Guide" },

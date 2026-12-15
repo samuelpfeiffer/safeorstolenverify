@@ -21,8 +21,8 @@ export const SignUpWelcome = ({ onContinue, isLoading = false }: SignUpWelcomePr
   const nextSteps = [
     {
       icon: Shield,
-      title: "Run Your Free Check",
-      description: "Your first check is free. Enter any serial number, IMEI or VIN and the result saves to your dashboard. No credit card needed.",
+      title: "Check an item",
+      description: "A single check costs $4.99. Enter any serial number, IMEI or VIN and the result saves to your dashboard. No credit card needed.",
       action: "See Plans",
       onClick: () => navigate('/pricing')
     },

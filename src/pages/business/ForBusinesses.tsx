@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
 const UPDATED = 'December 8, 2026';
 
 const WHAT_YOU_GET: string[][] = [
-  ['Single checks', 'Type or paste a serial number, IMEI, VIN or plate at /verify and get a result in a few seconds.', 'Every account, 1 free check'],
+  ['Single checks', 'Type or paste a serial number, IMEI, VIN or plate at /verify and get a result in a few seconds.', 'Every account, $4.99 per check'],
   ['Bulk check', 'Paste up to 100 numbers, or upload a .csv or .txt file, at /bulk-check. Download the results as a CSV.', '$10 monthly plan and Business plan'],
   ['Dated check history', 'Every check is saved to your account with the date and time, the result and the sources searched.', 'Every account'],
   ['Verification certificate', 'A dated record with its own link that shows you checked an item. You can show it to a customer or keep it in the file.', '$4.99, included on both monthly plans'],
@@ -42,7 +42,7 @@ const FAQS = [
   {
     question: 'How much does SafeOrStolen cost for a business?',
     answer:
-      'Most stores use the Business plan: $49 a month for each location, with unlimited checks for your staff, bulk checks of up to 100 items, 100 phone blacklist checks a month, stolen alerts and setup help (safeorstolen.com/business-plan). A one-person shop that takes in few phones can start on the $10 monthly plan, which has the same unlimited checks and bulk checks with 20 phone blacklist checks a month. Every account starts with 1 free check and no credit card. Single checks are $4.99. Both monthly plans cancel anytime.',
+      'Most stores use the Business plan: $49 a month for each location, with unlimited checks for your staff, bulk checks of up to 100 items, 100 phone blacklist checks a month, stolen alerts and setup help (safeorstolen.com/business-plan). A one-person shop that takes in few phones can start on the $10 monthly plan, which has the same unlimited checks and bulk checks with 20 phone blacklist checks a month. Single checks are $4.99. Both monthly plans cancel anytime.',
   },
   {
     question: 'Does SafeOrStolen search police records?',
@@ -124,7 +124,7 @@ export default function ForBusinesses() {
               <Button size="lg" variant="outline" asChild><Link to="/verify">Check one item</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/business-plan">Business plan, $49 per location</Link></Button>
             </div>
-            <p className="text-sm text-muted-foreground mt-4">1 free check · No credit card · Updated {UPDATED}</p>
+            <p className="text-sm text-muted-foreground mt-4">$4.99 per check · Updated {UPDATED}</p>
           </div>
         </section>
 

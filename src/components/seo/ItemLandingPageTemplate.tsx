@@ -241,7 +241,7 @@ export const ItemLandingPageTemplate = ({
  <li><a href="/pricing">Pricing - $10/mo Unlimited</a></li>
  </ul>
  
- <p>SafeOrStolen checks phones, vehicles, license plates, electronics, power tools, guns and bikes from one search box. <a href="/verify">Run a check</a>: 1 free check, then $4.99 for 1 check or $10 a month for unlimited checks.</p>
+ <p>SafeOrStolen checks phones, vehicles, license plates, electronics, power tools, guns and bikes from one search box. <a href="/verify">Run a check</a>: $4.99 for 1 check or $10 a month for unlimited checks.</p>
  </div>
  </div>
  </noscript>
@@ -259,7 +259,7 @@ export const ItemLandingPageTemplate = ({
   />
  <InlineSerialCheck type={searchType} placeholder={searchPlaceholder} />
  <p className="text-sm text-muted-foreground mt-3">
- 1 free check · No credit card · Updated {new Date(dateModified + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+ $4.99 per check · Updated {new Date(dateModified + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
  </p>
  </div>
 
@@ -333,7 +333,7 @@ export const ItemLandingPageTemplate = ({
  className="w-full h-auto rounded-xl border border-border"
  />
  </picture>
- <figcaption className="text-sm text-muted-foreground mt-2">{itemType} check on SafeOrStolen: first check free, results in seconds.</figcaption>
+ <figcaption className="text-sm text-muted-foreground mt-2">{itemType} check on SafeOrStolen: $4.99 per check, results in seconds.</figcaption>
  </figure>
  <h2 className="text-3xl font-bold mb-6">What {withArticle(itemType)} check looks for</h2>
  <p 
@@ -440,12 +440,12 @@ export const ItemLandingPageTemplate = ({
  <div className="max-w-4xl mx-auto text-center">
  <h2 className="text-3xl font-bold mb-4">Ready to Verify Your {itemType}?</h2>
  <p className="text-lg text-muted-foreground mb-8">
- Results in a few seconds, with every source listed. 1 free check, no credit card.
+ Results in a few seconds, with every source listed. A single check costs $4.99.
  </p>
  <div className="flex gap-4 justify-center flex-wrap">
  <Link to="/verify">
  <Button size="lg" className="gap-2">
- Run a free check <Search className="w-4 h-4" />
+ Check an item <Search className="w-4 h-4" />
  </Button>
  </Link>
  <Link to="/pricing">

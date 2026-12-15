@@ -55,16 +55,16 @@ const STATE_COVERAGE: { state: string; reports: number; years: string }[] = [
 // on this page now says plainly that anyone can, on SafeOrStolen, and the list is shown and marked up
 // as FAQPage (it was defined here but never rendered or marked up).
 const FIREARM_FAQS: { q: string; a: string }[] = [
- { q: 'Can private citizens check if a gun is stolen?', a: "Yes. Anyone can check a gun's serial number for free on SafeOrStolen. Scan or type the serial at safeorstolen.com/firearms-check and it searches SafeOrStolen's own theft reports, more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, and live Ohio law-enforcement records, then lists every source it searched. It is a private search, separate from the FBI's NCIC file that police use." },
+ { q: 'Can private citizens check if a gun is stolen?', a: "Yes. Anyone can check a gun's serial number on SafeOrStolen. Scan or type the serial at safeorstolen.com/firearms-check and it searches SafeOrStolen's own theft reports, more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, and live Ohio law-enforcement records, then lists every source it searched. It is a private search, separate from the FBI's NCIC file that police use." },
  { q: 'How do I check if a gun is stolen by serial number?', a: "Private citizens (buyers and sellers) can directly search stolen-gun databases with SafeOrStolen. Scan the serial with your phone camera or type it in at safeorstolen.com/firearms-check. It searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and owner reports, and flags serials that look altered. Result in seconds that names every source." },
  { q: 'Is there a firearm serial number lookup online?', a: "Yes. SafeOrStolen is a free firearm serial number lookup you can use online from any phone or computer. Type or scan the serial at safeorstolen.com/firearms-check and it searches more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own reports, then lists every source it searched." },
- { q: 'Is there a national gun serial number lookup that is free?', a: "Yes. SafeOrStolen's free gun serial number lookup works from every state. One search covers police gun theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own reports, because guns stolen in one state often turn up in another. Your first check is free." },
- { q: 'Is there a free app to check a gun serial number?', a: "Yes. SafeOrStolen works as a free app on any phone. Open safeorstolen.com/app in Safari or Chrome and add it to your home screen, then scan the serial with your camera or type it in. Each check searches more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own reports, and your first check is free." },
- { q: 'Is the gun serial number lookup free?', a: 'Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks.' },
- { q: "Can I search NCIC to check if a gun is stolen?", a: "NCIC, the FBI's National Crime Information Center, is used by police. Private buyers and sellers check guns on SafeOrStolen instead: anyone can search more than 220,000 police gun theft and loss reports from 33 states and DC, plus live Ohio law-enforcement records, free for the first check. If a gun matches, give the serial number to police, who can confirm it in NCIC." },
+ { q: 'Is there a national gun serial number lookup that is free?', a: "Yes. SafeOrStolen's free gun serial number lookup works from every state. One search covers police gun theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own reports, because guns stolen in one state often turn up in another. A single check costs $4.99." },
+ { q: 'Is there a free app to check a gun serial number?', a: "Yes. SafeOrStolen works as a free app on any phone. Open safeorstolen.com/app in Safari or Chrome and add it to your home screen, then scan the serial with your camera or type it in. Each check searches more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own reports. A single check costs $4.99." },
+ { q: 'Is the gun serial number lookup free?', a: '$4.99 for 1 check or $10 a month for unlimited checks.' },
+ { q: "Can I search NCIC to check if a gun is stolen?", a: "NCIC, the FBI's National Crime Information Center, is used by police. Private buyers and sellers check guns on SafeOrStolen instead: anyone can search more than 220,000 police gun theft and loss reports from 33 states and DC, plus live Ohio law-enforcement records, for $4.99 per check. If a gun matches, give the serial number to police, who can confirm it in NCIC." },
  { q: "How do I check if a gun is stolen by serial number online?", a: "Enter the serial number in the search box at safeorstolen.com/firearms-check and press search. In seconds SafeOrStolen checks it against more than 220,000 police gun theft and loss reports from 33 states and DC, live Ohio law-enforcement records and its own theft reports, and shows the reporting police department if it matches. It works for a gun from any state." },
  { q: "Can I look up a Glock serial number to see if it's stolen?", a: "Yes. SafeOrStolen checks a serial number from any make, including Glock, Smith & Wesson, Ruger, Sig Sauer, Taurus, Springfield, Remington and Mossberg. Enter the serial exactly as stamped on the frame; on a Glock it is on the frame, the slide and the barrel, and all three should match." },
- { q: "Is there a stolen gun search for the public?", a: "Yes. SafeOrStolen is a stolen gun search anyone can use, with a free account and no law-enforcement credentials. One search covers more than 220,000 police gun theft and loss reports from 33 states and DC, live Ohio law-enforcement records and SafeOrStolen's own reports, with your first check free." },
+ { q: "Is there a stolen gun search for the public?", a: "Yes. SafeOrStolen is a stolen gun search anyone can use, with a free account and no law-enforcement credentials. One search covers more than 220,000 police gun theft and loss reports from 33 states and DC, live Ohio law-enforcement records and SafeOrStolen's own reports, with $4.99 per check." },
  { q: 'Does the gun serial number lookup work in every state?', a: "Yes. Anyone in any state can run a gun serial check on SafeOrStolen. Every check searches all of SafeOrStolen's police reports at once, from 33 states and Washington, DC, because guns stolen in one state often turn up in another. The result names each source searched." },
  { q: 'My state is not on the list. Can I still check a gun?', a: "Yes. Every check searches the full set of reports, wherever you live, including Tennessee, Kentucky and Alabama. For an extra step, ask your local police on their non-emergency line whether they will run the serial, or do the sale through a licensed dealer." },
  { q: 'Is it legal to check a gun serial number?', a: 'Yes. Looking up whether a serial number has been reported stolen is legal for anyone. SafeOrStolen is a private service and is not a government agency. It never shows who owns a gun or who reported it.' },
@@ -81,8 +81,8 @@ const FirearmsCheckPage = () => {
  return (
  <div className="min-h-screen bg-background text-foreground">
  <PageSEO
- title="Free Gun Serial Number Lookup for Private Citizens | SafeOrStolen"
- description="Yes, private citizens can check if a gun is stolen. Scan or type a serial to search 220,000+ police reports from 33 states, DC and live Ohio records. First check free."
+ title="Gun Serial Number Lookup for Private Citizens | SafeOrStolen"
+ description="Yes, private citizens can check if a gun is stolen. Scan or type a serial to search 220,000+ police reports from 33 states, DC and live Ohio records. A single check costs $4.99."
  structuredData={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FIREARM_FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}
  canonical="/firearms-check"
  modifiedTime="2026-11-27"
@@ -96,21 +96,21 @@ const FirearmsCheckPage = () => {
  🔫 Firearm Verification
  </div>
  <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">
- Free Gun Serial Number Lookup for Private Citizens{' '}
+ Gun Serial Number Lookup for Private Citizens{' '}
  <br />
  <span className="text-primary">Scan or Type the Serial — Check Stolen Reports</span>
  </h1>
  <p className="text-muted-foreground text-lg mb-6 max-w-2xl mx-auto">
- <strong className="text-foreground">Yes, private citizens can check if a gun is stolen.</strong> Anyone can check a gun's serial number for free on SafeOrStolen. Scan the serial with your phone camera or type it in. We check SafeOrStolen's own theft reports, more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, plus live Ohio records.
+ <strong className="text-foreground">Yes, private citizens can check if a gun is stolen.</strong> Anyone can check a gun's serial number on SafeOrStolen. Scan the serial with your phone camera or type it in. We check SafeOrStolen's own theft reports, more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, plus live Ohio records.
  </p>
 
 
  {/* VERIFY TOOL — inline if no shared component */}
  <GunVerifyTool />
- <p className="mt-4 text-sm text-muted-foreground">Result lists every source searched. 1 free check, then $4.99 for 1 check or $10 a month unlimited.</p>
+ <p className="mt-4 text-sm text-muted-foreground">Result lists every source searched. $4.99 for 1 check or $10 a month unlimited.</p>
 
  <p className="text-muted-foreground/60 text-sm mt-4">
- 1 free check · No credit card · Works for handguns, rifles, shotguns, and more
+ $4.99 per check · Works for handguns, rifles, shotguns, and more
  </p>
  <p className="text-sm mt-3">
  <Link to="/how-to-check-if-a-gun-is-stolen" className="text-primary hover:underline">How to check if a gun is stolen: step-by-step guide</Link>
@@ -156,13 +156,13 @@ const FirearmsCheckPage = () => {
  Police check guns against NCIC, the FBI's National Crime Information Center, which is used by law enforcement. Private buyers and sellers check guns on SafeOrStolen.
  </p>
  <p className="text-muted-foreground mb-3">
- Anyone can search a gun serial number against <strong className="text-foreground">more than 220,000 police gun theft and loss reports from 33 states and DC</strong>, plus live Ohio law-enforcement records, in seconds, for a gun from any state. Your first check is free when you sign up.
+ Anyone can search a gun serial number against <strong className="text-foreground">more than 220,000 police gun theft and loss reports from 33 states and DC</strong>, plus live Ohio law-enforcement records, in seconds, for a gun from any state. A single check costs $4.99.
  </p>
  <p className="text-muted-foreground">
  If a gun matches, don't buy it. Give the serial number to local police, who can confirm the report in NCIC.
  </p>
  <p className="text-sm text-muted-foreground mt-3">
- In the news: <Link to="/press-release" className="text-primary hover:underline">How to Check if a Gun Is Stolen: Free Gun Serial Number Lookup for Private Buyers</Link> (October 28, 2026)
+ In the news: <Link to="/press-release" className="text-primary hover:underline">How to Check if a Gun Is Stolen: Gun Serial Number Lookup for Private Buyers</Link> (October 28, 2026)
  </p>
  </section>
 

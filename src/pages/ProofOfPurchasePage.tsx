@@ -158,7 +158,7 @@ const ProofOfPurchasePage: React.FC = () => {
               to="/verify"
               className="inline-flex items-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
             >
-              Check an item — 1 free check
+              Check an item — 1 Check an item
             </Link>
 
             <ProofDisclaimer className="mt-12" />

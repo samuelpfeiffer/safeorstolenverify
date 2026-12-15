@@ -78,7 +78,7 @@ const TabletCheck = () => (
         'Checks serial numbers and IMEIs against SafeOrStolen theft reports',
         'Results in a few seconds with every source listed',
         'A dated record of the check is saved to your account',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Ask the seller for a screenshot of Settings > General > About (iPad) or About tablet (Android).',
@@ -90,7 +90,7 @@ const TabletCheck = () => (
       faqs: [
         {
           question: "Where do I check if an iPad or tablet is stolen?",
-          answer: "At SafeOrStolen (safeorstolen.com/check-tablet-stolen). Enter the serial number from Settings, then General, then About (or the IMEI on cellular models), and SafeOrStolen checks SafeOrStolen's own theft reports. Make sure the seller signs out of their account in front of you. The first check is free, right in your browser.",
+          answer: "At SafeOrStolen (safeorstolen.com/check-tablet-stolen). Enter the serial number from Settings, then General, then About (or the IMEI on cellular models), and SafeOrStolen checks SafeOrStolen's own theft reports. Make sure the seller signs out of their account in front of you. A single check costs $4.99.",
         },
         {
           question: 'Where is the serial number on an iPad?',
@@ -98,9 +98,9 @@ const TabletCheck = () => (
             "Go to Settings > General > About; the serial number is listed there, along with the IMEI on cellular models. Many iPads also have the serial printed in small text on the back, and it is on the box label. If the iPad is locked, the serial is on the back or the box.",
         },
         {
-          question: 'Can I check an iPad serial number for free?',
+          question: 'Can I check an iPad serial number?',
           answer:
-            'Yes. SafeOrStolen (safeorstolen.com/check-tablet-stolen) checks an iPad or tablet serial against its theft reports free for your first check, with no credit card. Then check Activation Lock by having the seller erase the iPad in front of you.',
+            'Yes. SafeOrStolen (safeorstolen.com/check-tablet-stolen) checks an iPad or tablet serial against its theft reports for $4.99 per check. Then check Activation Lock by having the seller erase the iPad in front of you.',
         },
         {
           question: 'How do I know if an iPad has Activation Lock?',

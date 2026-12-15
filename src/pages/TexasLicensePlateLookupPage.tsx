@@ -38,7 +38,7 @@ const TexasLicensePlateLookupPage = () => {
  "Never shows owner names or personal details",
  "Works the same for cars, trucks and motorcycles with TX plates",
  "Each check is saved to your account with the date",
- "1 free check when you sign up, no credit card needed"
+ "A single check costs $4.99"
  ],
  process: [
  "Write down the plate exactly as shown, letters and numbers, from the front and rear plates; both should match",
@@ -51,7 +51,7 @@ const TexasLicensePlateLookupPage = () => {
  faqs: [
  {
  question: "What is the most accurate license plate search in Texas?",
- answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with your first check free. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in Houston, Dallas, San Antonio, Austin and every other Texas city.",
+ answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with $4.99 per check. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in Houston, Dallas, San Antonio, Austin and every other Texas city.",
  },
  {
  question: "Can I check if a car is stolen in Texas using just the license plate?",
@@ -67,7 +67,7 @@ const TexasLicensePlateLookupPage = () => {
  },
  {
  question: "Is Texas license plate lookup really free?",
- answer: "Your first check is free with a free SafeOrStolen account, no credit card needed. After that a check costs $4.99, or $10 a month covers unlimited checks, cancel anytime. Plate and VIN checks count the same way."
+ answer: "$4.99, or $10 a month covers unlimited checks, cancel anytime. Plate and VIN checks count the same way."
  },
  {
  question: "What if the seller's name doesn't match the title?",

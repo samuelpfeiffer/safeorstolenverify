@@ -79,7 +79,7 @@ const FAQS = [
   {
     question: "Can I check if an iPhone is stolen with the IMEI?",
     answer:
-      "Yes. Enter the IMEI on SafeOrStolen to see if the phone has been reported stolen. It takes a few seconds and your first check is free. Paid checks also search the lost and stolen phone blacklist.",
+      "Yes. Enter the IMEI on SafeOrStolen to see if the phone has been reported stolen. It takes a few seconds $4.99 per check. Paid checks also search the lost and stolen phone blacklist.",
   },
 ];
 
@@ -213,7 +213,7 @@ export default function WhereIsIPhoneSerialNumberPage() {
               <Link to="/imei-checker" className="text-primary underline">
                 SafeOrStolen's IMEI checker
               </Link>
-              . The first check is free.
+              . A single check costs $4.99.
             </>,
             "At the meetup, open Settings > General > About on the phone itself and make sure the IMEI matches.",
             "On models with a SIM tray IMEI, pop the tray out and compare that too.",
@@ -240,9 +240,9 @@ export default function WhereIsIPhoneSerialNumberPage() {
       faqs={FAQS}
       checkPath="/imei-checker"
       checkLabel="Check an iPhone IMEI"
-      checkBlurb="SafeOrStolen checks the IMEI against its stolen-item reports in a few seconds, and paid checks also search the lost and stolen phone blacklist. Your first check is free."
+      checkBlurb="SafeOrStolen checks the IMEI against its stolen-item reports in a few seconds, and paid checks also search the lost and stolen phone blacklist. A single check costs $4.99."
       related={[
-        { to: "/imei-checker", label: "Free IMEI checker" },
+        { to: "/imei-checker", label: "IMEI checker" },
         {
           to: "/airpods-serial-number-check",
           label: "AirPods serial number check",

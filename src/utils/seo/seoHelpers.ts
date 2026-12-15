@@ -85,7 +85,7 @@ export const pageSEOConfigs: Record<string, Partial<PageSEOConfig>> = {
     type: 'website'
   },
   'check-car': {
-    title: 'Check if Car is Stolen - Free VIN Verification Lookup', 
+    title: 'Check if Car is Stolen - VIN Verification Lookup',
     description: 'Verify vehicle VIN numbers against stolen car databases. Check if cars, trucks, motorcycles are reported stolen before purchasing.',
     keywords: 'check car stolen, VIN verification, stolen vehicle check, verify car VIN, stolen car lookup',
     type: 'website'
@@ -98,18 +98,18 @@ export const pageSEOConfigs: Record<string, Partial<PageSEOConfig>> = {
   },
   'imei-check': {
     title: 'IMEI Check - Verify Phone Not Stolen in 30 Seconds',
-    description: 'Free IMEI checker tool. Enter phone IMEI to verify against stolen device databases. Check iPhone, Samsung, Android IMEI - protect yourself from stolen phones.',
+    description: 'IMEI checker tool. Enter phone IMEI to verify against stolen device databases. Check iPhone, Samsung, Android IMEI - protect yourself from stolen phones.',
     keywords: 'IMEI check, IMEI checker, verify IMEI, phone IMEI lookup, stolen phone IMEI, IMEI database',
     type: 'website'
   },
   'vin-verification': {
     title: 'VIN Check - Verify Car Not Stolen Before Buying',
-    description: 'Free VIN verification tool. Check vehicle identification numbers against stolen car databases. Verify cars, trucks, motorcycles before purchase.',
+    description: 'VIN verification tool. Check vehicle identification numbers against stolen car databases. Verify cars, trucks, motorcycles before purchase.',
     keywords: 'VIN check, VIN verification, car VIN lookup, stolen car VIN, vehicle identification check',
     type: 'website'
   },
   'stolen-item-checker': {
-    title: 'Stolen Item Checker - Free IMEI, VIN & Serial Number Lookup',
+    title: 'Stolen Item Checker - IMEI, VIN & Serial Number Lookup',
     description: 'Check if any item is stolen instantly. Free verification for phones (IMEI), vehicles (VIN), electronics, bikes, and more. Protect yourself from stolen goods.',
     keywords: 'stolen item checker, check stolen items, stolen goods verification, stolen item lookup, stolen database check, verify stolen goods',
     type: 'website'
@@ -121,7 +121,7 @@ export const pageSEOConfigs: Record<string, Partial<PageSEOConfig>> = {
     type: 'website'
   },
   'stolen-phone-check': {
-    title: 'Stolen Phone Check - Free IMEI Verification & Lookup',
+    title: 'Stolen Phone Check - IMEI Verification & Lookup',
     description: 'Check if a phone is stolen before buying. Verify IMEI numbers for iPhone, Samsung, Android devices against stolen phone databases.',
     keywords: 'stolen phone check, check if phone stolen, phone IMEI check, stolen iPhone lookup, stolen Android verification',
     type: 'website'
@@ -134,7 +134,7 @@ export const pageSEOConfigs: Record<string, Partial<PageSEOConfig>> = {
   },
   'stolen-item-lookup': {
     title: 'Stolen Item Lookup - Instant Verification Service',
-    description: 'Lookup any item to see if it\'s stolen. Instant verification for phones, vehicles, electronics, and more. Free stolen item search.',
+    description: 'Lookup any item to see if it\'s stolen. Instant verification for phones, vehicles, electronics, and more. stolen item search.',
     keywords: 'stolen item lookup, lookup stolen goods, item theft check, stolen goods search, verify stolen items',
     type: 'website'
   },
@@ -152,7 +152,7 @@ export const pageSEOConfigs: Record<string, Partial<PageSEOConfig>> = {
   },
   'vin-check-lookup': {
     title: 'VIN Check Lookup - Free Vehicle History & Theft Check',
-    description: 'Free VIN lookup service. Verify vehicle history, check our stolen item reports before buying any vehicle.',
+    description: 'VIN lookup service. Verify vehicle history, check our stolen item reports before buying any vehicle.',
     keywords: 'VIN check lookup, vehicle VIN lookup, free VIN check, car history lookup, VIN theft check',
     type: 'website'
   },
@@ -163,7 +163,7 @@ export const pageSEOConfigs: Record<string, Partial<PageSEOConfig>> = {
     type: 'website'
   },
   'search-stolen-vehicle': {
-    title: 'Search Stolen Vehicle - Free VIN Database Lookup',
+    title: 'Search Stolen Vehicle - VIN Database Lookup',
     description: 'Search stolen vehicle databases by VIN number. Check cars, trucks, motorcycles against national theft registries instantly.',
     keywords: 'search stolen vehicle, stolen vehicle search, vehicle theft search, VIN stolen search, find stolen cars',
     type: 'website'
@@ -242,7 +242,7 @@ export const pageSEOConfigs: Record<string, Partial<PageSEOConfig>> = {
   },
   'free-stolen-check': {
     title: 'Free Stolen Check - IMEI, VIN & Serial Verification',
-    description: 'Free stolen item checks. Verify phones, cars, electronics instantly. No credit card required. 1 free search for new users.',
+    description: 'stolen item checks. Verify phones, cars, electronics instantly. A single search costs $4.99.',
     keywords: 'free stolen check, free IMEI check, free VIN check, free verification, no cost stolen check',
     type: 'website'
   },
@@ -278,7 +278,7 @@ export const pageSEOConfigs: Record<string, Partial<PageSEOConfig>> = {
   },
   'stolen-check-free': {
     title: 'Stolen Check Free - No Credit Card Required',
-    description: 'Free stolen checks for all items. 1 free check when you sign up, no credit card needed. Verify items instantly.',
+    description: 'Free stolen checks for all items. A single check costs $4.99. Verify items instantly.',
     keywords: 'stolen check free, free theft check, no cost verification, free stolen lookup',
     type: 'website'
   },

@@ -9,7 +9,7 @@ const FreeTools = () => {
   return (
     <>
       <PageSEO
-        title="Free IMEI Validator & VIN Checker Tools | SafeOrStolen"
+        title="IMEI Validator & VIN Checker Tools | SafeOrStolen"
         description="Free tools to validate IMEI numbers and VIN formats. Check if your IMEI is valid before buying a phone. Part of SafeOrStolen's stolen item verification suite."
         keywords="free IMEI validator, IMEI checker free, validate IMEI number, VIN format checker, free phone checker, IMEI luhn check, is IMEI valid"
         canonical="/free-tools"
@@ -30,7 +30,7 @@ const FreeTools = () => {
 
       <noscript>
         <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-          <p><strong>Free IMEI Validator & VIN Checker Tools</strong></p>
+          <p><strong>IMEI Validator & VIN Checker Tools</strong></p>
           <p>Use our free tools to validate IMEI numbers and check VIN formats.</p>
           
           <h2>Free IMEI Validator</h2>
@@ -45,7 +45,7 @@ const FreeTools = () => {
           </ul>
           
           <h2>Need Full Stolen Check?</h2>
-          <p>A full SafeOrStolen check searches theft reports, with a paid blacklist check for phones. Your first check is free when you sign up.</p>
+          <p>A full SafeOrStolen check searches theft reports, with a paid blacklist check for phones. A single check costs $4.99.</p>
         </div>
       </noscript>
       <div className="min-h-screen bg-background pt-20">
@@ -104,7 +104,7 @@ const FreeTools = () => {
                   <div className="flex flex-wrap justify-center gap-4">
                     <Button asChild size="lg">
                       <Link to="/verify">
-                        Full Verification - 1 Free Check
+                        Full Verification - 1 Check an item
                       </Link>
                     </Button>
                     <Button asChild variant="outline" size="lg">

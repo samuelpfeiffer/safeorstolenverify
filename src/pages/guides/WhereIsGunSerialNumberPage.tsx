@@ -67,7 +67,7 @@ const FAQS = [
   {
     question: "Can I check if a gun is stolen by serial number?",
     answer:
-      "Yes. Enter the serial number from the frame or receiver on SafeOrStolen. It checks police reports of stolen and lost guns plus SafeOrStolen's own theft reports in a few seconds, and your first check is free.",
+      "Yes. Enter the serial number from the frame or receiver on SafeOrStolen. It checks police reports of stolen and lost guns plus SafeOrStolen's own theft reports in a few seconds. A single check costs $4.99.",
   },
 ];
 
@@ -211,7 +211,7 @@ export default function WhereIsGunSerialNumberPage() {
               <Link to="/firearms-check" className="text-primary underline">
                 SafeOrStolen's gun serial number lookup
               </Link>
-              . The first check is free.
+              . A single check costs $4.99.
             </>,
             "At the meetup, read the serial on the frame or receiver yourself and make sure it matches.",
             "For the strongest check, buy through a licensed dealer (FFL), or ask local police to run the serial.",
@@ -237,7 +237,7 @@ export default function WhereIsGunSerialNumberPage() {
       faqs={FAQS}
       checkPath="/firearms-check"
       checkLabel="Check a gun serial number"
-      checkBlurb="SafeOrStolen checks the serial number against police reports of stolen and lost guns and its own theft reports in a few seconds. Your first check is free."
+      checkBlurb="SafeOrStolen checks the serial number against police reports of stolen and lost guns and its own theft reports in a few seconds. A single check costs $4.99."
       related={[
         { to: "/firearms-check", label: "Free gun serial number lookup" },
         {

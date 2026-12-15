@@ -23,7 +23,7 @@ const SITE_CONFIG = {
  'ESN checker',
  'blacklist check',
  'device authenticity check',
- 'free IMEI check',
+ 'IMEI check',
  'check if IMEI is stolen',
  'phone blacklist check',
  'serial number check',
@@ -233,37 +233,37 @@ const PAGE_METADATA: Record<string, PageMetadata> = {
  },
 
  'check-phone': {
- title: `Free IMEI Checker - Phone Blacklist Check | Stolen Phone Search`,
- description: 'Free IMEI check for stolen phones. Verify phone blacklist status, ESN checker, device authenticity check. Better than Swappa IMEI Check - instant phone stolen status.',
+ title: `IMEI Checker - Phone Blacklist Check | Stolen Phone Search`,
+ description: 'IMEI check for stolen phones. Verify phone blacklist status, ESN checker, device authenticity check. Better than Swappa IMEI Check - instant phone stolen status.',
  keywords: 'free IMEI check, IMEI checker, phone blacklist check, check if IMEI is stolen, phone stolen status, stolen phone search, ESN checker, device authenticity check',
- ogTitle: 'Free IMEI Checker - Verify Phone Blacklist & Stolen Status',
+ ogTitle: 'IMEI Checker - Verify Phone Blacklist & Stolen Status',
  ogDescription: 'Instant IMEI verification. Check phone blacklist, stolen status & device authenticity. Free alternative to premium IMEI checkers.',
  robotsDirectives: 'index, follow'
  },
 
  'check-car': {
  title: `VIN Check - Free Vehicle Stolen Property Check | Check for Stolen Vehicles`,
- description: 'Free VIN check for stolen vehicles. Search stolen database for cars, trucks, motorcycles. Track lost property & verify secondhand vehicles before buying.',
+ description: 'VIN check for stolen vehicles. Search stolen database for cars, trucks, motorcycles. Track lost property & verify secondhand vehicles before buying.',
  keywords: 'VIN check, check for stolen vehicles, VIN lookup, stolen vehicle lookup, track lost property, secondhand vehicle verification, free VIN checker',
- ogTitle: 'Free VIN Check - Verify Vehicle History & Stolen Status',
+ ogTitle: 'VIN Check - Verify Vehicle History & Stolen Status',
  ogDescription: 'Instant VIN verification for stolen vehicles. Free vehicle history check & stolen property database search.',
  robotsDirectives: 'index, follow'
  },
 
  'check-electronics': {
  title: `Serial Number Check - Free Electronics Stolen Item Lookup | Check for Stolen Electronics`,
- description: 'Free serial number check for stolen electronics. Verify laptops, tablets, gaming devices. Check for stolen electronics in secondhand goods database before buying.',
+ description: 'serial number check for stolen electronics. Verify laptops, tablets, gaming devices. Check for stolen electronics in secondhand goods database before buying.',
  keywords: 'serial number check, check for stolen electronics, serial number lookup, stolen electronics check, secondhand goods database, device authenticity check',
- ogTitle: 'Free Serial Number Check - Electronics Stolen Item Verification',
+ ogTitle: 'Serial Number Check - Electronics Stolen Item Verification',
  ogDescription: 'Instant serial number verification for electronics. Check stolen item database for laptops, tablets & gaming devices.',
  robotsDirectives: 'index, follow'
  },
 
  'stolen-item-checker': {
  title: `Stolen Item Checker - Free Online Stolen Items Search | Report Stolen Items`,
- description: 'Free stolen item checker & online stolen items search. Report stolen items, find stolen property, search stolen database. Best stolen item checker alternative.',
+ description: 'stolen item checker & online stolen items search. Report stolen items, find stolen property, search stolen database. Best stolen item checker alternative.',
  keywords: 'stolen item checker, online stolen items search, report stolen items, find stolen property, search stolen database, stolen item lookup, stolen item check',
- ogTitle: 'Free Stolen Item Checker - Search Database & Report Items',
+ ogTitle: 'Stolen Item Checker - Search Database & Report Items',
  ogDescription: 'Comprehensive stolen item checker. Search stolen database, report items & find stolen property online.',
  robotsDirectives: 'index, follow'
  },
@@ -279,7 +279,7 @@ const PAGE_METADATA: Record<string, PageMetadata> = {
 
  'imei-blacklist-guide': {
  title: `IMEI Blacklists Explained | Free Phone Blacklist Check Guide`,
- description: 'Complete guide to IMEI blacklists: what they are, how to check IMEI block status, and what to do if your phone is blacklisted. Free IMEI blacklist checker.',
+ description: 'Complete guide to IMEI blacklists: what they are, how to check IMEI block status, and what to do if your phone is blacklisted. IMEI blacklist checker.',
  keywords: 'IMEI blacklist check, IMEI block status, phone blacklist check, what is IMEI blacklist, check if phone blocked, carrier blacklist lookup',
  ogTitle: 'IMEI Blacklists Explained - Complete Phone Blacklist Guide',
  ogDescription: 'Learn about IMEI blacklists, check phone block status, and understand carrier blacklist databases.',

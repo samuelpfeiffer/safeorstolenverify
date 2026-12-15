@@ -190,7 +190,7 @@ export default function WhereIsDewaltSerialNumberPage() {
               >
                 SafeOrStolen's power tool check
               </Link>
-              . The first check is free.
+              . A single check costs $4.99.
             </>,
             "At the meetup, read the serial on each tool yourself and make sure it matches the photo.",
             "A label that's scratched, peeled or painted over is a reason to slow down.",
@@ -216,7 +216,7 @@ export default function WhereIsDewaltSerialNumberPage() {
       faqs={FAQS}
       checkPath="/how-to-check-if-tools-stolen"
       checkLabel="Check a DeWalt serial number"
-      checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for any tool brand, and your first check is free."
+      checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for any tool brand. A single check costs $4.99."
       related={[
         {
           to: "/how-to-check-if-tools-stolen",

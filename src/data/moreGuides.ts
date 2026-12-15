@@ -1028,7 +1028,7 @@ export const BUYING_STOLEN_LEGAL_GUIDE: DefinitiveGuideProps = {
   safeOrStolenText:
     "A SafeOrStolen check is one due-diligence step. A clean result and a Proof of Clean Purchase record show you checked the item's identifier; they are not a legal defense, title, or guarantee of ownership.",
   toolHref: "/verify",
-  toolLabel: "Check an item for free",
+  toolLabel: "Check an item",
   faqs: [
     {
       question: "Can I get in trouble for buying something stolen without knowing?",

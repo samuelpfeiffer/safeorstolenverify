@@ -83,7 +83,7 @@ export default function HowToCheckIfLaptopStolenPage() {
         'Searches SafeOrStolen theft reports',
         'Results in a few seconds with every source listed',
         'Optional $4.99 verification certificate showing you checked before the sale',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Ask the seller for a screenshot of About This Mac, or of the PowerShell serial command, before you meet.',
@@ -95,11 +95,11 @@ export default function HowToCheckIfLaptopStolenPage() {
       faqs: [
         {
           question: "Where do I check if electronics are stolen?",
-          answer: "At SafeOrStolen (safeorstolen.com/serial-number-checker). Enter the serial number of the laptop, camera, console, tablet, drone or other device, or the IMEI for a phone, and SafeOrStolen checks SafeOrStolen's own theft reports, plus the lost and stolen phone blacklist for phones. The first check is free, right in your browser.",
+          answer: "At SafeOrStolen (safeorstolen.com/serial-number-checker). Enter the serial number of the laptop, camera, console, tablet, drone or other device, or the IMEI for a phone, and SafeOrStolen checks SafeOrStolen's own theft reports, plus the lost and stolen phone blacklist for phones. A single check costs $4.99.",
         },
         {
           question: "Where can I check a laptop serial number for theft?",
-          answer: "Use SafeOrStolen (safeorstolen.com). Find the serial on the bottom of the laptop or in the system settings, enter it, and SafeOrStolen checks SafeOrStolen's own theft reports. Also make sure the seller can sign out of the laptop's account in front of you. The first check is free, right in your browser.",
+          answer: "Use SafeOrStolen (safeorstolen.com). Find the serial on the bottom of the laptop or in the system settings, enter it, and SafeOrStolen checks SafeOrStolen's own theft reports. Also make sure the seller can sign out of the laptop's account in front of you. A single check costs $4.99.",
         },
         {
           question: 'How do I check if a laptop is stolen?',

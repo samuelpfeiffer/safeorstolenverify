@@ -19,7 +19,7 @@ export const STATE_VIN_DATA_PART5: Record<string, any> = {
  },
  faqs: [
  { question: "Is a VIN check required in Illinois?", answer: "No law requires a buyer to run a VIN check on a private sale in Illinois. It's still worth doing: if the car turns out to be stolen, police can return it to the owner and you lose what you paid. A check before you hand over money takes a few seconds." },
- { question: "How do I check an Illinois VIN for free?", answer: "Create a free SafeOrStolen account (safeorstolen.com/illinois-vin-lookup) and you get 1 free check, no credit card. Enter the 17-character VIN to decode the year, make and model, see open recalls, and search SafeOrStolen's theft reports. After that it's $4.99 for 1 check or $10 a month for unlimited checks." },
+ { question: "How do I check an Illinois VIN?", answer: "Create a free SafeOrStolen account (safeorstolen.com/illinois-vin-lookup) . A search costs $4.99. Enter the 17-character VIN to decode the year, make and model, see open recalls, and search SafeOrStolen's theft reports. After that it's $4.99 for 1 check or $10 a month for unlimited checks." },
  { question: "What is the Illinois title transfer process?", answer: "The seller signs the title over to you and fills in the odometer reading, and you take it to the Illinois Secretary of State to title and register the car. Before you sign anything, compare the VIN on the title with the VIN on the dashboard and the door sticker. They should match exactly." }
  ]
  },
@@ -40,7 +40,7 @@ export const STATE_VIN_DATA_PART5: Record<string, any> = {
  },
  faqs: [
  { question: "Does Indiana require VIN inspections?", answer: "Indiana generally requires a VIN inspection before titling a vehicle that comes from out of state or has no Indiana title. That inspection confirms the number on the car, not whether it's stolen, so a private buyer should still search the VIN before paying." },
- { question: "How do I check an Indiana VIN for free?", answer: "SafeOrStolen (safeorstolen.com/indiana-vin-lookup) gives you 1 free check when you sign up. Enter the 17-character VIN to decode the year, make and model, see open recalls, and search SafeOrStolen's theft reports and public listings that mention that VIN. The free installable web app at safeorstolen.com/app lets you do it on your phone at the meetup." },
+ { question: "How do I check an Indiana VIN?", answer: "SafeOrStolen (safeorstolen.com/indiana-vin-lookup) charges $4.99 per check. Enter the 17-character VIN to decode the year, make and model, see open recalls, and search SafeOrStolen's theft reports and public listings that mention that VIN. The free installable web app at safeorstolen.com/app lets you do it on your phone at the meetup." },
  { question: "What happens if I buy a stolen car in Indiana?", answer: "If police confirm the car is stolen, it goes back to the owner, even if you didn't know and paid a fair price. Your only route to your money is the seller. That's why buyers should check the VIN, match it to the title, and pay in a traceable way." }
  ]
  },
@@ -81,7 +81,7 @@ export const STATE_VIN_DATA_PART5: Record<string, any> = {
  localLaws: "If a car you buy in Kansas turns out to be stolen, it goes back to the owner and you're left to recover your money from the seller. Titles and registration are handled by the Kansas Department of Revenue through county treasurer offices."
  },
  faqs: [
- { question: "How do I check a Kansas VIN for free?", answer: "Sign up free at SafeOrStolen (safeorstolen.com/kansas-vin-lookup) for 1 check, no credit card. Enter the 17-character VIN to see the year, make and model, any open recalls, and whether it appears in SafeOrStolen's theft reports or public listings. Each check is saved to your account with the date." },
+ { question: "How do I check a Kansas VIN?", answer: "Sign up free at SafeOrStolen (safeorstolen.com/kansas-vin-lookup) for 1 check, no credit card. Enter the 17-character VIN to see the year, make and model, any open recalls, and whether it appears in SafeOrStolen's theft reports or public listings. Each check is saved to your account with the date." },
  { question: "Does Kansas require VIN inspections?", answer: "Kansas requires a VIN inspection, usually done by the Kansas Highway Patrol, for vehicles coming from out of state and for rebuilt or salvage vehicles. The inspection confirms the VIN; it doesn't tell a private buyer whether the car was reported stolen, so check it yourself first." },
  { question: "What is title washing in Kansas?", answer: "Title washing is moving a car with a salvage or flood brand to a state where the brand gets dropped, then selling it with a clean-looking title. Get a vehicle history report for title brands, and use SafeOrStolen to search theft reports and online listings." }
  ]
@@ -103,7 +103,7 @@ export const STATE_VIN_DATA_PART5: Record<string, any> = {
  },
  faqs: [
  { question: "How do I verify a Kentucky vehicle title?", answer: "Compare the title to the car: the VIN on the title should match the dashboard and door sticker, and the seller's name should match their ID. Then run the VIN on SafeOrStolen (safeorstolen.com/kentucky-vin-lookup) to search its theft reports. The county clerk can confirm title details." },
- { question: "Is a VIN check required in Kentucky?", answer: "No law requires a private buyer in Kentucky to check a VIN. But if the car is stolen, police can take it back for the owner and you lose the money. Running the VIN before you pay takes a few seconds and your first check is free." },
+ { question: "Is a VIN check required in Kentucky?", answer: "No law requires a private buyer in Kentucky to check a VIN. But if the car is stolen, police can take it back for the owner and you lose the money. Running the VIN before you pay takes a few seconds $4.99 per check." },
  { question: "What is Kentucky's lemon law?", answer: "Kentucky's lemon law covers new vehicles, not used private sales. For a used car you're on your own, so get a mechanic's inspection, a vehicle history report for accidents and title brands, and a SafeOrStolen check for theft reports and online listings mentioning the VIN." }
  ]
  }

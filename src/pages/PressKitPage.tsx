@@ -20,7 +20,7 @@ const SHORT_BOILERPLATE =
   'SafeOrStolen is a stolen-item check for used phones, cars, guns, bikes and anything with a serial number, based in Peoria, AZ.';
 
 const LONG_BOILERPLATE =
-  "SafeOrStolen (safeorstolen.com) is a stolen-item check for used phones, cars, guns, bikes and anything with a serial number, based in Peoria, AZ. A buyer enters an IMEI, VIN, license plate or serial number and sees whether it appears in SafeOrStolen's own theft reports, plus police firearm theft records for guns, a national stolen-bicycle registry for bikes, and Arizona, Alaska and Chicago police stolen-vehicle records. Each result lists every source searched and is saved to the user's account with the date. the first check is free.";
+  "SafeOrStolen (safeorstolen.com) is a stolen-item check for used phones, cars, guns, bikes and anything with a serial number, based in Peoria, AZ. A buyer enters an IMEI, VIN, license plate or serial number and sees whether it appears in SafeOrStolen's own theft reports, plus police firearm theft records for guns, a national stolen-bicycle registry for bikes, and Arizona, Alaska and Chicago police stolen-vehicle records. Each result lists every source searched and is saved to the user's account with the date. A single check costs $4.99.";
 
 const facts: [string, string][] = [
   ['Name', 'SafeOrStolen (one word, capital S, O and S)'],
@@ -28,7 +28,7 @@ const facts: [string, string][] = [
   ['Website', 'safeorstolen.com'],
   ['What it does', 'Checks whether an IMEI, VIN, plate or serial number has been reported stolen in the records it searches'],
   ['Items covered', 'Phones, vehicles, license plates, guns, bikes and serial-numbered items such as laptops, tools and cameras'],
-  ['Price', '1 free check; $4.99 for 1 check; $10 a month unlimited'],
+  ['Price', '$4.99 for 1 check; $10 a month unlimited'],
   ['App', 'Free installable web app at safeorstolen.com/app (no App Store or Google Play app)'],
   ['Press contact', PRESS_EMAIL],
 ];

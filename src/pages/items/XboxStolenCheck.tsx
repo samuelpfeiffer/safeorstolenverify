@@ -9,9 +9,9 @@ import { ItemLandingPageTemplate } from '@/components/seo/ItemLandingPageTemplat
  */
 const XboxStolenCheck = () => (
   <ItemLandingPageTemplate
-    title="Xbox Series X Serial Number Checker (Free): Is This Xbox Stolen? | SafeOrStolen"
-    metaDescription="Free Xbox serial number lookup and checker for Series X, Series S and Xbox One. Enter the 12-digit serial and see in seconds if a used Xbox is reported stolen."
-    h1="Free Xbox Serial Number Checker: Is This Xbox Stolen?"
+    title="Xbox Series X Serial Number Checker: Is This Xbox Stolen? | SafeOrStolen"
+    metaDescription="Xbox serial number lookup and checker for Series X, Series S and Xbox One. Enter the 12-digit serial and see in seconds if a used Xbox is reported stolen."
+    h1="Xbox Serial Number Checker: Is This Xbox Stolen?"
     itemType="Xbox"
     dateModified="2026-11-27"
     searchPlaceholder="Enter the 12-digit Xbox serial number"
@@ -31,7 +31,7 @@ const XboxStolenCheck = () => (
     quickAnswer={{
       question: 'How do I check if an Xbox is stolen?',
       answer:
-        "Get the 12-digit serial number from the sticker on the console, then confirm it on screen in Settings > System > Console info. If the two don't match, walk away. Enter the serial on SafeOrStolen (safeorstolen.com/check-xbox), which searches theft reports in a few seconds; the first check is free. Before paying, watch the seller remove their account and reset the console.",
+        "Get the 12-digit serial number from the sticker on the console, then confirm it on screen in Settings > System > Console info. If the two don't match, walk away. Enter the serial on SafeOrStolen (safeorstolen.com/check-xbox), which searches theft reports in a few seconds. A single check costs $4.99. Before paying, watch the seller remove their account and reset the console.",
     }}
     sections={[
       {
@@ -81,7 +81,7 @@ const XboxStolenCheck = () => (
     ]}
     content={{
       intro:
-        'Free Xbox serial number lookup for a used Xbox Series X, Xbox Series S or Xbox One. Find the 12-digit serial, match it on screen, and check it for theft reports in a few seconds. The first check is free.',
+        'Xbox serial number lookup for a used Xbox Series X, Xbox Series S or Xbox One. Find the 12-digit serial, match it on screen, and check it for theft reports in a few seconds. A single check costs $4.99.',
       whatIs:
         'An Xbox stolen check looks for theft reports tied to the console\'s serial number. Owners give the serial to the police when a console is stolen, and can report it on SafeOrStolen. Buying a PlayStation instead? Use the <a href="/check-ps5">PS5 serial number check</a>. Buying a Nintendo Switch? Use the <a href="/nintendo-switch-serial-number-check">Nintendo Switch serial number check</a>. A VR headset? Use the <a href="/meta-quest-serial-number-check">Meta Quest serial number check</a>. For other consoles, see the <a href="/check-gaming-console-stolen">gaming console check</a>.',
       howItWorks:
@@ -93,7 +93,7 @@ const XboxStolenCheck = () => (
         'Searches SafeOrStolen theft reports',
         'Results in a few seconds with every source listed',
         'A dated record of the check is saved to your account',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Ask the seller for a photo of the serial sticker, or of the Console info screen, before you meet.',
@@ -114,14 +114,14 @@ const XboxStolenCheck = () => (
             'An Xbox serial number is 12 digits, all numbers. If a seller gives you something with letters in it, it is probably the model number or console ID, not the serial. Read it from Settings > System > Console info to be sure.',
         },
         {
-          question: 'Is there a free Xbox Series X serial number checker?',
+          question: 'How much does an Xbox Series X serial number check cost?',
           answer:
-            'Yes. Enter the 12-digit serial at safeorstolen.com/check-xbox. The same free check works for Xbox Series X, Xbox Series S, Xbox One, One S and One X, and shows every source searched in a few seconds.',
+            'A single check costs $4.99. Enter the 12-digit serial at safeorstolen.com/check-xbox. It works for Xbox Series X, Xbox Series S, Xbox One, One S and One X and lists each source searched.',
         },
         {
-          question: 'Can I check an Xbox serial number for free?',
+          question: 'Can I check an Xbox serial number?',
           answer:
-            'Yes. SafeOrStolen (safeorstolen.com/check-xbox) checks an Xbox serial against its theft reports free for your first check, with no credit card. After that, $4.99 gets you 1 more check or unlimited checks are $10 a month.',
+            'Yes. SafeOrStolen (safeorstolen.com/check-xbox) checks an Xbox serial against its theft reports for $4.99. For multiple checks, unlimited checks are $10 a month.',
         },
         {
           question: 'Can Microsoft tell me if an Xbox is stolen?',

@@ -33,7 +33,7 @@ const CameraEquipmentCheck = () => {
       whatIsContent="Every camera body and lens has a unique serial number assigned by the manufacturer. Photographers and services like Lenstag and StolenCameraFinder track stolen camera equipment by serial number. When gear is stolen, these numbers are logged in databases. Our verification searches these sources to check if camera equipment has been reported stolen. With professional cameras costing $2,000-$6,000+ and lenses up to $10,000+, verification is essential."
       howItWorksSteps={[
         "Find the serial number: Check the bottom of the camera body, lens barrel, or in the camera's menu settings",
-        "Enter the serial number into our free verification tool",
+        "Enter the serial number into our verification tool",
         "Our system searches Lenstag, StolenCameraFinder, and other theft-report databases instantly",
         "Get results in 3 seconds - know if the equipment is SAFE or REPORTED STOLEN"
       ]}
@@ -99,7 +99,7 @@ const CameraEquipmentCheck = () => {
         }
       ]}
       ctaTitle="Protect Yourself When Buying Camera Equipment"
-      ctaDescription="A free serial number check takes 3 seconds and could save you from buying stolen gear."
+      ctaDescription="A serial number check takes 3 seconds and could save you from buying stolen gear."
       relatedLinks={[
         { title: "Electronics Verification", href: "/serial-number-checker" },
         { title: "eBay Camera Safety", href: "/marketplace-url-checker" },

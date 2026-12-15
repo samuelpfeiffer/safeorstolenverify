@@ -77,9 +77,9 @@ export const PHONE_GUIDE: DefinitiveGuideProps = {
         "Phone carriers share a lost and stolen phone blacklist, but there is no free public search of it. You can ask the original carrier about a specific IMEI, or use SafeOrStolen’s paid blacklist check, which searches it for you and lists the result next to SafeOrStolen theft reports.",
     },
     {
-      question: "Can I check an IMEI for free?",
+      question: "Can I check an IMEI?",
       answer:
-        "Yes. A free SafeOrStolen account comes with 1 free check, no credit card. An IMEI check shows the make and model and searches SafeOrStolen theft reports. The lost and stolen blacklist check is paid; monthly members ($10 a month) get up to 20 of them a month.",
+        "Yes. A SafeOrStolen account is free. Searches cost $4.99 each. An IMEI check shows the make and model and searches SafeOrStolen theft reports. The lost and stolen blacklist check is paid; monthly members ($10 a month) get up to 20 of them a month.",
     },
     {
       question: "What else should I check after a clean IMEI result?",
@@ -211,7 +211,7 @@ export const FIREARM_GUIDE: DefinitiveGuideProps = {
     },
     {
       name: "Run a SafeOrStolen firearm check",
-      cost: "1 free check when you sign up",
+      cost: "A single check costs $4.99",
       description:
         "SafeOrStolen searches police firearm theft and loss reports from 33 states and Washington, DC (more than 220,000 reports, filed 1973–2017), live Ohio law-enforcement stolen-gun records, theft reports filed on SafeOrStolen.",
       tellsYou:
@@ -320,7 +320,7 @@ export const TV_GUIDE: DefinitiveGuideProps = {
   methods: [
     {
       name: "Run a SafeOrStolen serial check",
-      cost: "1 free check when you sign up",
+      cost: "A single check costs $4.99",
       description:
         "SafeOrStolen searches theft reports filed by owners on SafeOrStolen for the serial number.",
       tellsYou:
@@ -479,7 +479,7 @@ export const BIKE_GUIDE: DefinitiveGuideProps = {
 export const LAPTOP_GUIDE: DefinitiveGuideProps = {
   slug: "/how-to-check-if-laptop-stolen",
   title: "How to Check if a Laptop or Electronics Item Is Stolen",
-  metaTitle: "How to Check if a Laptop Is Stolen (Free Serial Number Check)",
+  metaTitle: "How to Check if a Laptop Is Stolen (Serial Number Check)",
   description:
     "How to check if a laptop is stolen: search its serial number free, match it to the device, clear account and company locks, and check the seller's records before you pay.",
   keywords:
@@ -572,7 +572,7 @@ export const LAPTOP_GUIDE: DefinitiveGuideProps = {
 export const TOOLS_GUIDE: DefinitiveGuideProps = {
   slug: "/how-to-check-if-tools-stolen",
   title: "How to Check if Power Tools Are Stolen",
-  metaTitle: "How to Check if a Tool Is Stolen — Free Serial Number Lookup",
+  metaTitle: "How to Check if a Tool Is Stolen — Serial Number Lookup",
   description:
     "How to check if a power tool is stolen: look up the serial number free, compare it with the receipt, spot removed labels and owner markings, and know when to walk away.",
   keywords:

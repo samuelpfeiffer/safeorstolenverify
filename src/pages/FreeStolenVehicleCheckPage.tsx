@@ -40,7 +40,7 @@ const FreeStolenVehicleCheckPage = () => {
  const faqs = [
  {
  question: "Is there a free way to see if a car is stolen by VIN?",
- answer: "Yes. SafeOrStolen offers 1 free VIN check. Enter any 17-character VIN to search SafeOrStolen's own theft reports, decode the year, make and model, and see open safety recalls. Every VIN and plate, from any state, is also searched against Arizona, Alaska and Chicago police stolen-vehicle records. Results come back in a few seconds."
+ answer: "Yes. SafeOrStolen offers 1 VIN check. Enter any 17-character VIN to search SafeOrStolen's own theft reports, decode the year, make and model, and see open safety recalls. Every VIN and plate, from any state, is also searched against Arizona, Alaska and Chicago police stolen-vehicle records. Results come back in a few seconds."
  },
  {
  question: "Can I check a stolen vehicle by license plate only?",
@@ -64,7 +64,7 @@ const FreeStolenVehicleCheckPage = () => {
  {
  "@context": "https://schema.org",
  "@type": "Service",
- "name": "Free Stolen Vehicle Check",
+ "name": "Stolen Vehicle Check",
  "url": "https://safeorstolen.com/free-stolen-vehicle-check",
  "provider": {
  "@type": "Organization",
@@ -72,12 +72,12 @@ const FreeStolenVehicleCheckPage = () => {
  },
  "serviceType": "Vehicle Theft Verification",
  "areaServed": "US",
- "description": "Free VIN and license plate check to verify if a vehicle is reported stolen before buying."
+ "description": "VIN and license plate check to verify if a vehicle is reported stolen before buying."
  },
  {
  "@context": "https://schema.org",
  "@type": "HowTo",
- "name": "How to See If a Car Is Stolen (Free)",
+ "name": "How to See If a Car Is Stolen ",
  "description": "Step-by-step guide to verify a vehicle isn't stolen before purchase.",
  "step": [
  {
@@ -117,8 +117,8 @@ const FreeStolenVehicleCheckPage = () => {
  return (
  <>
  <SEOHead
- title="Free Stolen Vehicle & VIN Check | SafeOrStolen"
- description="Run a free stolen vehicle check before you buy. Enter a VIN or plate to see theft and risk signals so you avoid buying a stolen or problematic car, truck or motorcycle."
+ title="Stolen Vehicle & VIN Check | SafeOrStolen"
+ description="Run a stolen vehicle check before you buy. Enter a VIN or plate to see theft and risk signals so you avoid buying a stolen or problematic car, truck or motorcycle."
  canonical="/vin-checker"
  keywords="free stolen vehicle check, VIN check stolen car, is my car stolen, free VIN lookup, stolen car reports, check if car is stolen free, public theft reports free check"
  schemaJson={schema}
@@ -133,7 +133,7 @@ const FreeStolenVehicleCheckPage = () => {
  </div>
  
  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-destructive to-primary bg-clip-text text-transparent">
- Free Stolen Vehicle Check by VIN or License Plate
+ Stolen Vehicle Check by VIN or License Plate
  </h1>
  
  <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
@@ -158,11 +158,11 @@ const FreeStolenVehicleCheckPage = () => {
  onClick={handleSearch}
  >
  <Search className="mr-2 h-4 w-4" />
- Free Check
+ Check an item
  </Button>
  </div>
  <p className="text-sm text-muted-foreground">
- 1 free search • our stolen item reports + police stolen-vehicle records • Results in a few seconds
+ $4.99 per check · our stolen item reports + police stolen-vehicle records • Results in a few seconds
  </p>
  {isLoading && <p className="text-sm text-muted-foreground">Checking the records now.</p>}
  {result && <div className="text-left"><ParallelVerificationDisplay result={result} /></div>}
@@ -190,7 +190,7 @@ const FreeStolenVehicleCheckPage = () => {
  {/* How to Check Section */}
  <section className="py-16 px-4 bg-card/50">
  <div className="max-w-4xl mx-auto">
- <h2 className="text-3xl font-bold mb-8 text-center">How to See If a Car Is Stolen (Free)</h2>
+ <h2 className="text-3xl font-bold mb-8 text-center">How to See If a Car Is Stolen </h2>
  
  <div className="space-y-8">
  <div className="flex gap-6 items-start">
@@ -317,7 +317,7 @@ const FreeStolenVehicleCheckPage = () => {
  <div className="p-6 bg-primary/5 rounded-lg border-l-4 border-primary">
  <h3 className="text-lg font-semibold mb-2">Our Recommendation</h3>
  <p className="text-muted-foreground">
- <strong>Start with a free stolen vehicle check</strong> to screen for theft reports. If the vehicle passes, consider a paid history report for detailed condition information. Don't skip the theft check—it's the foundation of safe vehicle buying.
+ <strong>Start with a stolen vehicle check</strong> to screen for theft reports. If the vehicle passes, consider a paid history report for detailed condition information. Don't skip the theft check—it's the foundation of safe vehicle buying.
  </p>
  </div>
  </div>
@@ -425,12 +425,12 @@ const FreeStolenVehicleCheckPage = () => {
  <div className="max-w-4xl mx-auto text-center">
  <h2 className="text-3xl font-bold mb-4">Check Any Vehicle Free Before You Buy</h2>
  <p className="text-lg text-muted-foreground mb-8">
- 1 free VIN or license plate check. Search our stolen item reports and police stolen-vehicle records. Instant results.
+ 1 VIN or license plate check. Search our stolen item reports and police stolen-vehicle records. Instant results.
  </p>
  <div className="flex gap-4 justify-center flex-wrap">
  <Link to="/verify">
  <Button size="lg" className="gap-2">
- Free VIN Check <ArrowRight className="w-4 h-4" />
+ VIN Check <ArrowRight className="w-4 h-4" />
  </Button>
  </Link>
  <Link to="/vin-checker">

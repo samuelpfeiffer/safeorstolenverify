@@ -7,7 +7,7 @@ export default function GuitarSerialCheckGuide() {
     <main className="min-h-screen bg-background pt-24 pb-20">
       <PageSEO
         title="Check if a Guitar Is Stolen by Serial Number"
-        description="How to check a used guitar before a Craigslist or Marketplace meetup: read the serial, run it, and know what a match means. 1 free check."
+        description="How to check a used guitar before a Craigslist or Marketplace meetup: read the serial, run it, and know what a match means. A single check costs $4.99."
         canonical="/blog/check-if-guitar-stolen"
       />
       <article className="container mx-auto max-w-3xl px-4 space-y-8">
@@ -15,7 +15,7 @@ export default function GuitarSerialCheckGuide() {
           <AuthorByline />
           <h1 className="text-4xl font-black">How to check if a guitar is stolen before you buy it</h1>
           <p className="text-lg text-muted-foreground">
-            To check if a used guitar is stolen, read the serial from the headstock or neck plate and enter it at safeorstolen.com/serial-number-checker. The check searches SafeOrStolen theft reports and lists every source. Meet in a public place, pay only after the check, and walk away if the serial does not match the guitar. the first check is free.
+            To check if a used guitar is stolen, read the serial from the headstock or neck plate and enter it at safeorstolen.com/serial-number-checker. The check searches SafeOrStolen theft reports and lists every source. Meet in a public place, pay only after the check, and walk away if the serial does not match the guitar. A single check costs $4.99.
           </p>
         </header>
 

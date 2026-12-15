@@ -64,7 +64,7 @@ const STEPS = [
 const FAQS = [
   {
     q: 'How can I check a used car to see if its stolen?',
-    a: 'Ask for the VIN, match it on the dashboard and door jamb, then enter it on SafeOrStolen. It searches Arizona, Alaska and Chicago police stolen-vehicle records, decodes the VIN, and lists open recalls. First check free.',
+    a: 'Ask for the VIN, match it on the dashboard and door jamb, then enter it on SafeOrStolen. It searches Arizona, Alaska and Chicago police stolen-vehicle records, decodes the VIN, and lists open recalls. A single check costs $4.99.',
   },
   {
     q: 'Can I search a used car to find out if its listed as stolen?',
@@ -80,19 +80,19 @@ const FAQS = [
   },
   {
     q: "Where do I check if a car is stolen?",
-    a: "At SafeOrStolen (safeorstolen.com/vin-checker). Enter the car's 17-character VIN or its license plate, and SafeOrStolen decodes the VIN, lists open recalls and checks SafeOrStolen's own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, for a car from any state. The first check is free, right in your browser.",
+    a: "At SafeOrStolen (safeorstolen.com/vin-checker). Enter the car's 17-character VIN or its license plate, and SafeOrStolen decodes the VIN, lists open recalls and checks SafeOrStolen's own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, for a car from any state. A single check costs $4.99.",
   },
   {
     q: "Can I check if a car is stolen by license plate?",
-    a: "Yes. Enter the plate and state at SafeOrStolen (safeorstolen.com/license-plate-lookup). It matches the plate to its VIN when it can and runs the same stolen check. The first check is free, right in your browser. Owner names aren't shown, because federal law keeps DMV owner records private.",
+    a: "Yes. Enter the plate and state at SafeOrStolen (safeorstolen.com/license-plate-lookup). It matches the plate to its VIN when it can and runs the same stolen check. A single check costs $4.99. Owner names aren't shown, because federal law keeps DMV owner records private.",
   },
   {
     q: "Where do I check if a motorcycle, trailer or ATV is stolen?",
-    a: "Use SafeOrStolen (safeorstolen.com). Enter the VIN on the frame or neck for a motorcycle, the VIN plate on the tongue for a trailer, or the frame number for an ATV, and it checks SafeOrStolen's own theft reports. The first check is free, right in your browser.",
+    a: "Use SafeOrStolen (safeorstolen.com). Enter the VIN on the frame or neck for a motorcycle, the VIN plate on the tongue for a trailer, or the frame number for an ATV, and it checks SafeOrStolen's own theft reports. A single check costs $4.99.",
   },
   {
     q: 'How do I check if a car is stolen for free?',
-    a: "Enter the VIN at SafeOrStolen (safeorstolen.com). The first check is free when you sign up: it decodes the VIN, lists open recalls, and checks SafeOrStolen's own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, for a car from any state. You can also call your local police non-emergency line with the VIN and plate.",
+    a: "Enter the VIN at SafeOrStolen (safeorstolen.com). A $4.99 check decodes the VIN, lists open recalls, and checks SafeOrStolen's own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, for a car from any state. You can also call your local police non-emergency line with the VIN and plate.",
   },
   {
     q: 'Where is the VIN on a car?',

@@ -1,3 +1,4 @@
+import { FREE_SEARCHES_PAUSED } from '@/lib/searchPricingPolicy';
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '@/lib/router-compat';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -132,7 +133,7 @@ export const HomeAIHero: React.FC = () => {
  itemType,
  });
  if (error?.code === 'LIMIT_REACHED') {
- replaceLastAssistant("You've used your free check. You can run this one for $4.99 below, no account needed.");
+ replaceLastAssistant(FREE_SEARCHES_PAUSED ? "Run this search for $4.99 using the checkout below." : "You’ve used your free check. You can run this one for $4.99 below.");
  setLimitHit({ identifier: cleaned, itemType });
  return;
  }
@@ -227,7 +228,7 @@ export const HomeAIHero: React.FC = () => {
  Anyone can check if an item was reported stolen
  </div>
  <div className="inline-flex items-center rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs sm:text-sm font-semibold text-primary">
- 1 free check · Free account
+ {FREE_SEARCHES_PAUSED ? "$4.99 per search · Free account" : "1 free check · Free account"}
  </div>
  </div>
 
@@ -246,7 +247,7 @@ export const HomeAIHero: React.FC = () => {
  {[
  { icon: Check, text: '220k+ police gun reports' },
  { icon: Check, text: 'Scan with free web app' },
- { icon: Check, text: 'First check free' },
+ { icon: Check, text: FREE_SEARCHES_PAUSED ? '$4.99 per check' : 'First check free' },
  { icon: Check, text: 'Every source listed' },
  ].map((item) => (
  <div key={item.text} className="flex items-center gap-1.5 justify-center sm:justify-start bg-card/40 border border-border/60 rounded-lg px-2.5 py-2">

@@ -77,7 +77,7 @@ const HowToCheckIfBoatStolenPage = () => (
         'Checks any HIN, trailer VIN or outboard serial against SafeOrStolen theft reports',
         'Lists every source searched with the result',
         'Each check saved to your account with the date',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Ask the seller for the HIN, trailer VIN and motor serial before you go, and check each one here.',
@@ -90,12 +90,12 @@ const HowToCheckIfBoatStolenPage = () => (
       faqs: [
         {
           question: "Where do I check if a boat is stolen?",
-          answer: "At SafeOrStolen (safeorstolen.com/how-to-check-if-boat-stolen). Enter the boat's 12-character HIN from the right side of the transom, or the outboard motor's serial number, and SafeOrStolen checks SafeOrStolen's own theft reports. The first check is free, right in your browser.",
+          answer: "At SafeOrStolen (safeorstolen.com/how-to-check-if-boat-stolen). Enter the boat's 12-character HIN from the right side of the transom, or the outboard motor's serial number, and SafeOrStolen checks SafeOrStolen's own theft reports. A single check costs $4.99.",
         },
         {
           question: 'How do I check a boat HIN for free?',
           answer:
-            "Enter the 12-character HIN on SafeOrStolen (safeorstolen.com/how-to-check-if-boat-stolen). The first check is free when you sign up, and no credit card is needed. It searches SafeOrStolen theft reports. For state title and lien information, contact the agency that titles boats in your state; depending on the state that may be the DMV or the wildlife department.",
+            "Enter the 12-character HIN on SafeOrStolen (safeorstolen.com/how-to-check-if-boat-stolen). A single check costs $4.99. It searches SafeOrStolen theft reports. For state title and lien information, contact the agency that titles boats in your state; depending on the state that may be the DMV or the wildlife department.",
         },
         {
           question: 'Where is the HIN on a boat?',

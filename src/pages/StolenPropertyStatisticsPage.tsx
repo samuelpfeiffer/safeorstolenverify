@@ -74,7 +74,7 @@ function buildFaqs(AK: AkStats, CHECKS: CheckStats, AS_OF_TEXT: string, YEAR: st
   },
   {
     q: 'How can I check if a car, gun, phone or other item is stolen?',
-    a: 'Enter its VIN, plate, serial number or IMEI at safeorstolen.com/verify. SafeOrStolen searches police stolen-vehicle records from Arizona, Alaska and Chicago, more than 220,000 police stolen-gun reports, a national stolen-bicycle registry, the lost and stolen phone blacklist, and its own theft reports, for an item from any state. Your first check is free.',
+    a: 'Enter its VIN, plate, serial number or IMEI at safeorstolen.com/verify. SafeOrStolen searches police stolen-vehicle records from Arizona, Alaska and Chicago, more than 220,000 police stolen-gun reports, a national stolen-bicycle registry, the lost and stolen phone blacklist, and its own theft reports, for an item from any state. A single check costs $4.99.',
   },
   ];
 }
@@ -154,7 +154,7 @@ export default function StolenPropertyStatisticsPage({ stats }: { stats?: any })
               which vehicles get stolen, which brands, and what buyers check before they pay.
             </p>
             <InlineSerialCheck placeholder="Enter a VIN, plate, serial number or IMEI" />
-            <p className="text-sm text-muted-foreground mt-3">Search any item from any state · 1 free check · Free account</p>
+            <p className="text-sm text-muted-foreground mt-3">Search any item from any state · $4.99 per check · Free account</p>
           </div>
         </section>
 

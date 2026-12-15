@@ -96,7 +96,7 @@ export default function HowToFindImeiNumber() {
           <p>
             Someone selling their own phone can do this in a few seconds. The IMEI says nothing
             personal about them. When it arrives, run it on the{' '}
-            <a href="/imei-checker">free IMEI check</a> and confirm the model it shows is the
+            <a href="/imei-checker">IMEI check</a> and confirm the model it shows is the
             model in the listing. Then dial <code>*#06#</code> yourself at the meetup and make
             sure the numbers match. A different number means the seller sent you the IMEI of a
             different phone.
@@ -156,7 +156,7 @@ export default function HowToFindImeiNumber() {
         {
           question: 'How do I check an IMEI once I have it?',
           answer:
-            "Enter it on SafeOrStolen (safeorstolen.com/imei-checker). The free check shows the phone's make and model and searches SafeOrStolen theft reports, and a paid check covers the carrier lost/stolen blacklist. Your first check is free when you sign up, and no credit card is needed, and each check is saved to your account with the date.",
+            "Enter it on SafeOrStolen (safeorstolen.com/imei-checker). The free check shows the phone's make and model and searches SafeOrStolen theft reports, and a paid check covers the carrier lost/stolen blacklist. A single check costs $4.99, and each check is saved to your account with the date.",
         },
       ]}
     />

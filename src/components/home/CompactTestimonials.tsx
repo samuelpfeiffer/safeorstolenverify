@@ -94,7 +94,7 @@ export const CompactTestimonials = () => {
           {/* CTA */}
           <div className="text-center mt-12">
             <Button asChild>
-              <Link to="/verify">Try Free Verification</Link>
+              <Link to="/verify">Check an item</Link>
             </Button>
           </div>
         </div>

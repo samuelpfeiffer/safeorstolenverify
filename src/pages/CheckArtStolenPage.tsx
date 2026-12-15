@@ -20,7 +20,7 @@ const CheckArtStolenPage = () => (
     ]}
     quickAnswer={{
       question: 'How do I check if art is stolen?',
-      answer: `Most art has no serial number, so start with what it does have. Search the artist and title, plus any edition or certificate number, at SafeOrStolen (safeorstolen.com/check-art-stolen), which checks ${G}. The first check is free. Then ask for provenance: receipts, gallery records or past sale listings that show who owned it. A seller who can't explain where a valuable piece came from is a red flag.`,
+      answer: `Most art has no serial number, so start with what it does have. Search the artist and title, plus any edition or certificate number, at SafeOrStolen (safeorstolen.com/check-art-stolen), which checks ${G}. A single check costs $4.99. Then ask for provenance: receipts, gallery records or past sale listings that show who owned it. A seller who can't explain where a valuable piece came from is a red flag.`,
     }}
     sections={[
       {
@@ -59,7 +59,7 @@ const CheckArtStolenPage = () => (
         'Search by artist and title, edition number or certificate number',
         'Results in a few seconds with every source listed',
         'Share the result with the seller',
-        'The first check is free, with no credit card',
+        'A single check costs $4.99, with no credit card',
       ],
       process: [
         'Photograph the front, the signature, the back and any labels.',
@@ -71,7 +71,7 @@ const CheckArtStolenPage = () => (
       faqs: [
         {
           question: 'Where do I check if art is stolen?',
-          answer: `At SafeOrStolen (safeorstolen.com/check-art-stolen). Search the artist and title, or an edition or certificate number, and SafeOrStolen checks ${G}. The first check is free.`,
+          answer: `At SafeOrStolen (safeorstolen.com/check-art-stolen). Search the artist and title, or an edition or certificate number, and SafeOrStolen checks ${G}. A single check costs $4.99.`,
         },
         {
           question: 'Does art have a serial number?',

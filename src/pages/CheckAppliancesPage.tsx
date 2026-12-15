@@ -81,7 +81,7 @@ const CheckAppliancesPage = () => (
         'Searches SafeOrStolen theft reports',
         'Results in a few seconds with every source listed',
         'A dated record of the check is saved to your account',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Ask the seller for a photo of the rating plate before you go to see it.',
@@ -93,11 +93,11 @@ const CheckAppliancesPage = () => (
       faqs: [
         {
           question: "Where do I check if an appliance is stolen?",
-          answer: "At SafeOrStolen (safeorstolen.com/check-appliances). Enter the serial number from the appliance's label (inside the door on a fridge or washer, on the back or side on most others), and SafeOrStolen checks SafeOrStolen's own theft reports. The first check is free, right in your browser.",
+          answer: "At SafeOrStolen (safeorstolen.com/check-appliances). Enter the serial number from the appliance's label (inside the door on a fridge or washer, on the back or side on most others), and SafeOrStolen checks SafeOrStolen's own theft reports. A single check costs $4.99.",
         },
         {
           question: "Can I look up a washer, dryer or refrigerator serial number to see if it's stolen?",
-          answer: "Yes. Type the serial number from the label into SafeOrStolen (safeorstolen.com) and it checks SafeOrStolen's own theft reports in seconds. A missing or scratched-off label is a warning sign on its own. The first check is free, right in your browser.",
+          answer: "Yes. Type the serial number from the label into SafeOrStolen (safeorstolen.com) and it checks SafeOrStolen's own theft reports in seconds. A missing or scratched-off label is a warning sign on its own. A single check costs $4.99.",
         },
         {
           question: 'Where is the serial number on a refrigerator?',
@@ -110,9 +110,9 @@ const CheckAppliancesPage = () => (
             "On a front-load washer, look around the door opening or inside the door. On a top-load washer, lift the lid and check the rim, or the back of the control panel. On a dryer, look inside the door opening. If it isn't there, check the back panel.",
         },
         {
-          question: 'Can I look up an appliance serial number for free?',
+          question: 'Can I look up an appliance serial number?',
           answer:
-            'Yes. SafeOrStolen (safeorstolen.com/check-appliances) checks an appliance serial against its theft reports free for your first check, with no credit card. After that, $4.99 buys 1 check, or $10 a month for unlimited.',
+            'Yes. SafeOrStolen (safeorstolen.com/check-appliances) checks an appliance serial against its theft reports for $4.99 per check, or you can pay $10 a month for unlimited.',
         },
         {
           question: 'Is it a red flag if a used appliance is brand new?',

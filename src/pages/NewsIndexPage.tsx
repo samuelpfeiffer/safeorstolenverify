@@ -88,11 +88,11 @@ const NewsIndexPage = () => {
             <Card>
               <CardContent className="py-5">
                 <p className="text-sm text-muted-foreground mb-1">October 28, 2026 · Press release</p>
-                <h3 className="font-semibold text-lg mb-2">How to Check if a Gun Is Stolen: Free Gun Serial Number Lookup for Private Buyers</h3>
+                <h3 className="font-semibold text-lg mb-2">How to Check if a Gun Is Stolen: Gun Serial Number Lookup for Private Buyers</h3>
                 <p className="text-muted-foreground mb-3">
                   Police can run a gun through NCIC. Regular buyers can't. SafeOrStolen lets anyone check a gun serial
                   against more than 220,000 police theft and loss reports from 33 states and DC, plus live Ohio
-                  law-enforcement records. The first check is free.
+                  law-enforcement records. A single check costs $4.99.
                 </p>
                 <Link to="/press-release" className="text-primary hover:underline text-sm">Read the press release</Link>
               </CardContent>
@@ -147,11 +147,11 @@ const NewsIndexPage = () => {
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <h2 className="text-2xl font-bold mb-4">Check an item</h2>
             <p className="text-muted-foreground mb-6">
-              the first check is free when you sign up, and no credit card is needed. After that it's $4.99 for 1 check or
+              $4.99 per check. After that it's $4.99 for 1 check or
               $10 a month for unlimited checks.
             </p>
             <Button asChild size="lg">
-              <Link to="/verify">Start a free check</Link>
+              <Link to="/verify">Check an item</Link>
             </Button>
           </div>
         </section>

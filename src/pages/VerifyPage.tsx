@@ -270,7 +270,7 @@ const VerifyPage = () => {
  <>
  {/* SEO Components - Critical for Google indexing */}
  <PageSEO
- title="Free Stolen Item Check - IMEI VIN Serial Verification"
+ title="Stolen Item Check - IMEI VIN Serial Verification"
  description="Verify if any item is stolen in 3 seconds. Check IMEI, VIN, serial numbers against multiple sources. Protect yourself from stolen goods."
  keywords="verify stolen items, instant verification, stolen goods check, marketplace safety"
  canonical="/verify"
@@ -280,7 +280,7 @@ const VerifyPage = () => {
  {/* Minimal noscript fallback for crawlers */}
  <noscript>
  <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
- <p><strong>Free Stolen Item Verification</strong></p>
+ <p><strong>stolen-item verification</strong></p>
  <p>Check if any item is stolen using IMEI, VIN, or serial number. SafeOrStolen verifies against multiple sources with results in 3 seconds.</p>
  </div>
  </noscript>

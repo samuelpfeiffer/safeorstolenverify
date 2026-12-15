@@ -29,7 +29,7 @@ function GuidePage() {
       quickAnswer={{
         question: 'How do I check if a watch is stolen by its serial number?',
         answer:
-          "Get the serial from the watch itself (on most brands, the case back or between the lugs; on modern Rolex, the inner ring at 6 o'clock) and enter it on SafeOrStolen (safeorstolen.com/check-watch-stolen). It searches theft reports in a few seconds, and the first check is free. Then match the serial to the warranty card and box. Papers that don't match the watch are a reason to walk away.",
+          "Get the serial from the watch itself (on most brands, the case back or between the lugs; on modern Rolex, the inner ring at 6 o'clock) and enter it on SafeOrStolen (safeorstolen.com/check-watch-stolen). It searches theft reports in a few seconds. A single check costs $4.99. Then match the serial to the warranty card and box. Papers that don't match the watch are a reason to walk away.",
       }}
       sections={[
         {
@@ -66,7 +66,7 @@ function GuidePage() {
       ]}
       content={{
         intro:
-          'Check a watch serial number for free before you buy a used Rolex, Omega, Apple Watch or any other watch. Find the serial, check it for theft reports, and match it to the papers.',
+          'Check a watch serial number before you buy a used Rolex, Omega, Apple Watch or any other watch. Find the serial, check it for theft reports, and match it to the papers.',
         whatIs:
           'A stolen watch check looks for theft reports tied to the watch\'s serial number. Owners give the serial to the police and their insurer when a watch is stolen, and can report it on SafeOrStolen. For rings, diamonds and other jewelry without serial numbers, see the <a href="/check-jewelry">jewelry check guide</a>.',
         howItWorks:
@@ -78,7 +78,7 @@ function GuidePage() {
           'Searches SafeOrStolen theft reports',
           'Results in a few seconds with every source listed',
           'Optional $4.99 verification certificate showing you checked before the sale',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           'Ask the seller for photos of the serial on the watch and of the warranty card before you meet.',
@@ -91,7 +91,7 @@ function GuidePage() {
           {
             question: 'Is there a free stolen watch check by serial number?',
             answer:
-              'Yes. SafeOrStolen (safeorstolen.com/check-watch-stolen) checks a watch serial number against its theft reports free for your first check, with no credit card. After that, $4.99 gets you 1 more check or unlimited checks are $10 a month.',
+              'Yes. SafeOrStolen (safeorstolen.com/check-watch-stolen) checks a watch serial number against its theft reports for $4.99. For multiple checks, unlimited checks are $10 a month.',
           },
           {
             question: 'Where is the serial number on a Rolex?',

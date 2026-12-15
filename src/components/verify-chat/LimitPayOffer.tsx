@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { FREE_SEARCHES_PAUSED } from '@/lib/searchPricingPolicy';
 import { supabase } from '@/integrations/supabase/client';
 import { getOrCreateFingerprint } from '@/hooks/useVerifyGate';
 import { savePendingCheck } from '@/lib/pendingCheck';
@@ -52,7 +53,7 @@ export function LimitPayOffer({ identifier, itemType }: { identifier: string; it
 
   return (
     <div className="mt-3 rounded-xl border border-border bg-card p-4">
-      <p className="font-semibold">Your free check is used</p>
+      <p className="font-semibold">{FREE_SEARCHES_PAUSED ? "Choose how to pay for this search" : "Your free check is used"}</p>
       <p className="text-sm text-muted-foreground mt-1">
         Every item costs the same to check, guns included.
       </p>

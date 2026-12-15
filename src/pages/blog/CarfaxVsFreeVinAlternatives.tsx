@@ -18,7 +18,7 @@ const CarfaxVsFreeVinAlternatives = () => {
         "name": "Is there a free alternative to Carfax?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For a theft check, yes. SafeOrStolen (safeorstolen.com) gives you 1 free check when you sign up: it decodes the VIN, lists open recalls, and searches its own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records. It is not a full vehicle-history report with accidents and service records."
+          "text": "For a theft check, yes. SafeOrStolen (safeorstolen.com) offers a $4.99 check that decodes the VIN, lists open recalls, and searches its own theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records. It is not a full vehicle-history report with accidents and service records."
         }
       },
       {
@@ -34,7 +34,7 @@ const CarfaxVsFreeVinAlternatives = () => {
         "name": "How can I check if a car is stolen for free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Run the VIN through SafeOrStolen, where your first check is free. SafeOrStolen searches its own theft reports, and every VIN, from any state, is also checked against Arizona, Alaska and Chicago police stolen-vehicle records. You can also call your local police non-emergency line with the VIN."
+          "text": "Run the VIN through SafeOrStolen, where $4.99 per check. SafeOrStolen searches its own theft reports, and every VIN, from any state, is also checked against Arizona, Alaska and Chicago police stolen-vehicle records. You can also call your local police non-emergency line with the VIN."
         }
       }
     ]
@@ -66,7 +66,7 @@ const CarfaxVsFreeVinAlternatives = () => {
       name: "SafeOrStolen",
       price: "Free (1 check) / $10/mo",
       focus: "Theft Verification",
-      pros: ["1 free check", "VIN decode and open recalls", "Results in a few seconds", "Free installable web app"],
+      pros: ["A single check costs $4.99", "VIN decode and open recalls", "Results in a few seconds", "Free installable web app"],
       cons: ["No accident history", "No service records"],
       best: "Checking if a car is stolen before purchase"
     },
@@ -100,7 +100,7 @@ const CarfaxVsFreeVinAlternatives = () => {
     <>
       <PageSEO
         title="Carfax and Free VIN Alternatives: 2026 Guide | SafeOrStolen"
-        description="Carfax or a free VIN check? What each one covers, what it misses, and which to run first when you want to know whether a used car is stolen."
+        description="Carfax or a VIN check? What each one covers, what it misses, and which to run first when you want to know whether a used car is stolen."
         keywords="carfax alternative, free carfax, free vin check, carfax safeorstolen comparison, free vehicle history, vin lookup free, stolen car check free"
         canonical="/blog/carfax-vs-free-vin-alternatives"
         structuredData={[faqSchema, articleSchema]}
@@ -122,7 +122,7 @@ const CarfaxVsFreeVinAlternatives = () => {
               Carfax and Free VIN Alternatives: 2026 Guide
             </h1>
             <p className="text-xl text-muted-foreground mb-6">
-              Should you pay for Carfax or start with a free VIN check? They answer different questions. Here's what each one covers when you're worried a car might be stolen.
+              Should you pay for Carfax or start with a VIN check? They answer different questions. Here's what each one covers when you're worried a car might be stolen.
             </p>
             <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
               <span>Updated: October 2026</span>
@@ -143,7 +143,7 @@ const CarfaxVsFreeVinAlternatives = () => {
             </CardHeader>
             <CardContent>
               <p className="text-lg">
-                <strong>For theft verification:</strong> Use <Link to="/vin-checker" className="text-primary hover:underline">SafeOrStolen</Link> (1 free check) - it searches our theft reports, and Arizona law-enforcement records for Arizona VINs.
+                <strong>For theft verification:</strong> Use <Link to="/vin-checker" className="text-primary hover:underline">SafeOrStolen</Link> ($4.99 per check) - it searches our theft reports, and Arizona law-enforcement records for Arizona VINs.
               </p>
               <p className="text-lg mt-2">
                 <strong>For accident and service history:</strong> Buy a Carfax or AutoCheck report on the car you're serious about.
@@ -238,7 +238,7 @@ const CarfaxVsFreeVinAlternatives = () => {
             <p>Here's the order that makes sense when buying a used car:</p>
             <ol>
               <li>
-                <strong>First: a theft check with SafeOrStolen</strong> - See whether the VIN matches a theft report or public web result. Takes a few seconds, and your first check is free.
+                <strong>First: a theft check with SafeOrStolen</strong> - See whether the VIN matches a theft report or public web result. Takes a few seconds. A single check costs $4.99.
               </li>
               <li>
                 <strong>If clean: a history report</strong> - Once the theft check is clean, buy a history report for accident, service and ownership records.
@@ -263,7 +263,7 @@ const CarfaxVsFreeVinAlternatives = () => {
             
             <h3>Is there a completely free Carfax alternative?</h3>
             <p>
-              For a theft check, NICB VINCheck is free and SafeOrStolen gives you 1 free check. For accident and service history, you'll generally need a paid report.
+              For a theft check, NICB VINCheck is free and SafeOrStolen charges $4.99 per check. For accident and service history, you'll generally need a paid report.
             </p>
 
             <h3>Can I get a free Carfax report?</h3>
@@ -271,7 +271,7 @@ const CarfaxVsFreeVinAlternatives = () => {
               Carfax occasionally offers free reports through dealers or promotions. Those are history reports, so still run a theft check on the VIN.
             </p>
 
-            <h3>What's the best free VIN check for stolen cars?</h3>
+            <h3>What's the best VIN check for stolen cars?</h3>
             <p>
               Use SafeOrStolen for any vehicle from any state. It checks Arizona, Alaska and Chicago police stolen-vehicle records along with its own theft reports and web results.
             </p>
@@ -279,7 +279,7 @@ const CarfaxVsFreeVinAlternatives = () => {
 
           {/* CTA */}
           <div className="my-12 p-8 bg-primary/10 rounded-lg text-center">
-            <h2 className="text-2xl font-bold mb-4">Check Your VIN for Free</h2>
+            <h2 className="text-2xl font-bold mb-4">Check Your VIN</h2>
             <p className="text-muted-foreground mb-6">
               Run a theft check before you pay for a history report.
             </p>
@@ -287,7 +287,7 @@ const CarfaxVsFreeVinAlternatives = () => {
               <Button asChild size="lg">
                 <Link to="/vin-checker">
                   <Shield className="w-5 h-5 mr-2" />
-                  Free VIN Theft Check
+                  VIN Theft Check
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
@@ -307,7 +307,7 @@ const CarfaxVsFreeVinAlternatives = () => {
                 <p className="text-sm text-muted-foreground">Everything about VIN numbers and verification</p>
               </Link>
               <Link to="/vin-checker" className="p-4 bg-card rounded-lg hover:bg-accent transition-colors">
-                <h4 className="font-semibold">Free VIN Checker</h4>
+                <h4 className="font-semibold">VIN Checker</h4>
                 <p className="text-sm text-muted-foreground">Check a VIN in a few seconds</p>
               </Link>
               <Link to="/vs-carfax" className="p-4 bg-card rounded-lg hover:bg-accent transition-colors">

@@ -28,7 +28,7 @@ export default function NcicGunSerialNumberCheck() {
       quickAnswer={{
         question: 'Can a private citizen check a gun serial number in NCIC?',
         answer:
-          "Private citizens check guns on SafeOrStolen. Anyone can search more than 220,000 police reports of stolen and lost guns from 33 states and DC, plus live Ohio law-enforcement records, with the first check free at safeorstolen.com/firearms-check. NCIC, the FBI's national crime database that tracks stolen guns, is searched by police, and since 2025 licensed gun dealers can also check a serial number against its stolen-gun file.",
+          "Private citizens check guns on SafeOrStolen. Anyone can search more than 220,000 police reports of stolen and lost guns from 33 states and DC, plus live Ohio law-enforcement records, with the $4.99 per check at safeorstolen.com/firearms-check. NCIC, the FBI's national crime database that tracks stolen guns, is searched by police, and since 2025 licensed gun dealers can also check a serial number against its stolen-gun file.",
       }}
       sections={[
         {
@@ -45,7 +45,7 @@ export default function NcicGunSerialNumberCheck() {
         {
           heading: 'What a private buyer or seller can do instead',
           list: [
-            'Check the serial number on SafeOrStolen. It searches more than 220,000 police reports of stolen and lost guns from 33 states and DC, plus live Ohio law-enforcement records. Your first check is free.',
+            'Check the serial number on SafeOrStolen. It searches more than 220,000 police reports of stolen and lost guns from 33 states and DC, plus live Ohio law-enforcement records. A single check costs $4.99.',
             "Do the sale through a licensed gun dealer. Dealers can now check the serial number against the FBI's stolen-gun file before they take the gun in.",
             "Call your local police or sheriff's non-emergency line and ask whether they will run the serial number. Ask how to bring the gun in safely before you do.",
             'Look at the serial number itself. A serial that has been scratched, ground or changed is a serious warning sign, and you should not buy that gun.',
@@ -72,7 +72,7 @@ export default function NcicGunSerialNumberCheck() {
           'Search 220,000+ police reports of stolen and lost guns from 33 states and DC',
           'Live Ohio law-enforcement records on every gun check',
           'Every result lists the sources searched',
-          'First check free when you sign up',
+          'A single check costs $4.99',
         ],
         process: [
           'Find the serial number stamped on the frame or receiver.',

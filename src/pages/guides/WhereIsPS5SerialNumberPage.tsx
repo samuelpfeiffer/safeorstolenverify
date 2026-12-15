@@ -78,7 +78,7 @@ const FAQS = [
   {
     question: "What should I do with the PS5 serial number once I have it?",
     answer:
-      "If you are buying a used PS5, check the serial number on SafeOrStolen before you pay. It takes a few seconds and the first check is free. If you own the PS5, take a photo of the label and keep it somewhere safe, so you have the number if the console is ever stolen.",
+      "If you are buying a used PS5, check the serial number on SafeOrStolen before you pay. It takes a few seconds $4.99 per check. If you own the PS5, take a photo of the label and keep it somewhere safe, so you have the number if the console is ever stolen.",
   },
 ];
 
@@ -215,7 +215,7 @@ export default function WhereIsPS5SerialNumberPage() {
               <Link to="/check-ps5" className="text-primary underline">
                 SafeOrStolen's PS5 serial number check
               </Link>
-              . The first check is free.
+              . A single check costs $4.99.
             </>,
             "At the meetup, open Console Information and make sure the on-screen serial matches the label and the photo.",
             "If the seller has the box, compare its label too. A box with a different serial number belongs to a different console.",
@@ -241,9 +241,9 @@ export default function WhereIsPS5SerialNumberPage() {
       faqs={FAQS}
       checkPath="/check-ps5"
       checkLabel="Check a PS5 serial number"
-      checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for the original PS5, the PS5 Slim and the PS5 Pro, and your first check is free."
+      checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for the original PS5, the PS5 Slim and the PS5 Pro. A single check costs $4.99."
       related={[
-        { to: "/check-ps5", label: "Free PS5 serial number check" },
+        { to: "/check-ps5", label: "PS5 serial number check" },
         {
           to: "/where-is-the-serial-number-on-xbox",
           label: "Where is the serial number on an Xbox?",

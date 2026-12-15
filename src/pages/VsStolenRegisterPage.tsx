@@ -84,7 +84,7 @@ export default function VsStolenRegisterPage() {
                       <tr className="border-b">
                         <td className="p-4 font-medium">Free Tier</td>
                         <td className="text-center p-4 bg-primary/5">
-                          <span className="text-green-600 font-medium">1 Free Check</span>
+                          <span className="text-green-600 font-medium">A single check costs $4.99</span>
                         </td>
                         <td className="text-center p-4">
                           <span className="text-muted-foreground">See their site</span>
@@ -168,11 +168,11 @@ export default function VsStolenRegisterPage() {
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Try SafeOrStolen Free</h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              1 free check when you sign up, no credit card needed required. Then $4.99 for 1 check or $10 a month for unlimited checks.
+              $4.99 for 1 check or $10 a month for unlimited checks.
             </p>
             <Button size="lg" asChild>
               <Link to="/verify">
-                Start Free Verification <ArrowRight className="ml-2 h-4 w-4" />
+                Check an item <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </div>
