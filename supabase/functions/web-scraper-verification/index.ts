@@ -115,8 +115,8 @@ serve(async (req) => {
 
     console.log(`[Web Scraper] Search query: ${searchQuery}`);
 
-    // Use Firecrawl search API
-    const searchResponse = await fetch('https://api.firecrawl.dev/v1/search', {
+    // Use Firecrawl search API (v2: the v1 API was shut down by Firecrawl on Dec 10, 2026)
+    const searchResponse = await fetch('https://api.firecrawl.dev/v2/search', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${firecrawlApiKey}`,
@@ -150,10 +150,13 @@ serve(async (req) => {
     }
 
     const searchData = await searchResponse.json();
-    console.log(`[Web Scraper] Found ${searchData.data?.length || 0} results`);
+    // v2 returns { data: { web: [...] } }; older responses returned { data: [...] }.
+    const results: any[] = Array.isArray(searchData.data)
+      ? searchData.data
+      : (searchData.data?.web || []);
+    console.log(`[Web Scraper] Found ${results.length} results`);
 
     // Analyze search results for stolen indicators
-    const results = searchData.data || [];
     const sourcesChecked: string[] = [];
     let foundStolen = false;
     let stolenIndicators: string[] = [];

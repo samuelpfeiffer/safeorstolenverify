@@ -59,13 +59,13 @@ async function scrapeWithJina(url: string, apiKey?: string): Promise<{ markdown:
 
 async function scrapeWithFirecrawl(url: string, apiKey: string): Promise<{ markdown: string; title?: string; description?: string } | null> {
   try {
-    const response = await fetch('https://api.firecrawl.dev/v1/scrape', {
+    const response = await fetch('https://api.firecrawl.dev/v2/scrape', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url, formats: ['markdown'], onlyMainContent: true, waitFor: 2000 }),
+      body: JSON.stringify({ url, formats: ['markdown'], onlyMainContent: true, waitFor: 2000 }), // v2 (v1 shut down Dec 10, 2026)
     });
 
-    if (!response.ok) { await response.json().catch(() => ({})); return null; }
+    if (!response.ok) { const t = await response.text().catch(() => ''); console.error(`[Marketplace Analyzer] Firecrawl ${response.status}: ${t.slice(0, 200)}`); return null; }
 
     const scrapeData = await response.json();
     const markdown = scrapeData.data?.markdown || scrapeData.markdown || '';

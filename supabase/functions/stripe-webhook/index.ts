@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.7";
 import Stripe from "https://esm.sh/stripe@16.0.0";
 import { getCorsHeaders, handleCorsPreFlight } from '../_shared/cors.ts';
 import { createErrorResponse } from '../_shared/errors.ts';
+import { sendMail } from '../_shared/mailer.ts';
 
 const TIER_CONFIG: Record<string, { tier: string; limit: number | null }> = {
   'price_1UaFfUGxnZLw8J7OhpJBpwCB': { tier: 'pay_per_use', limit: 1 },
@@ -42,6 +43,30 @@ const TIER_LIMITS: Record<string, number | null> = {
   'professional': null,
   'enterprise': null,
 };
+
+// Dec 13 2026: Stripe now sends webhook events on API version 2025-08-27.basil. In that
+// version a subscription's period end lives on its items, not on the subscription, and an
+// invoice names its subscription under parent.subscription_details. Reading the old fields
+// gave "Invalid time value" on every renewal, so renewals never synced. Read both shapes.
+function subscriptionPeriodEndMs(subscription: any): number {
+  const top = Number(subscription?.current_period_end);
+  if (Number.isFinite(top) && top > 0) return top * 1000;
+  const ends = (subscription?.items?.data || [])
+    .map((item: any) => Number(item?.current_period_end))
+    .filter((n: number) => Number.isFinite(n) && n > 0);
+  if (ends.length) return Math.max(...ends) * 1000;
+  return Date.now() + 30 * 24 * 60 * 60 * 1000;
+}
+
+function invoiceSubscriptionId(invoice: any): string | null {
+  const direct = invoice?.subscription;
+  if (direct) return typeof direct === 'string' ? direct : direct.id || null;
+  const viaParent = invoice?.parent?.subscription_details?.subscription;
+  if (viaParent) return typeof viaParent === 'string' ? viaParent : viaParent.id || null;
+  const line = invoice?.lines?.data?.find((l: any) => l?.parent?.subscription_item_details?.subscription || l?.subscription);
+  const fromLine = line?.parent?.subscription_item_details?.subscription || line?.subscription;
+  return fromLine ? (typeof fromLine === 'string' ? fromLine : fromLine.id || null) : null;
+}
 
 // past_due means a card payment failed but Stripe is still retrying it.
 // Keep access on during that retry window so a paying customer is not
@@ -420,17 +445,18 @@ serve(async (req) => {
             // Keep public.subscriptions.status in sync with Stripe's real
             // subscription status. check-gate reads this table first.
             const gateStatus = gateStatusFor(subscription.status);
+            const periodEndIso = new Date(subscriptionPeriodEndMs(subscription)).toISOString();
             // Guest subscribers use a per-subscription phone quota; reset only for a new paid period.
             if (subscription.status === 'active' || subscription.status === 'trialing') {
               await supabaseClient.from('subscriptions').update({ phone_lookups_used: 0 })
                 .eq('stripe_subscription_id', subscription.id)
-                .lt('period_end', new Date(subscription.current_period_end * 1000).toISOString());
+                .lt('period_end', periodEndIso);
             }
             const { error: gateUpdateError } = await supabaseClient
               .from('subscriptions')
               .update({
                 status: gateStatus,
-                period_end: new Date(subscription.current_period_end * 1000).toISOString(),
+                period_end: periodEndIso,
                 updated_at: new Date().toISOString(),
               })
               .eq('stripe_customer_id', customer.id);
@@ -452,7 +478,7 @@ serve(async (req) => {
                   stripe_customer_id: customer.id,
                   subscription_tier: subscriptionTier,
                   subscription_interval: interval,
-                  subscription_end: new Date(subscription.current_period_end * 1000).toISOString(),
+                  subscription_end: periodEndIso,
                   monthly_verification_limit: monthlyLimit,
                   is_trial_expired: true,
                   updated_at: new Date().toISOString()
@@ -489,7 +515,7 @@ serve(async (req) => {
                 stripe_customer_id: customer.id,
                 subscribed: ["active", "trialing", "past_due"].includes(subscription.status),
                 subscription_tier: subscriptionTier,
-                subscription_end: new Date(subscription.current_period_end * 1000).toISOString(),
+                subscription_end: periodEndIso,
                 updated_at: new Date().toISOString(),
               }, { onConflict: 'email' });
             if (subscriptionError) console.error(`Error updating subscriber: ${subscriptionError.message}`);
@@ -553,7 +579,7 @@ serve(async (req) => {
           // nobody gets spammed on every retry.
           const invoice = event.data.object as any;
           try {
-            if (!invoice.subscription) {
+            if (!invoiceSubscriptionId(invoice)) {
               console.log(`[DUNNING] Invoice ${invoice.id} is not for a subscription, skipping email`);
               break;
             }
@@ -576,28 +602,21 @@ serve(async (req) => {
 
             const payUrl: string = invoice.hosted_invoice_url || 'https://safeorstolen.com/dashboard';
             const amount = ((invoice.amount_due || 0) / 100).toFixed(2);
-            const resendKey = Deno.env.get('RESEND_API_KEY');
-            if (!resendKey) {
-              console.error('[DUNNING] RESEND_API_KEY not set, cannot email customer');
-              break;
-            }
-
-            const resp = await fetch('https://api.resend.com/emails', {
-              method: 'POST',
-              headers: { 'Authorization': `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                from: 'SafeOrStolen <noreply@safeorstolen.com>',
-                to: [email],
-                reply_to: 'safeorstolenmail@gmail.com',
-                subject: finalAttempt
-                  ? 'Last reminder: your SafeOrStolen payment needs attention'
-                  : "Your SafeOrStolen payment didn't go through",
-                html: paymentFailedEmailHtml(amount, payUrl, finalAttempt),
-              }),
+            // Dec 13 2026: send through the shared mailer so this email also goes out by the
+            // business mailbox when Resend is down, instead of only through Resend.
+            const mail = await sendMail(supabaseClient, {
+              kind: 'payment-failed',
+              to: email,
+              subject: finalAttempt
+                ? 'Last reminder: your SafeOrStolen payment needs attention'
+                : "Your SafeOrStolen payment didn't go through",
+              html: paymentFailedEmailHtml(amount, payUrl, finalAttempt),
+              resendFrom: 'SafeOrStolen <noreply@safeorstolen.com>',
+              replyTo: 'safeorstolenmail@gmail.com',
             });
-            const respText = await resp.text();
-            if (!resp.ok) console.error(`[DUNNING] Resend error ${resp.status}: ${respText}`);
-            else console.log(`[DUNNING] Payment-failed email sent to ${email} (attempt ${attempt})`);
+            const resp = { ok: mail.ok };
+            if (!mail.ok) console.error(`[DUNNING] Not sent: ${mail.errors.join(' | ')}`);
+            else console.log(`[DUNNING] Payment-failed email sent (attempt ${attempt}) via ${mail.via}`);
 
             await supabaseClient.from('audit_logs').insert({
               action: resp.ok ? 'PAYMENT_FAILED_EMAIL_SENT' : 'PAYMENT_FAILED_EMAIL_ERROR',

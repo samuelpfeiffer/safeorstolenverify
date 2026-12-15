@@ -29,7 +29,7 @@ export const SignUpWelcome = ({ onContinue, isLoading = false }: SignUpWelcomePr
     {
       icon: Zap,
       title: "Results in a Few Seconds",
-      description: "Every check searches SafeOrStolen theft reports. Gun checks add police theft reports from 33 states and DC, and bike checks add a national stolen-bicycle registry.",
+      description: "Every check searches SafeOrStolen theft reports. Gun checks add police theft reports from 34 states and DC, and bike checks add a national stolen-bicycle registry.",
       action: "Learn How It Works",
       onClick: () => window.open('/how-it-works', '_blank')
     },
@@ -111,7 +111,7 @@ export const SignUpWelcome = ({ onContinue, isLoading = false }: SignUpWelcomePr
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  Gun checks against police theft reports from 33 states and DC
+                  Gun checks against police theft reports from 34 states and DC
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
