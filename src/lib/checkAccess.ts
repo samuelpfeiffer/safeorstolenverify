@@ -7,6 +7,10 @@
  */
 export const REQUIRE_ACCOUNT_FOR_CHECKS = true;
 
+import { FREE_SEARCHES_PAUSED } from "./searchPricingPolicy";
+
 /** Plain wording used wherever the chat asks a signed-out visitor to sign in. */
 export const ACCOUNT_PROMPT_TEXT =
-  "**Sign in to keep going.** New here? A free account takes a few seconds with Google or email below, and I'll pick up right where you left off. Your first check is free, and every check you run is saved to your dashboard.";
+  "**Sign in to keep going.** New here? Create a free account with Google or email below and I’ll pick up where you left off. " +
+  (FREE_SEARCHES_PAUSED ? "Searches require payment. " : "Your first check is free. ") +
+  "Every check you run is saved to your dashboard.";

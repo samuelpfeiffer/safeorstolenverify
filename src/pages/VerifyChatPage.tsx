@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ShieldLogo } from '@/components/brand/ShieldLogo';
+import { SearchPricingNotice } from '@/components/SearchPricingNotice';
+import { FREE_SEARCHES_PAUSED } from '@/lib/searchPricingPolicy';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { savePendingCheck } from '@/lib/pendingCheck';
@@ -390,7 +392,7 @@ const VerifyChatPage: React.FC = () => {
          if (/^\d{12,13}$/.test(digitsOnly) && isPhoneType) {
            updateMessage(assistantId, {
              loading: false,
-             content: `**${digitsOnly} looks like the barcode number from the box (a UPC).** That number is the same for every unit of this model, so it can't show whether this one is stolen. Your free check wasn't used.\n\nCheck the item's own number instead:\n\n• **Phone** → dial \`*#06#\` or open Settings → About to see the 15-digit IMEI\n• **Laptop, tablet, console or tool** → the serial number on the label or in the settings screen\n• **Gun** → the serial stamped on the frame`,
+             content: `**${digitsOnly} looks like the barcode number from the box (a UPC).** That number is the same for every unit of this model, so it can't show whether this one is stolen. You haven’t been charged.\n\nCheck the item's own number instead:\n\n• **Phone** → dial \`*#06#\` or open Settings → About to see the 15-digit IMEI\n• **Laptop, tablet, console or tool** → the serial number on the label or in the settings screen\n• **Gun** → the serial stamped on the frame`,
              suggestions: ['How do I find my IMEI?', 'Where is the serial number on a laptop?'],
            });
            return;
@@ -398,17 +400,20 @@ const VerifyChatPage: React.FC = () => {
          if (isPhoneType && /^\d+$/.test(digitsOnly) && (digitsOnly.length < 14 || digitsOnly.length > 16)) {
            updateMessage(assistantId, {
              loading: false,
-             content: `**That number has ${digitsOnly.length} digits, but a phone's IMEI has 15.** Your free check wasn't used. Dial \`*#06#\` on the phone, or open Settings → About, and type the 15-digit IMEI exactly as shown.`,
+             content: `**That number has ${digitsOnly.length} digits, but a phone's IMEI has 15.** You haven’t been charged. Dial \`*#06#\` on the phone, or open Settings → About, and type the 15-digit IMEI exactly as shown.`,
              suggestions: ['How do I find my IMEI?'],
            });
            return;
          }
 
+         const paidSearchMessage = FREE_SEARCHES_PAUSED
+           ? 'Choose an option below to run this search.'
+           : 'Your free check is used. Pick an option below to run this check.';
          const allowed = await checkGate();
          if (!allowed) {
            updateMessage(assistantId, {
              loading: false,
-             content: `Your free check is used. Pick an option below to run this check.`,
+             content: paidSearchMessage,
              payOffer: { identifier: cleanedIdentifier, itemType },
            });
            return;
@@ -428,7 +433,7 @@ const VerifyChatPage: React.FC = () => {
            savePendingCheck(cleanedIdentifier, itemType);
            updateMessage(assistantId, {
              loading: false,
-             content: `Your free check is used. Pick an option below to run this check.`,
+             content: paidSearchMessage,
              payOffer: { identifier: cleanedIdentifier, itemType },
            });
            return;
@@ -739,7 +744,7 @@ const VerifyChatPage: React.FC = () => {
  <title>Check if an Item Is Stolen | SafeOrStolen</title>
  <meta
  name="description"
- content="Paste an IMEI, VIN, serial number or license plate to search SafeOrStolen theft reports and police stolen-gun and stolen-vehicle records in a few seconds. Every source is listed. 1 free check."
+ content={`Paste an IMEI, VIN, serial number or license plate to search SafeOrStolen theft reports and available police records. ${FREE_SEARCHES_PAUSED ? "Single searches cost $4.99." : "1 free check."}`}
  />
  <link rel="canonical" href="https://safeorstolen.com/verify" />
  <meta property="og:title" content="Check if an Item Is Stolen | SafeOrStolen" />
@@ -757,7 +762,7 @@ const VerifyChatPage: React.FC = () => {
  <p><strong>Check if an item is stolen with SafeOrStolen</strong></p>
  <p>Type or paste a phone's IMEI, a car's VIN, a license plate, a gun's serial number, a bike's frame serial, any other serial number, or a marketplace listing link. In a few seconds SafeOrStolen shows whether it is reported stolen, a possible match, or not found in the records searched, with every source listed.</p>
  <p>Every check searches SafeOrStolen's own theft reports. Guns are also checked against more than 220,000 police stolen-gun reports from 33 states and Washington, DC and live Ohio law-enforcement records; bikes against a national stolen-bicycle registry; phones by IMEI to confirm the make and model, with paid checks also searching the lost and stolen phone blacklist; and Arizona plates and VINs against Arizona, Alaska and Chicago police stolen-vehicle records.</p>
- <p>Create a free account and your first check is free. After that, $4.99 buys 1 check, or $10 a month for unlimited checks. Every check is saved to your dashboard.</p>
+ <p>Create a free account. {FREE_SEARCHES_PAUSED ? "$4.99 buys 1 check, or $10 a month buys unlimited checks." : "Your first check is free. After that, $4.99 buys 1 check, or $10 a month for unlimited checks."} Every check is saved to your dashboard.</p>
  </div>
  </noscript>
 
@@ -765,6 +770,7 @@ const VerifyChatPage: React.FC = () => {
  padding so the chat fills the viewport edge-to-edge (ChatGPT/Claude feel). */}
 
  <div className="h-[100dvh] bg-background text-foreground flex flex-col overflow-hidden">
+ <SearchPricingNotice />
  {/* Top status bar */}
  <div className="border-b border-border bg-card/30 backdrop-blur-xl shrink-0">
  <div className="px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
@@ -1083,7 +1089,9 @@ const VerifyChatPage: React.FC = () => {
 
  {!user && (
  <p className="text-xs text-muted-foreground text-center mt-2">
- {REQUIRE_ACCOUNT_FOR_CHECKS
+ {FREE_SEARCHES_PAUSED
+ ? 'Create an account for free. A single search costs $4.99.'
+ : REQUIRE_ACCOUNT_FOR_CHECKS
  ? 'Sign up free and your first check is free. Every check saves to your dashboard.'
  : 'Your first check is free. No sign-up needed.'}
  </p>

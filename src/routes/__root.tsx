@@ -20,6 +20,8 @@ import { ThemeProvider } from "@/core/providers/ThemeProvider";
 import { AuthProvider } from "@/lib/auth";
 import { PWAProvider } from "@/core/providers/PWAProvider";
 import TopNavigation from "@/components/TopNavigation";
+import { SearchPricingNotice } from "@/components/SearchPricingNotice";
+import { FREE_SEARCHES_PAUSED } from "@/lib/searchPricingPolicy";
 import { SOSFooter } from "@/components/layout/SOSFooter";
 import { MobileNavigation } from "@/mobile/components/MobileNavigation";
 import { CriticalResourceLoader } from "@/components/optimized/CriticalResourceLoader";
@@ -52,14 +54,15 @@ const webApplicationJsonLd = JSON.stringify({
   name: "SafeOrStolen",
   url: "https://safeorstolen.com",
   description:
-    "Check whether a used phone, vehicle, plate, gun, bike or serial-numbered item has been reported stolen. Every check searches SafeOrStolen's own theft reports. Your first check is free when you sign up.",
+    "Check whether a used phone, vehicle, plate, gun, bike or serial-numbered item has been reported stolen. Every check searches SafeOrStolen's own theft reports." +
+    (FREE_SEARCHES_PAUSED ? " Searches require payment." : " Your first check is free when you sign up."),
   applicationCategory: "SecurityApplication",
   operatingSystem: "Web",
   offers: {
     "@type": "Offer",
-    price: "0",
+    price: FREE_SEARCHES_PAUSED ? "4.99" : "0",
     priceCurrency: "USD",
-    description: "1 free verification, then $4.99 for 1 check or $10/month unlimited",
+    description: FREE_SEARCHES_PAUSED ? "$4.99 for 1 check or $10/month unlimited" : "1 free verification, then $4.99 for 1 check or $10/month unlimited",
   },
   creator: {
     "@type": "Organization",
@@ -191,7 +194,7 @@ const coreGraphJsonLd = JSON.stringify({
         "@type": "OfferCatalog",
         name: "Verification Plans",
         itemListElement: [
-          { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD", description: "1 free verification, no credit card required" },
+          ...(!FREE_SEARCHES_PAUSED ? [{ "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD", description: "1 free verification, no credit card required" }] : []),
           { "@type": "Offer", name: "One verification check", price: "4.99", priceCurrency: "USD", description: "1 verification check, no subscription" },
           { "@type": "Offer", name: "Unlimited", price: "10.00", priceCurrency: "USD", description: "Unlimited verifications per month for supported item types" },
         ],
@@ -434,6 +437,7 @@ function AppShell() {
         <div className="min-h-screen bg-background text-foreground flex flex-col">
           {!appShell && <TopNavigation />}
           <main className={appShell ? "flex-1" : "flex-1 pt-16"}>
+            {!appShell && <SearchPricingNotice />}
             <Outlet />
           </main>
           {!hideFooter && <SOSFooter />}

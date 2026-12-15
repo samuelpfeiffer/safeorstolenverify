@@ -1,3 +1,4 @@
+import { FREE_SEARCHES_PAUSED } from '@/lib/searchPricingPolicy';
 import { useState } from 'react';
 import { Link, useNavigate } from '@/lib/router-compat';
 import { Menu, X, User, LogOut, BarChart, AlertCircle, ChevronDown, BookOpen, HelpCircle, FileText, Building2, Search, ShieldCheck, Smartphone } from 'lucide-react';
@@ -131,7 +132,7 @@ const TopNavigation = () => {
                   <Smartphone className="w-4 h-4" />Get the app
                 </Button>
                 <Button size="sm" onClick={() => navigate('/verify')} className="rounded-lg button-glow font-semibold">
-                  Start Here: Free Check
+                  {FREE_SEARCHES_PAUSED ? 'Start Here: Check an Item' : 'Start Here: Free Check'}
                 </Button>
               </>
             )}
@@ -143,7 +144,7 @@ const TopNavigation = () => {
               <Smartphone className="hidden min-[420px]:block w-4 h-4" />App
             </Button>
             <Button size="sm" onClick={() => navigate('/verify')} className="h-9 px-2.5 rounded-lg font-semibold">
-              Free Check
+              {FREE_SEARCHES_PAUSED ? 'Check an Item' : 'Free Check'}
             </Button>
           </div>
 
@@ -209,7 +210,7 @@ const TopNavigation = () => {
                     <Smartphone className="w-4 h-4" />Get the app
                   </Button>
                   <Button className="w-full rounded-lg font-semibold" onClick={() => { navigate('/verify'); setIsMobileMenuOpen(false); }}>
-                    Start Here: Free Check
+                    {FREE_SEARCHES_PAUSED ? 'Start Here: Check an Item' : 'Start Here: Free Check'}
                   </Button>
                 </>
               )}
