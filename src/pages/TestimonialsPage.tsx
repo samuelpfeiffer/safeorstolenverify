@@ -19,7 +19,7 @@ const TestimonialsPage = () => (
   <>
     <PageSEO
       title="SafeOrStolen Reviews and Feedback"
-      description="See how SafeOrStolen checks for theft reports, try a free check, and share your feedback."
+      description="See how SafeOrStolen checks for theft reports, run a check, and share your feedback."
       keywords="safeorstolen reviews, safeorstolen feedback, is safeorstolen legit, safeorstolen testimonials"
       canonical="/testimonials"
       modifiedTime="2026-10-18"
@@ -38,7 +38,7 @@ const TestimonialsPage = () => (
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">SafeOrStolen Reviews and Feedback</h1>
           <p className="text-lg text-muted-foreground mb-4">
-            Try a free check to see what SafeOrStolen finds, or tell us how your check went.
+            Run a check to see what SafeOrStolen finds, or tell us how your check went.
           </p>
           <p className="text-sm text-muted-foreground mb-6">Updated October 18, 2026</p>
 
