@@ -85,11 +85,11 @@ const FloridaVinLookup = () => (
         whyCheck:
           "In Florida, a stolen car goes back to its owner, and the buyer usually loses what they paid. Florida also sees flood-damaged cars resold after hurricanes and titles moved through other states to hide a salvage or flood brand. A few minutes of checking before you pay protects you from both.",
         benefits: [
-          'Free check against SafeOrStolen theft reports',
+          'Check against SafeOrStolen theft reports',
           'Decodes the year, make and model so you can spot a swapped VIN',
           'Shows open safety recalls for the vehicle',
           'Searches Arizona, Alaska and Chicago police stolen-vehicle records',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           "Find the VIN on the dashboard, through the windshield on the driver's side, and on the driver's door jamb. They must match.",
@@ -102,7 +102,7 @@ const FloridaVinLookup = () => (
           {
             question: 'Is there a free Florida VIN check?',
             answer:
-              "Yes. SafeOrStolen's Florida VIN check is free for your first check when you sign up, no credit card needed. It searches theft reports, police stolen-vehicle records and web results, and decodes the VIN with recalls.",
+              "Yes. SafeOrStolen's Florida VIN check is for $4.99 per check when you sign up, no credit card needed. It searches theft reports, police stolen-vehicle records and web results, and decodes the VIN with recalls.",
           },
           {
             question: 'What is an FDLE VIN check?',

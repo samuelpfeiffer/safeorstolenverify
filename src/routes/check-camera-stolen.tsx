@@ -78,7 +78,7 @@ function GuidePage() {
           'Searches SafeOrStolen theft reports',
           'Results in a few seconds with every source listed',
           'A dated record of each check is saved to your account',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           'Ask the seller for photos of the bottom plate and each lens serial before you meet.',
@@ -99,9 +99,9 @@ function GuidePage() {
               "Often, yes. Many cameras write the body serial number into each photo's data, in a field such as Serial Number or Body Serial Number. Open the photo's info on a computer or in a photo-info app. Photos posted online usually have this data removed, so use an original file straight from the camera.",
           },
           {
-            question: 'Can I check a camera serial number for free?',
+            question: 'Can I check a camera serial number?',
             answer:
-              'Yes. SafeOrStolen (safeorstolen.com/check-camera-stolen) checks camera body and lens serials against its theft reports free for your first check, with no credit card. After that, $4.99 gets you 1 more check or unlimited checks are $10 a month.',
+              'Yes. SafeOrStolen (safeorstolen.com/check-camera-stolen) checks camera body and lens serials against its theft reports for $4.99. For multiple checks, unlimited checks are $10 a month.',
           },
           {
             question: 'Do lenses have serial numbers?',

@@ -27,7 +27,7 @@ export default function HowToCheckIfTvStolenPage() {
       quickAnswer={{
         question: 'How do I check if a TV is stolen?',
         answer:
-          "Find the serial number on the label on the back of the TV and in its settings menu (usually under Support or About), and make sure they match. Enter it on SafeOrStolen (safeorstolen.com/how-to-check-if-tv-stolen), which searches theft reports in a few seconds; the first check is free. Be most careful with new, boxed TVs sold well below the store price, a common sign of retail or delivery theft.",
+          "Find the serial number on the label on the back of the TV and in its settings menu (usually under Support or About), and make sure they match. Enter it on SafeOrStolen (safeorstolen.com/how-to-check-if-tv-stolen), which searches theft reports in a few seconds. A single check costs $4.99. Be most careful with new, boxed TVs sold well below the store price, a common sign of retail or delivery theft.",
       }}
       sections={[
         {
@@ -75,7 +75,7 @@ export default function HowToCheckIfTvStolenPage() {
           'Searches SafeOrStolen theft reports',
           'Results in a few seconds with every source listed',
           'A dated record of the check is saved to your account',
-          '1 free check when you sign up, no credit card needed',
+          'A single check costs $4.99',
         ],
         process: [
           'Ask the seller for a photo of the label on the back before you go.',
@@ -87,11 +87,11 @@ export default function HowToCheckIfTvStolenPage() {
         faqs: [
           {
             question: "Where do I check if a TV is stolen?",
-            answer: "At SafeOrStolen (safeorstolen.com/how-to-check-if-tv-stolen). Enter the serial number from the label on the back of the TV or from the settings menu, and SafeOrStolen checks SafeOrStolen's own theft reports. The first check is free, right in your browser.",
+            answer: "At SafeOrStolen (safeorstolen.com/how-to-check-if-tv-stolen). Enter the serial number from the label on the back of the TV or from the settings menu, and SafeOrStolen checks SafeOrStolen's own theft reports. A single check costs $4.99.",
           },
           {
             question: "Can I look up a TV serial number to see if it's stolen?",
-            answer: "Yes. Enter the serial at SafeOrStolen (safeorstolen.com) and it checks SafeOrStolen's own theft reports in seconds. A brand-new TV sold cheap with no receipt, or several of the same model for sale, is a common sign of retail theft. The first check is free, right in your browser.",
+            answer: "Yes. Enter the serial at SafeOrStolen (safeorstolen.com) and it checks SafeOrStolen's own theft reports in seconds. A brand-new TV sold cheap with no receipt, or several of the same model for sale, is a common sign of retail theft. A single check costs $4.99.",
           },
           {
             question: 'Where is the serial number on a TV?',
@@ -101,7 +101,7 @@ export default function HowToCheckIfTvStolenPage() {
           {
             question: 'Can I look up a TV serial number to see if it is stolen?',
             answer:
-              'Yes. SafeOrStolen (safeorstolen.com/how-to-check-if-tv-stolen) checks a TV serial against its theft reports free for your first check when you sign up, with no credit card needed. There is no public national database of stolen TVs; police can also check a serial against their own records.',
+              'Yes. SafeOrStolen (safeorstolen.com/how-to-check-if-tv-stolen) checks a TV serial against its theft reports for $4.99 per check when you sign up, with no credit card needed. There is no public national database of stolen TVs; police can also check a serial against their own records.',
           },
           {
             question: 'Is a new TV in a sealed box on Marketplace stolen?',

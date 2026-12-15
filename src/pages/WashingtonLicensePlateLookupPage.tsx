@@ -20,7 +20,7 @@ const WashingtonLicensePlateLookupPage = () => {
  dateModified="2026-10-07"
  quickAnswer={{
  question: "How do I look up a Washington license plate?",
- answer: "Enter the plate on SafeOrStolen (safeorstolen.com/washington-license-plate-lookup) and choose Washington. It searches SafeOrStolen's own theft reports for that plate and tells you in a few seconds whether it's been reported stolen, with every source listed. It never shows the owner's name. Your first check is free; then check the VIN too.",
+ answer: "Enter the plate on SafeOrStolen (safeorstolen.com/washington-license-plate-lookup) and choose Washington. It searches SafeOrStolen's own theft reports for that plate and tells you in a few seconds whether it's been reported stolen, with every source listed. It never shows the owner's name. A single check costs $4.99; then check the VIN too.",
  }}
  sections={[
  {
@@ -68,7 +68,7 @@ const WashingtonLicensePlateLookupPage = () => {
  "Follow up with a VIN check: year, make, model and open recalls",
  "Every source searched is listed in the result",
  "Each check saved to your account with the date",
- "1 free check when you sign up, then $4.99 for 1 check or $10 a month"
+ "$4.99 for 1 check or $10 a month"
  ],
  process: [
  "Write down the plate from both the front and the rear of the car",
@@ -80,7 +80,7 @@ const WashingtonLicensePlateLookupPage = () => {
  faqs: [
  {
  question: "What is the most accurate license plate search in Washington?",
- answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with your first check free. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in Seattle, Spokane, Tacoma, Vancouver and every other Washington city.",
+ answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with $4.99 per check. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in Seattle, Spokane, Tacoma, Vancouver and every other Washington city.",
  },
  {
  question: "Can I check if a car is stolen in Washington using just the license plate?",
@@ -96,7 +96,7 @@ const WashingtonLicensePlateLookupPage = () => {
  },
  {
  question: "Is a Washington license plate lookup free?",
- answer: "Your first check is free with a free SafeOrStolen account, no credit card. After that, a single check costs $4.99, or you can pay $10 a month for unlimited checks and cancel anytime. A plate check and a VIN check each count as one check."
+ answer: "a single check costs $4.99, or you can pay $10 a month for unlimited checks and cancel anytime. A plate check and a VIN check each count as one check."
  },
  {
  question: "What if the name on the title doesn't match the seller?",

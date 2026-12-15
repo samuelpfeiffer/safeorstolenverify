@@ -41,14 +41,14 @@ export const SignupSuccess: React.FC<SignupSuccessProps> = ({ userEmail, onClose
           <div className="flex items-center gap-3 mb-3">
             <Gift className="h-6 w-6 text-sos-orange" />
             <div>
-              <h3 className="font-semibold text-lg">You have 1 free check</h3>
+              <h3 className="font-semibold text-lg">You have $4.99 per check</h3>
               <Badge variant="secondary" className="bg-sos-lime/20 text-sos-lime border-sos-lime/30">
                 $4.99 for 1 check or $10/mo Unlimited
               </Badge>
             </div>
           </div>
           <p className="text-sm text-muted-foreground">
-            Your first check is free. After that, $4.99 gets you 1 more check, or $10 a month gets you unlimited checks across all item types. Cancel anytime.
+            $4.99 per check, or $10 a month gets you unlimited checks across all item types. Cancel anytime.
           </p>
         </div>
 

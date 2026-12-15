@@ -90,7 +90,7 @@ const IMEICheckerTool = () => {
     <>
       <SEOHead
         title="IMEI Checker Tool"
-        description="Check if a phone or tablet is blacklisted or stolen using IMEI verification. Free IMEI lookup tool."
+        description="Check if a phone or tablet is blacklisted or stolen using IMEI verification. IMEI lookup tool."
         canonical="/tools/imei-checker"
       />
 

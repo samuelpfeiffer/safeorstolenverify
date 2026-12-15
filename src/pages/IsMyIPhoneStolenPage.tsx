@@ -6,7 +6,7 @@ import { ItemLandingPageTemplate } from '@/components/seo/ItemLandingPageTemplat
 const IsMyIPhoneStolenPage = () => {
  return (
  <ItemLandingPageTemplate
- title="Is This iPhone Stolen? Free iPhone IMEI Theft Check | SafeOrStolen"
+ title="Is This iPhone Stolen? iPhone IMEI Theft Check | SafeOrStolen"
  metaDescription="Check if a used iPhone is stolen before you buy: run the IMEI free, confirm Activation Lock is off in person, and spot the warning signs sellers try to hide."
  h1="Is This iPhone Stolen? Check the IMEI Before You Pay"
  itemType="iPhone"
@@ -33,7 +33,7 @@ const IsMyIPhoneStolenPage = () => {
  "Shows the make and model the IMEI belongs to, so you can spot a swapped or fake listing",
  "Searches SafeOrStolen theft reports for that IMEI",
  "Optional paid check against the carrier lost/stolen blacklist",
- "1 free check when you sign up, no credit card needed",
+ "A single check costs $4.99",
  "Every check is saved to your account with the date"
  ],
  process: [

@@ -21,7 +21,7 @@ const StolenGunDatabasePage = () => {
  return (
  <ItemLandingPageTemplate
  title="Stolen Gun Database Search: Check a Gun Serial Number | SafeOrStolen"
- metaDescription="Check a gun serial number against police theft records from 33 states and DC and live Ohio stolen-gun records, and spot altered serials. 1 free check when you sign up."
+ metaDescription="Check a gun serial number against police theft records from 33 states and DC and live Ohio stolen-gun records, and spot altered serials. A single check costs $4.99."
  h1="Stolen gun database search: check a firearm serial number"
  itemType="Firearm"
  searchType="firearm"
@@ -29,7 +29,7 @@ const StolenGunDatabasePage = () => {
  dateModified="2026-11-24"
  quickAnswer={{
  question: "Is there a stolen gun database the public can search?",
- answer: `Yes. SafeOrStolen lets private citizens search a gun's serial number against ${fmt(GUN_NATIONAL.total)} police theft and loss reports from 33 states and Washington, DC, plus live Ohio law-enforcement stolen-gun records and SafeOrStolen's own theft reports. Enter the serial from the frame or receiver; the first check is free. NCIC, the FBI's national file, can only be searched by police and licensed dealers.`,
+ answer: `Yes. SafeOrStolen lets private citizens search a gun's serial number against ${fmt(GUN_NATIONAL.total)} police theft and loss reports from 33 states and Washington, DC, plus live Ohio law-enforcement stolen-gun records and SafeOrStolen's own theft reports. Enter the serial from the frame or receiver. A single check costs $4.99. NCIC, the FBI's national file, can only be searched by police and licensed dealers.`,
  }}
  sections={[
  {
@@ -76,7 +76,7 @@ const StolenGunDatabasePage = () => {
  "Shows the make, model, and police department behind any match",
  "Flags guns that were stolen and later recovered",
  "Flags altered, obliterated, or missing serial numbers",
- "1 free check when you sign up",
+ "A single check costs $4.99",
  ],
 
  process: [

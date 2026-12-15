@@ -34,7 +34,7 @@ export default function BuyingUsedPhoneChecklist() {
           </p>
           <h3>2. Check it</h3>
           <p>
-            Run the IMEI on the <a href="/imei-checker">free IMEI check</a>. It shows the make and
+            Run the IMEI on the <a href="/imei-checker">IMEI check</a>. It shows the make and
             model, so you can confirm it matches the listing, and searches SafeOrStolen theft
             reports. For an expensive phone, add the paid lost/stolen
             blacklist check.

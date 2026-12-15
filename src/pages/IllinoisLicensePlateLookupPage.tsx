@@ -28,7 +28,7 @@ const IllinoisLicensePlateLookupPage = () => {
  howItWorks: "Type the plate exactly as shown, letters and numbers only, and pick Illinois. SafeOrStolen searches its theft reports and returns reported stolen, possible match, or no report found in the records searched. The check is saved to your account with the date. For year, make, model and open recalls, run the VIN from the dashboard or driver's door jamb.",
  whyCheck: "Plates are easy to move from one car to another, so check the VIN as well as the plate. Chicago's used-car market moves fast, and cars cross into Indiana and Wisconsin easily. Check the plate before you drive out, check the VIN when you see the car, and make sure the name on the Illinois title matches the seller's ID.",
  benefits: [
- "1 free check when you sign up, no credit card needed",
+ "A single check costs $4.99",
  "Searches SafeOrStolen theft reports",
  "Results in a few seconds, with every source listed",
  "Never shows owner names or addresses",
@@ -47,7 +47,7 @@ const IllinoisLicensePlateLookupPage = () => {
  faqs: [
  {
  question: "What is the most accurate license plate search in Illinois?",
- answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with your first check free. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. Chicago Police stolen-vehicle and stolen-plate records are searched on every check. It works the same in Chicago, Aurora, Naperville, Rockford and every other Illinois city.",
+ answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with $4.99 per check. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. Chicago Police stolen-vehicle and stolen-plate records are searched on every check. It works the same in Chicago, Aurora, Naperville, Rockford and every other Illinois city.",
  },
  {
  question: "Can I check if a car is stolen in Illinois using just the license plate?",
@@ -63,7 +63,7 @@ const IllinoisLicensePlateLookupPage = () => {
  },
  {
  question: "How much does an Illinois license plate lookup cost?",
- answer: "Your first SafeOrStolen check is free when you sign up, and no credit card is needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime. The same account checks VINs, so you can run the plate and the VIN on the same car."
+ answer: "$4.99 for 1 check or $10 a month for unlimited checks, cancel anytime. The same account checks VINs, so you can run the plate and the VIN on the same car."
  },
  {
  question: "What does SafeOrStolen search for an Illinois plate?",

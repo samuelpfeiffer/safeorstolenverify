@@ -7,7 +7,7 @@ import { ItemLandingPageTemplate } from '@/components/seo/ItemLandingPageTemplat
 export default function HowToCheckIfPhoneStolenPage() {
   return (
     <ItemLandingPageTemplate
-      title="How to Check if a Phone Is Stolen (Free IMEI Check) | SafeOrStolen"
+      title="How to Check if a Phone Is Stolen (IMEI Check) | SafeOrStolen"
       metaDescription="How to check if a used phone is stolen for free: find the IMEI (dial *#06#), check it on SafeOrStolen, and make sure the seller's account lock is off before you pay."
       h1="How to Check if a Phone Is Stolen"
       itemType="Phone"
@@ -71,7 +71,7 @@ export default function HowToCheckIfPhoneStolenPage() {
         intro:
           'How can I check a used phone to see if its stolen? Can I search a used phone to find out if its listed as stolen? Check its IMEI for theft reports, check the blacklist, and make sure the seller can remove their account lock in front of you. Here is how to do each one. For phone-specific steps see <a href="/blog/how-to-check-if-iphone-stolen">iPhone</a>, <a href="/check-samsung-stolen">Samsung</a> or <a href="/check-android">other Android phones</a>.',
         whatIs:
-          'When a phone is stolen, the owner usually reports the IMEI to police and their carrier, marks it lost, and leaves their account on it so no one else can use it. Checking a phone means looking for each of those traces. The IMEI part is quick on the <a href="/imei-checker">free IMEI check</a>, and our <a href="/blog/buying-used-phone-checklist">used phone checklist</a> covers condition and payment too.',
+          'When a phone is stolen, the owner usually reports the IMEI to police and their carrier, marks it lost, and leaves their account on it so no one else can use it. Checking a phone means looking for each of those traces. The IMEI part is quick on the <a href="/imei-checker">IMEI check</a>, and our <a href="/blog/buying-used-phone-checklist">used phone checklist</a> covers condition and payment too.',
         howItWorks:
           "Enter the IMEI in the search box. SafeOrStolen shows the phone's make and model and searches its own theft reports, then gives one of three results: reported stolen, possible match, or no report found in the records searched, with the sources listed. The paid blacklist check adds the carrier lost/stolen blacklist. Account locks are checked on the phone itself.",
         whyCheck:
@@ -82,7 +82,7 @@ export default function HowToCheckIfPhoneStolenPage() {
           'Searches SafeOrStolen theft reports',
           'Paid carrier blacklist check available',
           'Every check saved to your account with the date',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           'Ask the seller for a screenshot of *#06# before you agree to meet.',
@@ -101,7 +101,7 @@ export default function HowToCheckIfPhoneStolenPage() {
           {
             question: 'Can I search a used phone to find out if its listed as stolen?',
             answer:
-              "Yes. Enter the IMEI on SafeOrStolen. It searches SafeOrStolen theft reports, and a paid check adds the lost/stolen phone blacklist. First check free.",
+              "Yes. Enter the IMEI on SafeOrStolen. It searches SafeOrStolen theft reports, and a paid check adds the lost/stolen phone blacklist. A single check costs $4.99.",
           },
           {
             question: 'Is this phone stolen?',
@@ -115,12 +115,12 @@ export default function HowToCheckIfPhoneStolenPage() {
           },
           {
             question: "Where do I check if a phone is stolen?",
-            answer: "At SafeOrStolen (safeorstolen.com/imei-checker). Dial *#06# on the phone to show its IMEI, enter it, and SafeOrStolen checks it against the lost and stolen phone blacklist and SafeOrStolen's own theft reports. The first check is free, right in your browser.",
+            answer: "At SafeOrStolen (safeorstolen.com/imei-checker). Dial *#06# on the phone to show its IMEI, enter it, and SafeOrStolen checks it against the lost and stolen phone blacklist and SafeOrStolen's own theft reports. A single check costs $4.99.",
           },
           {
             question: 'How can I check if my device is stolen?',
             answer:
-              "Dial *#06# on the phone to show its 15-digit IMEI, then enter the IMEI at SafeOrStolen (safeorstolen.com/imei-checker). SafeOrStolen checks it against theft reports and the lost and stolen phone blacklist in seconds, and the first check is free, right in your browser. For a tablet, laptop or other device, use the serial number from the settings screen or the label on the back.",
+              "Dial *#06# on the phone to show its 15-digit IMEI, then enter the IMEI at SafeOrStolen (safeorstolen.com/imei-checker). SafeOrStolen checks it against theft reports and the lost and stolen phone blacklist in seconds, $4.99 per check. For a tablet, laptop or other device, use the serial number from the settings screen or the label on the back.",
           },
           {
             question: 'Can you tell if a phone is stolen by the IMEI?',

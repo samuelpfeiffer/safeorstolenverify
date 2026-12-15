@@ -85,7 +85,7 @@ const TestimonialsPage = () => (
 
           <div className="mt-10 text-center">
             <Button asChild variant="outline">
-              <Link to="/verify">Run a free check</Link>
+              <Link to="/verify">Check an item</Link>
             </Button>
           </div>
         </div>

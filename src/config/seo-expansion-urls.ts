@@ -123,7 +123,7 @@ export const LONG_TAIL_PAGES: SEOUrl[] = [
  // Comparison pages (vs competitors)
  { path: '/vs-imei-checker', priority: 0.7, changefreq: 'monthly', title: 'SafeOrStolen vs IMEI Checkers', category: 'comparison' },
  { path: '/cheaper-than-carfax', priority: 0.8, changefreq: 'monthly', title: 'Cheaper Alternative to Carfax', category: 'comparison' },
- { path: '/free-vin-check-alternative', priority: 0.9, changefreq: 'monthly', title: 'Free VIN Check Alternative', category: 'comparison' },
+ { path: '/free-vin-check-alternative', priority: 0.9, changefreq: 'monthly', title: 'VIN Check Alternative', category: 'comparison' },
 ];
 
 // ============= USE CASE PAGES (100+ pages) =============

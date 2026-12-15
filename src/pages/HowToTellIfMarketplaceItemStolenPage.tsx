@@ -91,13 +91,13 @@ export default function HowToTellIfMarketplaceItemStolenPage() {
         howItWorks:
           'Get the number from the seller and type it into the search box. SafeOrStolen searches its own theft reports, plus police firearm theft records for guns, a national stolen-bicycle registry for bikes, and Arizona law-enforcement records for Arizona vehicles. You see "reported stolen", "possible match" or "no report found in the records searched", with every source listed, and the check is saved to your account with the date.',
         whyCheck:
-          'If you buy something stolen, police can take it back and return it to the owner, and you usually lose what you paid. A check before the meetup costs a few seconds and gives you a dated record that you looked. The first check is free when you sign up.',
+          'If you buy something stolen, police can take it back and return it to the owner, and you usually lose what you paid. A check before the meetup costs a few seconds and gives you a dated record that you looked. A single check costs $4.99.',
         benefits: [
           'One search box for serial numbers, IMEIs and VINs',
           'Checks SafeOrStolen theft reports, with every source listed',
           'Extra sources for guns, bikes, phones and Arizona vehicles',
           'Each check saved to your account with the date',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           'Ask the seller for the serial number, IMEI or VIN in the marketplace chat.',

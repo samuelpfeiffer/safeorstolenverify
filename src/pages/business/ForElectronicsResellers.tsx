@@ -50,7 +50,7 @@ const FAQS = [
   {
     question: 'How much does it cost a reseller?',
     answer:
-      '1 free check when you sign up, no credit card needed. Then $4.99 for 1 check, or $10 a month for unlimited checks. Cancel anytime; the monthly plan has a 30-day refund. If you need more blacklist searches than that, email safeorstolenmail@gmail.com.',
+      '$4.99 for 1 check, or $10 a month for unlimited checks. Cancel anytime; the monthly plan has a 30-day refund. If you need more blacklist searches than that, email safeorstolenmail@gmail.com.',
   },
 ];
 
@@ -99,7 +99,7 @@ const ForElectronicsResellers = () => {
               <Button size="lg" asChild><Link to="/bulk-check">Check a list of IMEIs</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/imei-checker">Check one IMEI</Link></Button>
             </div>
-            <p className="text-sm text-muted-foreground mt-4">1 free check · No credit card · Updated {UPDATED}</p>
+            <p className="text-sm text-muted-foreground mt-4">$4.99 per check · Updated {UPDATED}</p>
           </div>
         </section>
 

@@ -10,7 +10,7 @@ const OfferupVerifyNotStolen = () => {
   const faqs = [
     {
       question: "How do I check if an OfferUp item is stolen?",
-      answer: "Message the seller through OfferUp and ask for the IMEI (phones), VIN (vehicles) or serial number (electronics, bikes, tools). Enter it on SafeOrStolen (safeorstolen.com/offerup-verify-not-stolen). It searches SafeOrStolen's theft reports, plus police records for guns and a national stolen-bicycle registry for bikes. Your first check is free."
+      answer: "Message the seller through OfferUp and ask for the IMEI (phones), VIN (vehicles) or serial number (electronics, bikes, tools). Enter it on SafeOrStolen (safeorstolen.com/offerup-verify-not-stolen). It searches SafeOrStolen's theft reports, plus police records for guns and a national stolen-bicycle registry for bikes. A single check costs $4.99."
     },
     {
       question: "Does OfferUp verify items aren't stolen?",
@@ -50,7 +50,7 @@ const OfferupVerifyNotStolen = () => {
   return (
     <>
       <PageSEO
-        title="OfferUp Verify Item Not Stolen - Free Check"
+        title="OfferUp Verify Item Not Stolen - Check an item"
         description="Check if OfferUp items are stolen before buying. Free IMEI, VIN, and serial number verification. Protect yourself from stolen goods on OfferUp marketplace."
         keywords="offerup stolen item check, verify offerup item, offerup safety"
         canonical="/offerup-verify-not-stolen"
@@ -71,7 +71,7 @@ const OfferupVerifyNotStolen = () => {
             
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
               OfferUp doesn't check whether items are stolen. Ask the seller for the serial number, IMEI or VIN
-              and check it on SafeOrStolen before you meet. Your first check is free.
+              and check it on SafeOrStolen before you meet. A single check costs $4.99.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

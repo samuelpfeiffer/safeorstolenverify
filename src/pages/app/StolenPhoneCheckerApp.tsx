@@ -9,7 +9,7 @@ const StolenPhoneCheckerApp = () => {
  <>
  <PageSEO
  title="Stolen Phone Checker App: Check an IMEI Before Buying | SafeOrStolen"
- description="Free stolen phone checker web app. Scan or type a phone's IMEI at the meetup and see the model, theft reports in a few seconds."
+ description="stolen phone checker web app. Scan or type a phone's IMEI at the meetup and see the model, theft reports in a few seconds."
  keywords="stolen phone checker app, IMEI checker app free, check if phone is stolen app, phone blacklist checker app, stolen iPhone checker, stolen Samsung checker"
  canonical="/app/stolen-phone-checker"
  structuredData={{
@@ -40,7 +40,7 @@ const StolenPhoneCheckerApp = () => {
  <div className="container mx-auto max-w-4xl text-center">
  <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
  <Smartphone className="w-4 h-4" />
- Free Stolen Phone Checker Web App
+ Stolen Phone Checker Web App
  </div>
 
  <h1 className="text-4xl md:text-5xl font-bold mb-6">
@@ -194,11 +194,11 @@ const StolenPhoneCheckerApp = () => {
  <section className="py-20 px-4">
  <div className="container mx-auto max-w-2xl text-center">
  <h2 className="text-3xl font-bold mb-4">
- Get the free stolen phone checker
+ Get the stolen phone checker
  </h2>
  <p className="text-muted-foreground mb-8">
  The same account also checks vehicles, license plates, electronics, power tools, firearms and bicycles.
- Your first check is free, then $4.99 for 1 check or $10 a month for unlimited checks.
+ A single check costs $4.99, or $10 a month for unlimited checks.
  </p>
  <Button size="lg" className="text-lg px-8" asChild>
  <Link to="/app">

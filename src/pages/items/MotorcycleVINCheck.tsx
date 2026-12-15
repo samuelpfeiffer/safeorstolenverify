@@ -4,7 +4,7 @@ const MotorcycleVINCheck = () => {
  return (
  <SEOLandingPageTemplate
  title="Check if Motorcycle is Stolen by VIN - Free Verification | SafeOrStolen"
- metaDescription="Verify any motorcycle isn't stolen before buying. Free VIN check for Harley-Davidson, Honda, Yamaha, Kawasaki. Search stolen motorcycle database instantly."
+ metaDescription="Verify any motorcycle isn't stolen before buying. VIN check for Harley-Davidson, Honda, Yamaha, Kawasaki. Search stolen motorcycle database instantly."
  h1="Check if Motorcycle is Stolen - Free VIN Verification"
  keywords={[
  'motorcycle stolen check',
@@ -33,7 +33,7 @@ const MotorcycleVINCheck = () => {
  whatIsContent="Every motorcycle has a 17-character VIN (Vehicle Identification Number) stamped on the frame. When a motorcycle is stolen, its VIN might be reported. Motorcycles are stolen at nearly twice the rate of cars, making verification essential. Our service checks publicly available information, SafeOrStolen's reports, and uses AI analysis to help ensure you're not buying stolen property."
  howItWorksSteps={[
  "Find the VIN: Usually on the steering neck (right side), frame near the engine, or on registration documents",
- "Enter the 17-character VIN into our free verification tool",
+ "Enter the 17-character VIN into our verification tool",
  "Our system analyzes SafeOrStolen reports and uses AI to check for reported theft instantly",
  "Get results in 3 seconds - see if the motorcycle is CLEAR or STOLEN"
  ]}
@@ -68,7 +68,7 @@ const MotorcycleVINCheck = () => {
  }
  ]}
  ctaTitle="Don't Risk Buying a Stolen Motorcycle"
- ctaDescription="A free VIN check takes 3 seconds and could save you from losing your bike to police recovery."
+ ctaDescription="A VIN check takes 3 seconds and could save you from losing your bike to police recovery."
  relatedLinks={[
  { title: "Car VIN Check", href: "/vin-checker" },
  { title: "VIN Checker", href: "/vin-checker" },

@@ -28,7 +28,7 @@ const CaliforniaLicensePlateLookupPage = () => {
  "Check a California plate for SafeOrStolen theft reports",
  "No owner names or personal details shown",
  "Results in a few seconds, saved to your account",
- "1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited"
+ "$4.99 for 1 check or $10 a month unlimited"
  ],
  process: [
  "Write down the California plate exactly as shown",
@@ -40,7 +40,7 @@ const CaliforniaLicensePlateLookupPage = () => {
  faqs: [
  {
  question: "What is the most accurate license plate search in California?",
- answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with your first check free. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in Los Angeles, San Diego, San Jose, San Francisco and every other California city.",
+ answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with $4.99 per check. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in Los Angeles, San Diego, San Jose, San Francisco and every other California city.",
  },
  {
  question: "Can I check if a car is stolen in California using the license plate?",

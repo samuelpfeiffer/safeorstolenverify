@@ -38,7 +38,7 @@ const FAQS = [
   {
     question: 'How much does a verification certificate cost?',
     answer:
-      'The check comes first: 1 free check when you sign up, then $4.99 for 1 check or $10 a month for unlimited checks. The certificate is $4.99 on top, or free if you are on the monthly plan. You can add one up to 30 days after the check, and each check gets one certificate.',
+      'The check comes first: $4.99 for 1 check or $10 a month for unlimited checks. The certificate is $4.99 on top, or free if you are on the monthly plan. You can add one up to 30 days after the check, and each check gets one certificate.',
   },
   {
     question: 'What else should I show buyers besides the certificate?',
@@ -107,7 +107,7 @@ export default function ForSellers() {
               <Button size="lg" asChild><Link to="/verify">Check your item</Link></Button>
               <Button size="lg" variant="outline" asChild><Link to="/proof-of-purchase">About the certificate</Link></Button>
             </div>
-            <p className="text-sm text-muted-foreground mt-4">1 free check · No credit card · Updated {UPDATED}</p>
+            <p className="text-sm text-muted-foreground mt-4">$4.99 per check · Updated {UPDATED}</p>
           </div>
         </section>
 

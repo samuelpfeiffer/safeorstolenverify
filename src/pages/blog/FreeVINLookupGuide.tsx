@@ -12,18 +12,18 @@ const FreeVINLookupGuide = () => {
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Free VIN Lookup 2026 - Check Any Vehicle Before Buying",
+ "headline": "VIN Lookup 2026 - Check Any Vehicle Before Buying",
  "author": { "@type": "Person", "name": "Samuel Pfeiffer" },
  "publisher": { "@type": "Organization", "name": "SafeOrStolen", "logo": { "@type": "ImageObject", "url": "https://safeorstolen.com/sos-logo.png" } },
  "datePublished": "2026-03-01",
  "dateModified": "2026-09-23",
- "description": "How to run a free VIN lookup in 2026: where to find the VIN, what a SafeOrStolen check shows (theft reports, year, make, model, open recalls), and which official checks to run yourself before you buy.",
+ "description": "How to run a VIN lookup in 2026: where to find the VIN, what a SafeOrStolen check shows (theft reports, year, make, model, open recalls), and which official checks to run yourself before you buy.",
  "mainEntityOfPage": "https://safeorstolen.com/blog/free-vin-lookup-guide"
  },
  {
  "@context": "https://schema.org",
  "@type": "HowTo",
- "name": "How to Run a Free VIN Lookup",
+ "name": "How to Run a VIN Lookup",
  "step": [
  { "@type": "HowToStep", "position": 1, "name": "Find the VIN", "text": "Locate the 17-character VIN on the dashboard (driver's side), driver's door jamb, or vehicle registration." },
  { "@type": "HowToStep", "position": 2, "name": "Enter the VIN", "text": "Go to safeorstolen.com/verify and paste the 17-character VIN. The search box recognizes it as a VIN, so there's nothing to pick from a menu." },
@@ -36,7 +36,7 @@ const FreeVINLookupGuide = () => {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Is VIN lookup really free?", "acceptedAnswer": { "@type": "Answer", "text": "You get 1 free check with a free SafeOrStolen account and no credit card. After that $4.99 gets you 1 more check, or $10 a month covers unlimited checks and you can cancel anytime. Cars, trucks, motorcycles and RVs all use the same 17-character VIN check." } },
+ { "@type": "Question", "name": "Is VIN lookup really free?", "acceptedAnswer": { "@type": "Answer", "text": "With a free SafeOrStolen account, a single check costs $4.99, or $10 a month covers unlimited checks and you can cancel anytime. Cars, trucks, motorcycles and RVs all use the same 17-character VIN check." } },
  { "@type": "Question", "name": "What databases does a VIN check search?", "acceptedAnswer": { "@type": "Answer", "text": "A SafeOrStolen VIN check searches SafeOrStolen theft reports, decodes the year, make and model, and lists open safety recalls. every VIN, from any state, is also checked against Arizona, Alaska and Chicago police stolen-vehicle records. Before you pay, match the VIN to the paper title and the seller's ID." } },
  { "@type": "Question", "name": "Where do I find the VIN on a car?", "acceptedAnswer": { "@type": "Answer", "text": "The VIN is located on the dashboard (visible through the windshield on the driver's side), the driver's door jamb sticker, the vehicle registration, and the insurance card." } },
  { "@type": "Question", "name": "Can I check a VIN before meeting the seller?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Ask the seller to text you the VIN before you drive out. If they refuse, treat that as a red flag. Paste it into safeorstolen.com/verify and you'll have a result in a few seconds, then match it to the dashboard and door jamb when you see the car." } },
@@ -49,8 +49,8 @@ const FreeVINLookupGuide = () => {
  return (
  <>
  <PageSEO
- title="Free VIN Lookup 2026 - Check If Car Is Stolen Before Buying | SafeOrStolen"
- description="Free VIN lookup to check if a car is stolen: SafeOrStolen theft reports, web results, year, make, model and open recalls in seconds, plus NICB and NMVTIS steps."
+ title="VIN Lookup 2026 - Check If Car Is Stolen Before Buying | SafeOrStolen"
+ description="VIN lookup to check if a car is stolen: SafeOrStolen theft reports, web results, year, make, model and open recalls in seconds, plus NICB and NMVTIS steps."
  keywords="free VIN lookup, VIN check free, check if car stolen, VIN number lookup, stolen car check, free vehicle history check, VIN decoder, NICB VIN check, is my car stolen"
  canonical="/blog/free-vin-lookup-guide"
  structuredData={structuredData}
@@ -63,7 +63,7 @@ const FreeVINLookupGuide = () => {
  <span className="mx-2">›</span>
  <Link to="/blog" className="hover:text-foreground">Blog</Link>
  <span className="mx-2">›</span>
- <span className="text-foreground">Free VIN Lookup Guide</span>
+ <span className="text-foreground">VIN Lookup Guide</span>
  </nav>
 
  <div className="mb-4 flex items-center gap-3 text-sm text-muted-foreground">
@@ -76,14 +76,14 @@ const FreeVINLookupGuide = () => {
 
  <AuthorByline />
 <h1 className="text-4xl md:text-5xl font-black text-foreground mb-6 leading-tight">
- Free VIN Lookup 2026: Check If Any Vehicle Is Stolen Before Buying
+ VIN Lookup 2026: Check If Any Vehicle Is Stolen Before Buying
  </h1>
 
  <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
  Stolen cars get resold on Craigslist, Facebook Marketplace and small lots, sometimes wearing a cloned VIN. If the car you buy turns out to be stolen, police can take it back and your money usually goes with it. A VIN lookup takes a few seconds, so run it before you hand over cash.
  </p>
 
- <BlogHeroImage src={blogImages.freeVin} alt="Person holding phone showing free VIN check at car dealership - free VIN lookup guide" />
+ <BlogHeroImage src={blogImages.freeVin} alt="Person holding phone showing VIN check at car dealership - VIN lookup guide" />
 
  {/* AI-citeable summary */}
  <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 mb-10">
@@ -92,7 +92,7 @@ const FreeVINLookupGuide = () => {
  <span className="font-bold text-foreground">Quick Answer</span>
  </div>
  <p className="text-muted-foreground text-sm">
- Enter the 17-character VIN at safeorstolen.com/verify. SafeOrStolen searches its own theft reports, decodes the year, make and model, and lists open safety recalls; every VIN, from any state, is also checked against Arizona, Alaska and Chicago police stolen-vehicle records. 1 free check, then $4.99 for 1 check or $10 a month unlimited.
+ Enter the 17-character VIN at safeorstolen.com/verify. SafeOrStolen searches its own theft reports, decodes the year, make and model, and lists open safety recalls; every VIN, from any state, is also checked against Arizona, Alaska and Chicago police stolen-vehicle records. $4.99 for 1 check or $10 a month unlimited.
  </p>
  </div>
 
@@ -101,7 +101,7 @@ const FreeVINLookupGuide = () => {
  <h2 className="text-xl font-black text-foreground mb-2">Check a VIN Right Now — Free</h2>
  <p className="text-muted-foreground text-sm mb-4">Enter any 17-character VIN. Results in a few seconds, with every source listed.</p>
  <Button asChild size="lg" className="font-bold gap-2">
- <Link to="/verify"><Search className="w-4 h-4" /> Free VIN Lookup</Link>
+ <Link to="/verify"><Search className="w-4 h-4" /> VIN Lookup</Link>
  </Button>
  </div>
 
@@ -143,7 +143,7 @@ const FreeVINLookupGuide = () => {
  </p>
  </div>
 
- <h2 className="text-2xl font-black text-foreground mt-12 mb-4">How to Run a Free VIN Lookup on SafeOrStolen</h2>
+ <h2 className="text-2xl font-black text-foreground mt-12 mb-4">How to Run a VIN Lookup on SafeOrStolen</h2>
  <div className="space-y-6 my-8">
  {[
  { step: '1', title: 'Get the VIN', desc: 'Ask the seller to send you the VIN before you drive to see the vehicle. If they refuse, walk away — legitimate sellers have nothing to hide.' },
@@ -240,9 +240,9 @@ const FreeVINLookupGuide = () => {
  {/* CTA */}
  <div className="bg-primary text-primary-foreground rounded-2xl p-8 text-center mt-12">
  <h2 className="text-2xl font-black mb-3">Check Any VIN — Free</h2>
- <p className="opacity-90 mb-6">1 free VIN lookup. No credit card. Results in a few seconds, with every source listed.</p>
+ <p className="opacity-90 mb-6">1 VIN lookup. No credit card. Results in a few seconds, with every source listed.</p>
  <Button asChild size="lg" variant="secondary" className="font-bold gap-2">
- <Link to="/verify"><Search className="w-4 h-4" /> Run Free VIN Lookup</Link>
+ <Link to="/verify"><Search className="w-4 h-4" /> Run VIN Lookup</Link>
  </Button>
  </div>
 

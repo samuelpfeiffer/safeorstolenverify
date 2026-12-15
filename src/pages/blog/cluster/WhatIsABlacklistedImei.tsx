@@ -102,7 +102,7 @@ export default function WhatIsABlacklistedImei() {
           <p>
             Ask the seller to dial <code>*#06#</code> and send a screenshot. Then run the IMEI
             through a blacklist check before you meet. On SafeOrStolen the blacklist check is a
-            paid check, and the <a href="/imei-checker">free IMEI check</a> separately shows the
+            paid check, and the <a href="/imei-checker">IMEI check</a> separately shows the
             model and searches theft reports. In the US, CTIA's free
             Stolen Phone Checker is another place to look; SafeOrStolen doesn't query it for you.
           </p>
@@ -153,7 +153,7 @@ export default function WhatIsABlacklistedImei() {
         {
           question: 'How do I check if a phone is blacklisted?',
           answer:
-            "Get the IMEI by dialing *#06# and run a blacklist check. SafeOrStolen (safeorstolen.com/imei-checker) offers a paid lost/stolen blacklist check, and its free check shows the model and searches theft reports. In the US, CTIA's free Stolen Phone Checker is another option.",
+            "Get the IMEI by dialing *#06# and run a blacklist check. SafeOrStolen (safeorstolen.com/imei-checker) offers a paid lost/stolen blacklist check, and its free check shows the model and searches theft reports. In the US, CTIA's Stolen Phone Checker is another option.",
         },
         {
           question: 'Can a blacklisted phone be tracked?',

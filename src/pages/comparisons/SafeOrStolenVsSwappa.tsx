@@ -27,7 +27,7 @@ const SafeOrStolenVsSwappa = () => {
           "item": {
             "@type": "Service",
             "name": "SafeOrStolen",
-            "description": "Free stolen item verification platform"
+            "description": "stolen-item verification platform"
           }
         },
         {
@@ -210,8 +210,7 @@ const SafeOrStolenVsSwappa = () => {
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                          1 free check when you sign up, no credit card needed
-                        </li>
+                          $4.99 per check</li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
                           Paid carrier blacklist check for phones (up to 20 a month on the $10 plan)
@@ -352,7 +351,7 @@ const SafeOrStolenVsSwappa = () => {
             <h2 className="text-3xl font-bold mb-6">Verify Any Item, Anywhere</h2>
             <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
               SafeOrStolen works wherever you found the item: Facebook Marketplace, Craigslist,
-              OfferUp or an in-person sale. Your first check is free.
+              OfferUp or an in-person sale. A single check costs $4.99.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button asChild size="lg" variant="secondary" className="font-semibold">

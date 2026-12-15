@@ -7,7 +7,7 @@ const PennsylvaniaLicensePlateLookupPage = () => {
     <>
     <ItemLandingPageTemplate
       title="Pennsylvania License Plate Lookup - Free PA Stolen Vehicle Check | SafeOrStolen"
-      metaDescription="Pennsylvania license plate lookup: check if a PA plate or VIN shows up in SafeOrStolen theft reports in a few seconds. 1 free check."
+      metaDescription="Pennsylvania license plate lookup: check if a PA plate or VIN shows up in SafeOrStolen theft reports in a few seconds. A single check costs $4.99."
       h1="Pennsylvania License Plate Lookup - Check a PA Car Before You Buy"
       itemType="Vehicle"
       searchType="plate"
@@ -36,7 +36,7 @@ const PennsylvaniaLicensePlateLookupPage = () => {
           "Result in a few seconds, with every source listed",
           "Never shows owner names",
           "Each check saved to your account with the date",
-          "1 free check, then $4.99 for 1 check or $10 a month unlimited"
+          "$4.99 for 1 check or $10 a month unlimited"
         ],
 
         process: [
@@ -79,7 +79,7 @@ const PennsylvaniaLicensePlateLookupPage = () => {
           },
           {
             question: "Is the Pennsylvania license plate lookup free?",
-            answer: "Your first check is free with a free SafeOrStolen account, no credit card. After that a check is $4.99, or $10 a month for unlimited checks, cancel anytime."
+            answer: "$4.99, or $10 a month for unlimited checks, cancel anytime."
           }
         ]
       }}

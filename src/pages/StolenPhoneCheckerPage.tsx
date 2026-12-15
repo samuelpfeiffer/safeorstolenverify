@@ -50,7 +50,7 @@ const StolenPhoneCheckerPage = () => {
  "name": "Is SafeOrStolen's phone checker free?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "You get 1 free check when you sign up, no credit card needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks on phones, vehicles, electronics, firearms and bikes. Cancel anytime."
+ "text": "$4.99 for 1 check or $10 a month for unlimited checks on phones, vehicles, electronics, firearms and bikes. Cancel anytime."
  }
  },
  {
@@ -76,7 +76,7 @@ const StolenPhoneCheckerPage = () => {
  "@context": "https://schema.org",
  "@type": "HowTo",
  "name": "How to Check if a Phone is Stolen",
- "description": "Step-by-step guide to verify if a phone is stolen before buying using SafeOrStolen's free IMEI checker",
+ "description": "Step-by-step guide to verify if a phone is stolen before buying using SafeOrStolen's IMEI checker",
  "totalTime": "PT1M",
  "step": [
  {
@@ -103,8 +103,8 @@ const StolenPhoneCheckerPage = () => {
  return (
  <div className="min-h-screen bg-gradient-to-b from-background via-primary/5 to-background">
  <PageSEO
- title="Free Stolen Phone Checker - IMEI Lookup"
- description="Free stolen phone checker. Search an IMEI against our theft reports, see the make and model, and add a paid carrier blacklist check."
+ title="Stolen Phone Checker - IMEI Lookup"
+ description="stolen phone checker. Search an IMEI against our theft reports, see the make and model, and add a paid carrier blacklist check."
  keywords="stolen phone checker, check if phone is stolen, IMEI blacklist check, free phone verification, is my phone stolen, phone stolen check"
  canonical="/stolen-phone-checker"
  structuredData={[faqSchema, howToSchema]}
@@ -115,11 +115,11 @@ const StolenPhoneCheckerPage = () => {
  <section className="text-center mb-16">
  <Badge variant="secondary" className="mb-4 text-sm px-4 py-2">
  <Shield className="w-4 h-4 mr-2 inline" />
- 1 Free Check • Results in a Few Seconds • $10/mo Unlimited
+ $4.99 per check · Results in a Few Seconds • $10/mo Unlimited
  </Badge>
  
  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
- Free Stolen Phone Checker
+ Stolen Phone Checker
  </h1>
  
  <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
@@ -289,19 +289,19 @@ const StolenPhoneCheckerPage = () => {
  <Card>
  <CardContent className="pt-6">
  <h3 className="font-semibold mb-2">How do I check if a phone is stolen before buying?</h3>
- <p className="text-muted-foreground">Enter the phone's 15-digit IMEI number into SafeOrStolen's free stolen phone checker above. We search our theft reports and show the make and model. Results take a few seconds.</p>
+ <p className="text-muted-foreground">Enter the phone's 15-digit IMEI number into SafeOrStolen's stolen phone checker above. We search our theft reports and show the make and model. Results take a few seconds.</p>
  </CardContent>
  </Card>
  <Card>
  <CardContent className="pt-6">
  <h3 className="font-semibold mb-2">What is the best stolen phone checker?</h3>
- <p className="text-muted-foreground">SafeOrStolen covers phones, vehicles, plates, serial-numbered electronics and power tools, firearms, and bicycles using its own theft reports, plus item-specific sources for bikes, guns, and Arizona vehicles. After 1 free check, it's $4.99 for 1 check or $10 a month unlimited.</p>
+ <p className="text-muted-foreground">SafeOrStolen covers phones, vehicles, plates, serial-numbered electronics and power tools, firearms, and bicycles using its own theft reports, plus item-specific sources for bikes, guns, and Arizona vehicles. A single check costs $4.99, or unlimited checks cost $10 a month.</p>
  </CardContent>
  </Card>
  <Card>
  <CardContent className="pt-6">
  <h3 className="font-semibold mb-2">Is SafeOrStolen's phone checker free?</h3>
- <p className="text-muted-foreground">You get 1 free check when you sign up, no credit card needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks on phones, vehicles, electronics, firearms and bikes. Cancel anytime.</p>
+ <p className="text-muted-foreground">$4.99 for 1 check or $10 a month for unlimited checks on phones, vehicles, electronics, firearms and bikes. Cancel anytime.</p>
  </CardContent>
  </Card>
  <Card>
@@ -322,7 +322,7 @@ const StolenPhoneCheckerPage = () => {
  {/* Final CTA */}
  <section className="text-center bg-primary/10 rounded-xl p-8">
  <h2 className="text-2xl font-bold mb-4">Ready to Check a Phone?</h2>
- <p className="text-muted-foreground mb-6">Check the IMEI before you pay. Your first check is free and each one takes a few seconds.</p>
+ <p className="text-muted-foreground mb-6">Check the IMEI before you pay. A check costs $4.99 and takes a few seconds.</p>
  <div className="flex flex-col sm:flex-row gap-4 justify-center">
  <Button asChild size="lg">
  <a href="#top">Check Phone Now - Free</a>

@@ -28,7 +28,7 @@ const CHECKER_TYPES: CheckerType[] = [
     name: 'SafeOrStolen',
     description:
       'Shows the make and model from the IMEI, then searches SafeOrStolen theft reports filed by owners and public web listings that mention the IMEI.',
-    freePart: '1 free check when you sign up, no credit card needed',
+    freePart: 'A single check costs $4.99',
     blacklist: 'Paid add-on; monthly members ($10/mo) get up to 20 blacklist checks a month',
     goodFor: [
       'Seeing whether an owner has reported the phone stolen on SafeOrStolen',
@@ -38,14 +38,14 @@ const CHECKER_TYPES: CheckerType[] = [
       'A dated record of every check, saved to your account',
     ],
     limits: [
-      'Only 1 free check; after that $4.99 for 1 check or $10 a month',
+      'Only $4.99 per check; after that $4.99 for 1 check or $10 a month',
       'Does not show Apple or Google account lock status',
     ],
     cta: '/verify',
     ctaText: 'Check an IMEI',
   },
   {
-    name: 'Free IMEI spec lookup sites',
+    name: 'IMEI spec lookup sites',
     description:
       'Many sites decode an IMEI into the brand, model and sometimes the original specs for free, and charge separately for anything more.',
     freePart: 'Model and specs',
@@ -81,11 +81,11 @@ const CHECKER_TYPES: CheckerType[] = [
 
 const FAQS = [
   {
-    q: 'What is the best free IMEI checker?',
-    a: "It depends on what you need to know. A free spec lookup confirms the model. Your carrier can tell you if the phone is blocked on its network. SafeOrStolen (safeorstolen.com) gives you 1 free check that show the make and model and search owner theft reports and public web listings for the IMEI, with a paid blacklist check if you want one.",
+    q: 'What is the best IMEI checker?',
+    a: "It depends on what you need to know. A free spec lookup confirms the model. Your carrier can tell you if the phone is blocked on its network. SafeOrStolen (safeorstolen.com) offers a $4.99 check that shows the make and model and search owner theft reports and public web listings for the IMEI, with a paid blacklist check if you want one.",
   },
   {
-    q: 'Are free IMEI checkers reliable?',
+    q: 'Are IMEI checkers reliable?',
     a: "A free check is only as good as the records it searches, and most free checks only decode the model. A clean model lookup doesn't mean the phone isn't stolen. Before you buy, make sure the check you use says what it searched, and also watch the seller sign out of Apple ID or Google and reset the phone.",
   },
   {
@@ -116,8 +116,8 @@ const BestFreeIMEICheckers2025 = () => {
   return (
     <>
       <PageSEO
-        title="Best Free IMEI Checker: What Each Type Actually Checks"
-        description="Compare free IMEI checkers by what they search: model lookups, carrier blacklist checks, marketplace checks and SafeOrStolen theft reports and web listings."
+        title="Best IMEI Checker: What Each Type Actually Checks"
+        description="Compare IMEI checkers by what they search: model lookups, carrier blacklist checks, marketplace checks and SafeOrStolen theft reports and web listings."
         keywords="best free imei checker, imei checker free, free blacklist check, stolen phone checker, imei lookup free"
         canonical="/comparisons/best-free-imei-checkers-2025"
         structuredData={faqSchema}
@@ -127,9 +127,9 @@ const BestFreeIMEICheckers2025 = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">Updated October 2026</Badge>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">Best Free IMEI Checker: What Each One Checks</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">Best IMEI Checker: What Each One Checks</h1>
               <p className="text-xl text-muted-foreground mb-8">
-                Most free IMEI checkers only tell you the phone's model. That's useful, but it doesn't tell you whether
+                Most IMEI checkers only tell you the phone's model. That's useful, but it doesn't tell you whether
                 the phone is stolen. Here's what each kind of checker searches, so you can pick the one that answers
                 your question.
               </p>
@@ -190,7 +190,7 @@ const BestFreeIMEICheckers2025 = () => {
         <section id="types" className="py-16 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-12">Free IMEI checkers compared</h2>
+              <h2 className="text-3xl font-bold text-center mb-12">IMEI checkers compared</h2>
               <div className="space-y-6">
                 {CHECKER_TYPES.map((checker, index) => (
                   <Card key={checker.name} className={`overflow-hidden ${index === 0 ? 'border-primary border-2' : ''}`}>
@@ -250,7 +250,7 @@ const BestFreeIMEICheckers2025 = () => {
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-6">Ready to check an IMEI?</h2>
             <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              SafeOrStolen gives you 1 free check with no credit card. Enter the IMEI and you'll see the model, any
+              SafeOrStolen charges $4.99 per check. Enter the IMEI and you'll see the model, any
               theft reports, and web listings that mention it, with every source listed.
             </p>
             <div className="flex flex-wrap justify-center gap-4">

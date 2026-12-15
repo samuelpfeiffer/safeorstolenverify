@@ -176,14 +176,14 @@ export const StateVinPageTemplate = ({
  
  <h2>Related Resources</h2>
  <ul>
- <li><a href="/vin-checker">Free VIN Checker</a></li>
+ <li><a href="/vin-checker">VIN Checker</a></li>
  <li><a href="/license-plate-lookup">{state} License Plate Lookup</a></li>
  <li><a href="/imei-checker">IMEI Checker</a></li>
  <li><a href="/verify">Verify Any Item</a></li>
  <li><a href="/pricing">Pricing - From $4.99 for 1 check</a></li>
  </ul>
  
- <p>Check a {state} VIN before you buy. <a href="/verify">Run a check</a>: 1 free check, then $4.99 for 1 check or $10 a month unlimited.</p>
+ <p>Check a {state} VIN before you buy. <a href="/verify">Run a check</a>: $4.99 for 1 check or $10 a month unlimited.</p>
  </div>
  </div>
  </noscript>
@@ -270,7 +270,7 @@ export const StateVinPageTemplate = ({
  <div className="space-y-6">
  {[
  `Find the 17-character VIN on the ${state} vehicle's dashboard, door jamb, or title document`,
- "Enter the VIN into SafeOrStolen's free verification tool",
+ "Enter the VIN into SafeOrStolen's verification tool",
   checkSummary,
   "Review the result and compare the VIN across the vehicle and its documents before purchasing"
  ].map((step, index) => (
@@ -408,7 +408,7 @@ export const StateVinPageTemplate = ({
  <p className="text-sm text-muted-foreground">Check {stateCode} vehicles by plate number</p>
  </Link>
  <Link to="/vin-checker" className="p-6 bg-card rounded-lg hover:shadow-lg transition-shadow">
- <h3 className="font-bold mb-2">Free VIN Checker</h3>
+ <h3 className="font-bold mb-2">VIN Checker</h3>
  <p className="text-sm text-muted-foreground">Check a VIN from any state</p>
  </Link>
  <Link to="/imei-checker" className="p-6 bg-card rounded-lg hover:shadow-lg transition-shadow">
@@ -438,7 +438,7 @@ export const StateVinPageTemplate = ({
  <div className="max-w-4xl mx-auto text-center">
  <h2 className="text-3xl font-bold mb-4">Check Any {state} VIN</h2>
  <p className="text-lg text-muted-foreground mb-8">
-  1 free check, then $4.99 for 1 check or $10 a month unlimited. Every result lists the sources searched.
+  $4.99 for 1 check or $10 a month unlimited. Every result lists the sources searched.
  </p>
  <div className="flex gap-4 justify-center flex-wrap">
  <Link to="/verify">

@@ -25,7 +25,7 @@ export const ServiceOfferSchema = () => {
         "priceCurrency": "USD",
         "price": "0",
         "priceValidUntil": "2027-12-31",
-        "description": "1 free verification included",
+        "description": "$4.99 per check",
         "availability": "https://schema.org/InStock"
       }
     },

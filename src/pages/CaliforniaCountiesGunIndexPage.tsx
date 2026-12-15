@@ -106,7 +106,7 @@ export default function CaliforniaCountiesGunIndexPage() {
               the {withPages} counties with {CA_COUNTY_MIN_FOR_PAGE} or more reports.
             </p>
             <InlineSerialCheck type="firearm" placeholder="Enter a gun's serial number" />
-            <p className="text-sm text-muted-foreground mt-3">1 free check when you sign up · No credit card · Updated {UPDATED}</p>
+            <p className="text-sm text-muted-foreground mt-3">$4.99 per check · Updated {UPDATED}</p>
           </div>
         </section>
 
@@ -186,7 +186,7 @@ export default function CaliforniaCountiesGunIndexPage() {
 
             <section className="rounded-2xl border border-border bg-card/50 p-6">
               <h2 className="text-xl font-bold mb-3">Buying a used gun in California?</h2>
-              <p className="text-muted-foreground mb-4">Run the serial number before you meet the seller. The first check is free.</p>
+              <p className="text-muted-foreground mb-4">Run the serial number before you meet the seller. A single check costs $4.99.</p>
               <div className="flex flex-wrap gap-3 text-sm">
                 <Link to="/california-stolen-gun-statistics" className="text-primary hover:underline">California stolen gun statistics</Link>
                 <Link to="/gun-serial-number-lookup/california" className="text-primary hover:underline">California gun serial number lookup</Link>

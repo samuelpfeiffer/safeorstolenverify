@@ -20,31 +20,31 @@ export const OptimizedTitles: React.FC<OptimizedTitlesProps> = ({
     switch (pageType) {
       case 'home':
         return {
-          title: customTitle || `Free IMEI VIN Check - Verify & Search Stolen Items Database${locationSuffix}`,
+          title: customTitle || `IMEI VIN Check - Verify & Search Stolen Items Database${locationSuffix}`,
           description: customDescription || `Stolen item verification from $4.99 for 1 check. Check & verify phones, cars, electronics before buying${locationSuffix}. Search our database: IMEI, VIN, serial numbers.`
         };
       
       case 'check-phone':
         return {
-          title: customTitle || `Free IMEI Check - Verify Phone Not Stolen Before Buying${locationSuffix}`,
+          title: customTitle || `IMEI Check - Verify Phone Not Stolen Before Buying${locationSuffix}`,
           description: customDescription || `Free IMEI verification tool${locationSuffix}. Check & verify iPhone, Samsung, Android against stolen phone database. Search IMEI numbers instantly.`
         };
       
       case 'check-car':
         return {
-          title: customTitle || `Free VIN Check - Verify Car Not Stolen Before Buying${locationSuffix}`,
+          title: customTitle || `VIN Check - Verify Car Not Stolen Before Buying${locationSuffix}`,
           description: customDescription || `Free VIN verification tool${locationSuffix}. Check & verify cars, trucks, motorcycles in stolen vehicle database. Search VIN numbers instantly.`
         };
       
       case 'imei':
         return {
-          title: customTitle || `Free IMEI Check - Verify & Search Stolen Phone Database${locationSuffix}`,
+          title: customTitle || `IMEI Check - Verify & Search Stolen Phone Database${locationSuffix}`,
           description: customDescription || `Free IMEI verification${locationSuffix}. Check & verify iPhone, Android IMEI numbers in stolen phone database. Search before buying.`
         };
       
       case 'vin':
         return {
-          title: customTitle || `Free VIN Check - Verify & Search Stolen Car Database${locationSuffix}`,
+          title: customTitle || `VIN Check - Verify & Search Stolen Car Database${locationSuffix}`,
           description: customDescription || `Free VIN verification${locationSuffix}. Check & verify vehicle numbers in stolen car database. Search VIN before buying.`
         };
       

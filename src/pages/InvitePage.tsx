@@ -14,7 +14,7 @@ const MESSAGES: Partial<Record<ClaimResult, string>> = {
   already_claimed: 'Your account already has its invite gift. Your free certificate is waiting for your next check.',
   own_code: "This is your own invite link. Send it to a friend: when they sign up, you'll both get a free certificate.",
   not_new: 'Invite gifts are for new accounts. Your account is already set up, so you can run a check any time.',
-  unknown_code: "We couldn't find this invite. You can still sign up and run your first check free.",
+  unknown_code: "We couldn't find this invite. You can still sign up and run $4.99 per check.",
   email_not_confirmed: 'Confirm your email from the message we sent you, then open this link again to collect your free certificate.',
 };
 
@@ -55,13 +55,13 @@ const InvitePage: React.FC = () => {
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">A friend sent you a free certificate</h1>
           <p className="text-muted-foreground">
             SafeOrStolen checks a serial number, IMEI, VIN or plate against theft reports in a few seconds. Sign up and your
-            first check is free. Your friend's gift covers the $4.99 verification certificate too: a dated record with its own
+            $4.99 per check. Your friend's gift covers the $4.99 verification certificate too: a dated record with its own
             link that shows buyers or sellers the check you ran.
           </p>
         </header>
 
         {!code && (
-          <p className="text-muted-foreground">This invite link looks incomplete. You can still sign up and run your first check free.</p>
+          <p className="text-muted-foreground">This invite link looks incomplete. You can still sign up and run $4.99 per check.</p>
         )}
 
         {code && (!initialized || working) && (

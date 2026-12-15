@@ -6,7 +6,7 @@ const JewelryCheck = () => {
   return (
     <SEOLandingPageTemplate
       title="Check if Jewelry is Stolen - Diamond, Gold Verification | SafeOrStolen"
-      metaDescription="Check pre-owned jewelry before you buy: search a diamond inscription or engraved number against SafeOrStolen theft reports. 1 free check."
+      metaDescription="Check pre-owned jewelry before you buy: search a diamond inscription or engraved number against SafeOrStolen theft reports. A single check costs $4.99."
       h1="Check if Jewelry is Stolen"
       keywords={[
         'check if jewelry is stolen',
@@ -24,7 +24,7 @@ const JewelryCheck = () => {
       itemType="Jewelry"
       identifierType="Serial Number"
       heroBadge="Jewelry Verification"
-      heroSubtitle="If a diamond has a laser inscription or a piece has an engraved number, you can search it against SafeOrStolen theft reports before you buy. Your first check is free."
+      heroSubtitle="If a diamond has a laser inscription or a piece has an engraved number, you can search it against SafeOrStolen theft reports before you buy. A single check costs $4.99."
       stats={[
         { value: "2", label: "Free Checks" },
         { value: "$4.99", label: "Per Check After That" },

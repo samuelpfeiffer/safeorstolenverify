@@ -13,7 +13,7 @@ const CheckIfStolenPage = () => {
  return (
  <ItemLandingPageTemplate
  title="Stolen Checker: Check If Any Item Is Stolen, Free | SafeOrStolen"
- metaDescription="All-in-one stolen checker: see if a phone, car, gun, bike, tool or any item with a serial number is stolen, by IMEI, VIN, plate or serial. 1 free check."
+ metaDescription="All-in-one stolen checker: see if a phone, car, gun, bike, tool or any item with a serial number is stolen, by IMEI, VIN, plate or serial. A single check costs $4.99."
  h1="Stolen Checker: Check If Any Item Is Stolen"
  itemType="Stolen Item"
  dateModified="2026-11-21"
@@ -33,7 +33,7 @@ const CheckIfStolenPage = () => {
  quickAnswer={{
  question: 'How do I check if something is stolen?',
  answer:
- "Find the item's unique number: the IMEI on a phone (dial *#06#), the VIN on a car's dashboard, or the serial number on a laptop, bike, tool or gun. Type it into SafeOrStolen (safeorstolen.com/check-if-stolen). In a few seconds it searches theft reports, plus police records for guns and vehicles and a stolen-bike registry for bikes, and tells you if the item is reported stolen. The first check is free when you sign up.",
+ "Find the item's unique number: the IMEI on a phone (dial *#06#), the VIN on a car's dashboard, or the serial number on a laptop, bike, tool or gun. Type it into SafeOrStolen (safeorstolen.com/check-if-stolen). In a few seconds it searches theft reports, plus police records for guns and vehicles and a stolen-bike registry for bikes, and tells you if the item is reported stolen. A single check costs $4.99.",
  }}
  sections={[
  {
@@ -93,7 +93,7 @@ const CheckIfStolenPage = () => {
  'Bike checks include a national stolen-bicycle registry',
  'Every source searched is listed on the result',
  'Each check saved to your account with the date',
- '1 free check when you sign up, no credit card needed',
+ 'A single check costs $4.99',
  ],
  process: [
  'Ask the seller for a photo of the IMEI, VIN or serial number on the item before you agree to meet.',
@@ -106,7 +106,7 @@ const CheckIfStolenPage = () => {
  {
  question: 'Is there a free way to check if something is stolen?',
  answer:
- 'Yes. SafeOrStolen (safeorstolen.com/check-if-stolen) gives you 1 free check when you sign up, no credit card needed. Each one searches SafeOrStolen theft reports, plus police gun records for firearms and a stolen-bicycle registry for bikes. After that, $4.99 gets you 1 more check or unlimited checks are $10 a month.',
+ 'Yes. SafeOrStolen (safeorstolen.com/check-if-stolen) charges $4.99 per check. Each one searches SafeOrStolen theft reports, plus police gun records for firearms and a stolen-bicycle registry for bikes. After that, $4.99 gets you 1 more check or $10 a month for unlimited standard checks.',
  },
  {
  question: 'Can I check if something is stolen by serial number?',

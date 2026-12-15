@@ -26,7 +26,7 @@ const ComparisonSwappa = () => {
  "@type": "OfferCatalog",
  "name": "Plans",
  "itemListElement": [
- { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "1 free check" },
+ { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "A single check costs $4.99" },
  { "@type": "Offer", "price": "4.99", "priceCurrency": "USD", "description": "Single check" },
  { "@type": "Offer", "price": "10.00", "priceCurrency": "USD", "description": "Unlimited checks per month" }
  ]
@@ -56,7 +56,7 @@ const ComparisonSwappa = () => {
  {
  value: 'free',
  q: "Is SafeOrStolen free to use?",
- a: "You get 1 free check when you sign up, no credit card needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime.",
+ a: "$4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime.",
  },
  {
  value: 'databases',
@@ -118,7 +118,7 @@ const ComparisonSwappa = () => {
  <li><strong>Item types:</strong> SafeOrStolen checks phones, vehicles, plates, guns, bikes and serial-numbered gear. Swappa deals in phones and tech.</li>
  <li><strong>Sources:</strong> SafeOrStolen searches its own theft reports, plus a stolen-bicycle registry for bikes, police theft records for guns, and Arizona law-enforcement records for Arizona vehicles.</li>
  <li><strong>Where it works:</strong> SafeOrStolen works on items from any seller. Swappa checks devices listed on Swappa.</li>
- <li><strong>Pricing:</strong> SafeOrStolen: 1 free check, then $4.99 for 1 check or $10 a month unlimited.</li>
+ <li><strong>Pricing:</strong> SafeOrStolen: $4.99 for 1 check or $10 a month unlimited.</li>
  </ul>
  <h2>Frequently asked questions</h2>
  {faqs.map((f) => (
@@ -128,7 +128,7 @@ const ComparisonSwappa = () => {
  </div>
  ))}
  <nav>
- <a href="/verify">Run a free check</a> | <a href="/app">Get the web app</a> | <a href="/pricing">See pricing</a>
+ <a href="/verify">Check an item</a> | <a href="/app">Get the web app</a> | <a href="/pricing">See pricing</a>
  </nav>
  </header>
  </noscript>
@@ -151,7 +151,7 @@ const ComparisonSwappa = () => {
  <Button size="lg" asChild>
  <Link to="/verify">
  <Shield className="w-5 h-5 mr-2" />
- Run a free check
+ Check an item
  </Link>
  </Button>
  <Button size="lg" variant="outline" asChild>
@@ -180,7 +180,7 @@ const ComparisonSwappa = () => {
  ['Many item types', 'Phones, vehicles, plates, guns, bikes, laptops, tools'],
  ['Sources', "SafeOrStolen theft reports, plus item-specific records for bikes, guns and Arizona vehicles"],
  ['Clear results', '"Reported stolen", "possible match", or "no report found in the records searched", with sources listed'],
- ['1 free check', 'Then $4.99 for 1 check or $10 a month unlimited'],
+ ['A single check costs $4.99', 'Then $4.99 for 1 check or $10 a month unlimited'],
  ['Verification certificate', 'Optional $4.99 dated record with its own link'],
  ].map(([title, desc]) => (
  <li key={title} className="flex items-start gap-2">
@@ -346,13 +346,13 @@ const ComparisonSwappa = () => {
  <CardContent className="pt-8 text-center">
  <h2 className="text-3xl font-bold mb-4">Check a phone from any seller</h2>
  <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
- 1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited. Results come back in a few seconds.
+ $4.99 for 1 check or $10 a month unlimited. Results come back in a few seconds.
  </p>
  <div className="flex flex-wrap justify-center gap-4">
  <Button size="lg" asChild>
  <Link to="/verify">
  <Shield className="w-5 h-5 mr-2" />
- Run a free check
+ Check an item
  </Link>
  </Button>
  <Button size="lg" variant="outline" asChild>

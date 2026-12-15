@@ -43,7 +43,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can I look up a California gun by its serial number?',
-    a: `Yes. Type the serial number into the free check on this page. SafeOrStolen's gun check searches ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns${CA_OLD ? `, including ${fmt(CA_OLD.total)} from California` : ''}, plus live Ohio law-enforcement records and SafeOrStolen's own theft reports. Your first check is free.`,
+    a: `Yes. Type the serial number into the free check on this page. SafeOrStolen's gun check searches ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns${CA_OLD ? `, including ${fmt(CA_OLD.total)} from California` : ''}, plus live Ohio law-enforcement records and SafeOrStolen's own theft reports. A single check costs $4.99.`,
   },
   {
     q: 'Where do these California numbers come from?',
@@ -131,7 +131,7 @@ export default function CaliforniaGunStatisticsPage() {
               Buying a gun? Check its serial number first.
             </p>
             <InlineSerialCheck type="firearm" placeholder="Enter a gun's serial number" />
-            <p className="text-sm text-muted-foreground mt-3">1 free check when you sign up · No credit card · Updated {UPDATED}</p>
+            <p className="text-sm text-muted-foreground mt-3">$4.99 per check · Updated {UPDATED}</p>
           </div>
         </section>
 
@@ -285,7 +285,7 @@ export default function CaliforniaGunStatisticsPage() {
             <section className="rounded-2xl border border-border bg-card/50 p-6">
               <h2 className="text-xl font-bold mb-3">Buying a used gun in California?</h2>
               <p className="text-muted-foreground mb-4">
-                Run the serial number before you meet the seller. It takes a few seconds and the first check is free.
+                Run the serial number before you meet the seller. It takes a few seconds $4.99 per check.
               </p>
               <div className="flex flex-wrap gap-3 text-sm">
                 <Link to="/gun-serial-number-lookup/california" className="text-primary hover:underline">California gun serial number lookup</Link>

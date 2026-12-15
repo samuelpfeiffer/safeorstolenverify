@@ -19,7 +19,7 @@ export default function GunBrandLookupPage({ brand: b }: { brand: GunBrandStats 
   const topModel = b.topModels[0] ? modelLabel(b.name, b.topModels[0][0]) : null;
   const topState = b.topStates[0] ? stateFor(b.topStates[0][0]) : null;
 
-  const quickAnswer = `Enter the ${b.name} serial number at SafeOrStolen (safeorstolen.com${path}). It checks the serial against ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns from 33 states and Washington, DC, including ${fmt(b.total)} reports of ${b.name} guns, plus live Ohio records and SafeOrStolen's own theft reports. The first check is free, and every result lists the sources searched.`;
+  const quickAnswer = `Enter the ${b.name} serial number at SafeOrStolen (safeorstolen.com${path}). It checks the serial against ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns from 33 states and Washington, DC, including ${fmt(b.total)} reports of ${b.name} guns, plus live Ohio records and SafeOrStolen's own theft reports. A single check costs $4.99, and every result lists the sources searched.`;
 
   const faqs: { q: string; a: string }[] = [
     { q: `How do I check if a ${b.name} is stolen?`, a: quickAnswer },
@@ -68,7 +68,7 @@ export default function GunBrandLookupPage({ brand: b }: { brand: GunBrandStats 
     <>
       <PageSEO
         title={`${b.name} Serial Number Lookup: Check if a ${b.name} Is Stolen (Free)`}
-        description={`Free ${b.name} serial number lookup. Check a used ${b.name} against ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns, including ${fmt(b.total)} ${b.name} reports. First check free.`}
+        description={`Free ${b.name} serial number lookup. Check a used ${b.name} against ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns, including ${fmt(b.total)} ${b.name} reports. A single check costs $4.99.`}
         canonical={path}
         structuredData={schema}
         modifiedTime={GUN_BRAND_STATS_AS_OF}
@@ -83,7 +83,7 @@ export default function GunBrandLookupPage({ brand: b }: { brand: GunBrandStats 
               stolen and lost guns, including {fmt(b.total)} {b.name} reports, plus live Ohio records.
             </p>
             <InlineSerialCheck type="firearm" placeholder={`Enter the ${b.name} serial number`} />
-            <p className="text-sm text-muted-foreground mt-3">1 free check · No credit card · Private: the seller is never told</p>
+            <p className="text-sm text-muted-foreground mt-3">$4.99 per check · Private: the seller is never told</p>
           </div>
         </section>
 

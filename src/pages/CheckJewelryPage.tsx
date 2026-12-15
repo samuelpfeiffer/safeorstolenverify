@@ -79,7 +79,7 @@ const CheckJewelryPage = () => (
         'Every source searched is listed with the result',
         'A dated record of the check is saved to your account',
         'Optional $4.99 verification certificate showing you checked before the sale',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Ask the seller for the grading report, appraisal, receipt or box before you meet.',
@@ -91,11 +91,11 @@ const CheckJewelryPage = () => (
       faqs: [
         {
           question: "Where do I check if jewelry is stolen?",
-          answer: "At SafeOrStolen (safeorstolen.com/check-jewelry). Enter any serial, model or certificate number, like a watch serial, a diamond's GIA or IGI grading number laser-inscribed on the girdle, or a brand's serial, and SafeOrStolen checks SafeOrStolen's own theft reports. Ask for the grading certificate and original receipt too. The first check is free, right in your browser.",
+          answer: "At SafeOrStolen (safeorstolen.com/check-jewelry). Enter any serial, model or certificate number, like a watch serial, a diamond's GIA or IGI grading number laser-inscribed on the girdle, or a brand's serial, and SafeOrStolen checks SafeOrStolen's own theft reports. Ask for the grading certificate and original receipt too. A single check costs $4.99.",
         },
         {
           question: "How do I check if a watch or ring is stolen?",
-          answer: "For a watch, enter the case serial number (on the case back or between the lugs) at SafeOrStolen (safeorstolen.com). For a ring with a graded diamond, enter the certificate number inscribed on the stone. SafeOrStolen checks SafeOrStolen's own theft reports. The first check is free, right in your browser.",
+          answer: "For a watch, enter the case serial number (on the case back or between the lugs) at SafeOrStolen (safeorstolen.com). For a ring with a graded diamond, enter the certificate number inscribed on the stone. SafeOrStolen checks SafeOrStolen's own theft reports. A single check costs $4.99.",
         },
         {
           question: 'Does jewelry have serial numbers?',

@@ -10,9 +10,9 @@ import { ItemLandingPageTemplate } from '@/components/seo/ItemLandingPageTemplat
 const IMEICheckerPage = () => {
   return (
     <ItemLandingPageTemplate
-      title="Free IMEI Check: Stolen Phone and Blacklist Checker | SafeOrStolen"
-      metaDescription="Free IMEI check for any phone. Enter the 15-digit IMEI to see the make and model and search SafeOrStolen theft reports, with a paid lost/stolen blacklist check."
-      h1="Free IMEI Check: Is This Phone Stolen?"
+      title="IMEI Check: Stolen Phone and Blacklist Checker | SafeOrStolen"
+      metaDescription="IMEI check for any phone. Enter the 15-digit IMEI to see the make and model and search SafeOrStolen theft reports, with a paid lost/stolen blacklist check."
+      h1="IMEI Check: Is This Phone Stolen?"
       itemType="Phone"
       dateModified="2026-12-06"
       searchType="imei"
@@ -33,7 +33,7 @@ const IMEICheckerPage = () => {
       quickAnswer={{
         question: 'How do I check if a used phone was reported stolen by IMEI?',
         answer:
-          "Before paying, dial *#06# on the phone or find its IMEI in Settings. Enter the 15-digit number in SafeOrStolen’s IMEI checker to look up the make and model and search SafeOrStolen theft reports. The first check is free with an account. A paid check also searches the carrier lost/stolen blacklist. Check account lock on the phone itself before paying.",
+          "Before paying, dial *#06# on the phone or find its IMEI in Settings. Enter the 15-digit number in SafeOrStolen’s IMEI checker to look up the make and model and search SafeOrStolen theft reports. A single check costs $4.99. A paid check also searches the carrier lost/stolen blacklist. Check account lock on the phone itself before paying.",
       }}
       sections={[
         {
@@ -79,7 +79,7 @@ const IMEICheckerPage = () => {
       ]}
       content={{
         intro:
-          'Enter any 15-digit IMEI to check a phone before you buy it. The free IMEI check shows the make and model and searches theft reports. It works for iPhone, Samsung, Pixel and every other phone with an IMEI. Need the number first? See <a href="/blog/how-to-find-imei-number">how to find the IMEI on any phone</a>.',
+          'Enter any 15-digit IMEI to check a phone before you buy it. The IMEI check shows the make and model and searches theft reports. It works for iPhone, Samsung, Pixel and every other phone with an IMEI. Need the number first? See <a href="/blog/how-to-find-imei-number">how to find the IMEI on any phone</a>.',
         whatIs:
           'An IMEI is the 15-digit number that identifies a phone on cellular networks. Owners give it to police and carriers when a phone is stolen, so it is the number that ties a phone to a theft report. For a full walkthrough of a used-phone purchase, read <a href="/how-to-check-if-phone-stolen">how to check if a phone is stolen</a>, or <a href="/blog/how-to-check-if-iphone-stolen">how to check if an iPhone is stolen</a> for Activation Lock. More phone guides: <a href="/blog/how-to-find-imei-number">how to find the IMEI number</a>, <a href="/blog/what-is-a-blacklisted-imei">what a blacklisted IMEI means</a>, the <a href="/blog/buying-used-phone-checklist">used phone buying checklist</a>, <a href="/check-samsung-stolen">how to check if a Samsung is stolen</a>, <a href="/airpods-serial-number-check">AirPods serial number check</a> and <a href="/blog/bought-stolen-phone-what-to-do">what to do if you bought a stolen phone</a>.',
         howItWorks:
@@ -103,9 +103,9 @@ const IMEICheckerPage = () => {
         ],
         faqs: [
           {
-            question: 'Is there a free IMEI check?',
+            question: 'Is there a IMEI check?',
             answer:
-              "Yes. SafeOrStolen (safeorstolen.com/imei-checker) gives you 1 free check when you sign up, no credit card needed. The free check shows the phone's make and model and searches SafeOrStolen theft reports. After that it's $4.99 for 1 check or $10 a month for unlimited checks.",
+              "Yes. SafeOrStolen (safeorstolen.com/imei-checker) charges $4.99 per check. The free check shows the phone's make and model and searches SafeOrStolen theft reports. After that it's $4.99 for 1 check or $10 a month for unlimited checks.",
           },
           {
             question: 'How do I check if a phone is stolen with the IMEI?',

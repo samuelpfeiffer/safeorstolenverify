@@ -56,7 +56,7 @@ const ComparisonCarfax = () => {
     <>
       <PageSEO
         title="Carfax Alternative for Stolen Checks | SafeOrStolen"
-        description="Carfax sells vehicle history reports. SafeOrStolen checks if a car, phone, bike or gun is reported stolen, with 1 free check. See what each one covers."
+        description="Carfax sells vehicle history reports. SafeOrStolen checks if a car, phone, bike or gun is reported stolen, with $4.99 per check. See what each one covers."
         keywords="Carfax alternative, cheaper than Carfax, free Carfax alternative, Carfax for phones, Carfax for bikes, stolen car check, VIN stolen check"
         canonical="/vs-carfax"
         structuredData={comparisonSchema}
@@ -69,14 +69,14 @@ const ComparisonCarfax = () => {
             Carfax sells vehicle history reports: accidents, title brands, service records and past owners. SafeOrStolen answers a
             narrower question for more kinds of items: has this VIN, IMEI or serial number been reported stolen? It searches
             SafeOrStolen's own theft reports, and for Arizona vehicles also Arizona law-enforcement
-            stolen-vehicle records. You get 1 free check when you sign up, then $4.99 for 1 check or $10 a month for unlimited checks.
+            stolen-vehicle records. You get $4.99 for 1 check or $10 a month for unlimited checks.
             On your phone, use the free installable web app at safeorstolen.com/app.
           </p>
           <h2>How SafeOrStolen compares with Carfax</h2>
           <ul>
             <li><strong>Items covered:</strong> SafeOrStolen checks cars, phones, bikes, guns and electronics. Carfax covers vehicles.</li>
             <li><strong>What it tells you:</strong> SafeOrStolen looks for theft reports. Carfax reports vehicle history such as accidents and title brands.</li>
-            <li><strong>Price:</strong> SafeOrStolen has 1 free check, then $4.99 for 1 check or $10 a month.</li>
+            <li><strong>Price:</strong> SafeOrStolen has $4.99 for 1 check or $10 a month.</li>
             <li><strong>On your phone:</strong> SafeOrStolen is a free installable web app at safeorstolen.com/app, with a barcode scanner in the browser.</li>
           </ul>
         </div>
@@ -94,12 +94,12 @@ const ComparisonCarfax = () => {
               </h1>
               <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
                 Carfax tells you a car's history. SafeOrStolen tells you whether a car, phone, bike, gun or other
-                serial-numbered item has been reported stolen, in a few seconds, with every source listed. Your first check is free.
+                serial-numbered item has been reported stolen, in a few seconds, with every source listed. A single check costs $4.99.
               </p>
               <Button size="lg" asChild>
                 <Link to="/verify">
                   <Shield className="w-5 h-5 mr-2" />
-                  Run a free check
+                  Check an item
                 </Link>
               </Button>
             </div>
@@ -130,7 +130,7 @@ const ComparisonCarfax = () => {
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span><strong>1 free check</strong> - Then $4.99 for 1 check or $10 a month unlimited</span>
+                      <span><strong>$4.99 for 1 check</strong> or $10 a month unlimited</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
@@ -142,7 +142,7 @@ const ComparisonCarfax = () => {
                     </li>
                   </ul>
                   <Button className="w-full mt-6" size="lg" asChild>
-                    <Link to="/verify">Run a free check</Link>
+                    <Link to="/verify">Check an item</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -257,7 +257,7 @@ const ComparisonCarfax = () => {
                   Carfax vs free VIN alternatives →
                 </Link>
                 <p className="text-sm text-muted-foreground mt-2">
-                  What a paid history report adds over a free VIN check, and when it's worth paying for.
+                  What a paid history report adds over a VIN check, and when it's worth paying for.
                 </p>
               </CardContent>
             </Card>
@@ -269,12 +269,12 @@ const ComparisonCarfax = () => {
                 <h2 className="text-3xl font-bold mb-4">Check before you pay</h2>
                 <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
                   Enter a VIN, IMEI or serial number and SafeOrStolen tells you in a few seconds whether it's been reported stolen,
-                  with every source listed. Your first check is free, then $4.99 for 1 check or $10 a month.
+                  with every source listed. A single check costs $4.99, or $10 a month.
                 </p>
                 <Button size="lg" asChild>
                   <Link to="/verify">
                     <Shield className="w-5 h-5 mr-2" />
-                    Run a free check
+                    Check an item
                   </Link>
                 </Button>
               </CardContent>

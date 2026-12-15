@@ -44,7 +44,7 @@ const VsDeviceCheckCA = () => {
         "name": "Is SafeOrStolen free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You get 1 free check with a free SafeOrStolen account, no credit card. After that, $4.99 gets you 1 more check or you can pay $10 a month for unlimited checks. You can cancel the monthly plan anytime."
+          "text": "$4.99 gets you 1 more check or you can pay $10 a month for unlimited checks. You can cancel the monthly plan anytime."
         }
       }
     ]
@@ -91,7 +91,7 @@ const VsDeviceCheckCA = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="text-lg">
               <Link to="/verify">
-                Run a free check
+                Check an item
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
@@ -173,7 +173,7 @@ const VsDeviceCheckCA = () => {
             <Card className="border-primary/20">
               <CardHeader>
                 <Zap className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>1 free check</CardTitle>
+                <CardTitle>A single check costs $4.99</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
@@ -234,7 +234,7 @@ const VsDeviceCheckCA = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg">
-              <Link to="/verify">Run a free check</Link>
+              <Link to="/verify">Check an item</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/pricing">View pricing</Link>

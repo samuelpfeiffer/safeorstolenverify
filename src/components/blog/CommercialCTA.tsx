@@ -29,7 +29,7 @@ export const CommercialCTA: React.FC<CommercialCTAProps> = ({
       buttonText: "Check an Item Now",
       buttonLink: "/verify",
       icon: Shield,
-      badge: "Free Verification",
+      badge: "Check an item",
       stats: "2,847 stolen items found this month"
     },
     business: {

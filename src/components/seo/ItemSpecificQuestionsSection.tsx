@@ -107,7 +107,7 @@ export const ItemSpecificQuestionsSection = () => {
                 <li>• "How do I check if a car is stolen by license plate?"</li>
                 <li>• "How to verify if a motorcycle is stolen?"</li>
                 <li>• "How do I check if a truck is stolen?"</li>
-                <li>• "How to check stolen car by VIN for free?"</li>
+                <li>• "How to check stolen car by VIN?"</li>
                 <li>• "How do I check if an RV is stolen?"</li>
               </ul>
             </div>

@@ -52,7 +52,7 @@ const ComparisonAutocheck = () => {
         <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
           <p><strong>SafeOrStolen vs AutoCheck</strong></p>
           <p>
-            AutoCheck sells vehicle history reports. SafeOrStolen is a stolen-item check: a VIN check decodes the year, make and model, lists open safety recalls, and searches SafeOrStolen's theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records. It also checks phones, guns, bikes and serial numbers. 1 free check, then $4.99 for 1 check or $10 a month unlimited.
+            AutoCheck sells vehicle history reports. SafeOrStolen is a stolen-item check: a VIN check decodes the year, make and model, lists open safety recalls, and searches SafeOrStolen's theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records. It also checks phones, guns, bikes and serial numbers. $4.99 for 1 check or $10 a month unlimited.
           </p>
         </div>
       </noscript>
@@ -70,7 +70,7 @@ const ComparisonAutocheck = () => {
               <Button size="lg" asChild>
                 <Link to="/verify">
                   <Shield className="w-5 h-5 mr-2" />
-                  Run a free check
+                  Check an item
                 </Link>
               </Button>
             </div>
@@ -105,7 +105,7 @@ const ComparisonAutocheck = () => {
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span><strong>1 free check</strong>, then $4.99 for 1 check or $10 a month unlimited</span>
+                      <span><strong>$4.99 for 1 check</strong> or $10 a month unlimited</span>
                     </li>
                   </ul>
                   <Button className="w-full mt-6" size="lg" asChild>
@@ -204,7 +204,7 @@ const ComparisonAutocheck = () => {
                 <Button size="lg" asChild>
                   <Link to="/verify">
                     <Shield className="w-5 h-5 mr-2" />
-                    Run a free check
+                    Check an item
                   </Link>
                 </Button>
               </CardContent>

@@ -48,7 +48,7 @@ export const PillarPageTemplate = ({
   keywords,
   h1,
   intro,
-  toolLabel = 'Run a free check',
+  toolLabel = 'Check an item',
   sections,
   relatedGuides,
   pillarName,

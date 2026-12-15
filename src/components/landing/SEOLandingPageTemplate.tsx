@@ -130,7 +130,7 @@ export const SEOLandingPageTemplate = ({
     "description": metaDescription,
     "dateModified": "2026-10-07",
     "offers": [
-      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "1 free check when you sign up" },
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "A single check costs $4.99" },
       { "@type": "Offer", "price": "4.99", "priceCurrency": "USD", "description": "1 check" },
       { "@type": "Offer", "price": "10.00", "priceCurrency": "USD", "description": "Unlimited checks per month" }
     ]
@@ -235,7 +235,7 @@ export const SEOLandingPageTemplate = ({
               </div>
               <div className="flex flex-col items-center p-4 bg-card rounded-lg border">
                 <Award className="w-8 h-8 text-primary mb-2" />
-                <span className="text-sm font-semibold text-center">1 Free Check</span>
+                <span className="text-sm font-semibold text-center">A single check costs $4.99</span>
               </div>
             </div>
           </div>
@@ -368,7 +368,7 @@ export const SEOLandingPageTemplate = ({
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/verify">
                 <Button size="lg" className="gap-2 w-full sm:w-auto">
-                  Run a Free Check <Search className="w-4 h-4" />
+                  Check an item <Search className="w-4 h-4" />
                 </Button>
               </Link>
               <Link to="/app">

@@ -532,7 +532,7 @@ export const generateLicensePlatePageContent = (stateKey: string) => {
 
  return {
  title: `${state} License Plate Lookup - Check a ${stateCode} Plate for Theft`,
- metaDescription: `${state} license plate lookup: check a ${stateCode} plate against ${isArizona ? 'Arizona law-enforcement records and ' : ''}SafeOrStolen theft reports in a few seconds. 1 free check. Never shows owner names.`,
+ metaDescription: `${state} license plate lookup: check a ${stateCode} plate against ${isArizona ? 'Arizona law-enforcement records and ' : ''}SafeOrStolen theft reports in a few seconds. A single check costs $4.99. Never shows owner names.`,
  h1: `${state} License Plate Lookup - Check ${stateCode} Plates`,
  itemType: "Vehicle",
  keywords: [
@@ -557,7 +557,7 @@ export const generateLicensePlatePageContent = (stateKey: string) => {
  `Clear result with every source listed`,
  `Never shows owner names or personal information`,
  `Each check saved to your account with the date`,
- `1 free check when you sign up, no credit card needed`
+ `A single check costs $4.99`
  ],
 
  process: [
@@ -585,7 +585,7 @@ export const generateLicensePlatePageContent = (stateKey: string) => {
  },
  {
  question: `Is a ${state} license plate lookup free?`,
- answer: `Your first check is free with a SafeOrStolen account, no credit card needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks, and you can cancel anytime.`
+ answer: `You need a free SafeOrStolen account to run checks. It’s $4.99 for 1 check or $10 a month for unlimited checks, and you can cancel anytime.`
  },
  {
  question: `What does "no report found" mean?`,

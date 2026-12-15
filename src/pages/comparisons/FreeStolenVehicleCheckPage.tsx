@@ -3,9 +3,9 @@ import { ItemLandingPageTemplate } from '@/components/seo/ItemLandingPageTemplat
 const FreeStolenVehicleCheckPage = () => {
   return (
     <ItemLandingPageTemplate
-      title="Free Stolen Vehicle Check - No Daily Limits | SafeOrStolen"
-      metaDescription="Free stolen vehicle check with no daily limits. Unlike NICB VINCheck (5/day limit), SafeOrStolen offers unlimited free searches against multiple sources."
-      h1="Free Stolen Vehicle Check"
+      title="Stolen Vehicle Check - No Daily Limits | SafeOrStolen"
+      metaDescription="stolen vehicle check with no daily limits. Unlike NICB VINCheck (5/day limit), SafeOrStolen offers unlimited free searches against multiple sources."
+      h1="Stolen Vehicle Check"
       itemType="Vehicle"
       searchType="vin"
       searchPlaceholder="Enter the 17-character VIN"
@@ -41,7 +41,7 @@ const FreeStolenVehicleCheckPage = () => {
         faqs: [
           {
             question: "What's the cheapest way to check if a vehicle is stolen?",
-            answer: "SafeOrStolen offers 1 free check, then $4.99 for 1 check or $10/month unlimited. Far cheaper than losing thousands on a stolen vehicle."
+            answer: "SafeOrStolen offers $4.99 for 1 check or $10/month unlimited. Far cheaper than losing thousands on a stolen vehicle."
           },
           {
             question: "How is this different from NICB VINCheck?",

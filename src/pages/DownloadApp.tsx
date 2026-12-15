@@ -27,7 +27,7 @@ const FAQS = [
   },
   {
     q: 'Do I need an account to use the app?',
-    a: 'You need a free account to run checks. It comes with 1 free check and needs no credit card. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, canceled anytime, with a 30-day refund on the monthly plan.',
+    a: 'You need a free account to run checks. A single check costs $4.99, or $10 a month for unlimited checks, canceled anytime, with a 30-day refund on the monthly plan.',
   },
   {
     q: 'Is the app different from the website?',
@@ -57,7 +57,7 @@ const DownloadApp = () => {
       dateModified: '2026-10-07',
       description:
         'Installable web app for checking whether a phone, vehicle, plate, gun, bike or other serial-numbered item has been reported stolen.',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free to install; 1 free check when you sign up' },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free to install; $4.99 per check' },
       screenshot: 'https://safeorstolen.com/images/app/app-chat.jpg',
     },
     {

@@ -13,7 +13,7 @@ export const KeywordOptimizedContent: React.FC<KeywordOptimizedContentProps> = (
     switch (pageType) {
       case 'homepage':
         return {
-          heading: "Free Stolen Item Checker - Verify Used Items Before You Buy",
+          heading: "Stolen Item Checker - Verify Used Items Before You Buy",
           subheading: "How to check if something is stolen: Enter IMEI, VIN, or serial number for instant verification. Free mobile app to check items on Facebook Marketplace, OfferUp, eBay, and Craigslist.",
           benefits: [
             "Free checking service for all used items - laptops, phones, cars, bikes, tools, TVs",
@@ -26,8 +26,8 @@ export const KeywordOptimizedContent: React.FC<KeywordOptimizedContentProps> = (
         
       case 'phone':
         return {
-          heading: "Free IMEI Check - How to Check If a Used Phone Is Stolen",
-          subheading: "Verify any phone before buying on Facebook Marketplace, OfferUp, or eBay. Free IMEI lookup for iPhones, Samsung, and all smartphones. Mobile app available.",
+          heading: "IMEI Check - How to Check If a Used Phone Is Stolen",
+          subheading: "Verify any phone before buying on Facebook Marketplace, OfferUp, or eBay. IMEI lookup for iPhones, Samsung, and all smartphones. Mobile app available.",
           benefits: [
             "Check if iPhone or Android is stolen - just dial *#06# for IMEI",
             "Free mobile app to verify phones instantly before meeting seller", 
@@ -39,8 +39,8 @@ export const KeywordOptimizedContent: React.FC<KeywordOptimizedContentProps> = (
         
       case 'car':
         return {
-          heading: "Free VIN Number Check - How to Check If a Used Car Is Stolen",
-          subheading: "Verify any vehicle before buying on Craigslist, Facebook, or from private sellers. Free VIN lookup for cars, trucks, motorcycles, RVs, and boats.",
+          heading: "VIN Number Check - How to Check If a Used Car Is Stolen",
+          subheading: "Verify any vehicle before buying on Craigslist, Facebook, or from private sellers. VIN lookup for cars, trucks, motorcycles, RVs, and boats.",
           benefits: [
             "Check if used car, truck, SUV, or motorcycle is stolen - enter VIN number",
             "Free verification before test drive - protect yourself from stolen vehicles",
@@ -52,7 +52,7 @@ export const KeywordOptimizedContent: React.FC<KeywordOptimizedContentProps> = (
         
       case 'electronics':
         return {
-          heading: "Free Serial Number Lookup - Check Laptops, TVs, Tools, and Electronics",
+          heading: "Serial Number Lookup - Check Laptops, TVs, Tools, and Electronics",
           subheading: "How to check if used electronics are stolen: Enter serial number for instant verification. Works for laptops, computers, TVs, power tools, bikes, cameras, and more.",
           benefits: [
             "Check if laptop is stolen by serial number - MacBook, Dell, HP, Lenovo",
@@ -105,13 +105,13 @@ export const KeywordOptimizedContent: React.FC<KeywordOptimizedContentProps> = (
         {/* Hidden keyword-rich content for search engines */}
         <div className="sr-only" aria-hidden="true">
           <p>
-            How to check if something is stolen: Use our free stolen item checker to verify laptops, 
+            How to check if something is stolen: Use our stolen item checker to verify laptops,
             phones, cars, bikes, TVs, tools, computers, and electronics before buying. Our mobile app 
             lets you check serial numbers, IMEI, and VIN numbers instantly on Facebook Marketplace, 
             OfferUp, eBay, Craigslist, at yard sales, pawn shops, and thrift stores. Free checking 
             service for used items helps you avoid buying stolen goods. Verify secondhand items 
-            before meeting seller. Check if used car is stolen with free VIN lookup. Check if phone 
-            is stolen with free IMEI check. Check if laptop is stolen by serial number. Our free 
+            before meeting seller. Check if used car is stolen with VIN lookup. Check if phone
+            is stolen with IMEI check. Check if laptop is stolen by serial number. Our free
             mobile app protects you from unknowingly purchasing stolen property and legal consequences.
           </p>
         </div>

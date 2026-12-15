@@ -197,7 +197,7 @@ export default function CompleteImeiGuide() {
                 </p>
                 <Button onClick={() => navigate('/verify')} className="gap-2">
                   <Shield className="h-4 w-4" />
-                  Check IMEI Now (Free)
+                  Check IMEI Now
                 </Button>
               </div>
 
@@ -216,7 +216,7 @@ export default function CompleteImeiGuide() {
               <div className="bg-card border rounded-lg p-6">
                 <h3 className="text-xl font-semibold mb-3 text-foreground">What to Avoid</h3>
                 <p className="text-muted-foreground mb-3">
-                  <strong>Sites that don't say where their results come from:</strong> if a free IMEI checker doesn't list
+                  <strong>Sites that don't say where their results come from:</strong> if a IMEI checker doesn't list
                   its sources, you can't tell what a clean result means. Prefer a check that names every source it searched.
                 </p>
                 <p className="text-muted-foreground">
@@ -305,7 +305,7 @@ export default function CompleteImeiGuide() {
               <Shield className="h-16 w-16 text-primary mx-auto mb-4" />
               <h3 className="text-2xl font-bold mb-3 text-foreground">Verify IMEI Before Buying</h3>
               <p className="text-muted-foreground mb-6">
-                Check any phone's IMEI against SafeOrStolen's theft reports in a few seconds. 1 free check when you sign up.
+                Check any phone's IMEI against SafeOrStolen's theft reports in a few seconds. A single check costs $4.99.
               </p>
               <Button onClick={() => navigate('/verify')} size="lg" className="gap-2">
                 <Shield className="h-5 w-5" />

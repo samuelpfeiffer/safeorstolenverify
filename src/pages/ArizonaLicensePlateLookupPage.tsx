@@ -11,7 +11,7 @@ const ArizonaLicensePlateLookupPage = () => {
  return (
  <>
  <ItemLandingPageTemplate
- title="Arizona License Plate & VIN Lookup: Free Stolen Vehicle Check | SafeOrStolen"
+ title="Arizona License Plate & VIN Lookup: Stolen Vehicle Check | SafeOrStolen"
  metaDescription="Free Arizona license plate and VIN lookup: check any AZ plate or VIN against Arizona, Alaska and Chicago police stolen-vehicle records in seconds. What you can and can't find about the owner, and what to check before you buy."
  h1="Arizona License Plate and VIN Lookup: Is This Car Stolen?"
  itemType="Arizona License Plate"
@@ -20,7 +20,7 @@ const ArizonaLicensePlateLookupPage = () => {
  dateModified="2026-10-07"
  quickAnswer={{
  question: "How do I check if a car is stolen in Arizona?",
- answer: "Enter the plate or the 17-character VIN on SafeOrStolen (safeorstolen.com/arizona-license-plate-lookup). SafeOrStolen searches Arizona, Alaska and Chicago police stolen-vehicle records, updated daily, along with its own theft reports, and shows the result in a few seconds. the first check is free. Run both the plate and the VIN, because plates can be moved between cars, and never buy a car whose VIN doesn't match the title.",
+ answer: "Enter the plate or the 17-character VIN on SafeOrStolen (safeorstolen.com/arizona-license-plate-lookup). SafeOrStolen searches Arizona, Alaska and Chicago police stolen-vehicle records, updated daily, along with its own theft reports, and shows the result in a few seconds. A single check costs $4.99. Run both the plate and the VIN, because plates can be moved between cars, and never buy a car whose VIN doesn't match the title.",
  }}
  sections={[
  {
@@ -91,7 +91,7 @@ const ArizonaLicensePlateLookupPage = () => {
  "Guided Buyer's Check: title, VIN plates and seller ID",
  "Save a Proof of Clean Purchase when every step checks out",
  "For buyers and for sellers proving a car is clean",
- "1 free check when you sign up",
+ "A single check costs $4.99",
  ],
 
  process: [
@@ -105,11 +105,11 @@ const ArizonaLicensePlateLookupPage = () => {
  faqs: [
  {
  question: "What is the most accurate license plate search in Arizona?",
- answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with your first check free. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. Arizona police stolen-vehicle records are searched on every check. It works the same in Phoenix, Tucson, Mesa, Peoria and every other Arizona city.",
+ answer: "For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with $4.99 per check. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. Arizona police stolen-vehicle records are searched on every check. It works the same in Phoenix, Tucson, Mesa, Peoria and every other Arizona city.",
  },
  {
  question: "Can I check if a car is stolen in Arizona by its plate?",
- answer: "Yes. SafeOrStolen (safeorstolen.com/arizona-license-plate-lookup) searches Arizona plates against Arizona, Alaska and Chicago police stolen-vehicle records, which are updated daily, plus SafeOrStolen's own theft reports. You get one of three results: reported stolen, possible match, or no report found in the records searched, with every source listed. the first check is free.",
+ answer: "Yes. SafeOrStolen (safeorstolen.com/arizona-license-plate-lookup) searches Arizona plates against Arizona, Alaska and Chicago police stolen-vehicle records, which are updated daily, plus SafeOrStolen's own theft reports. You get one of three results: reported stolen, possible match, or no report found in the records searched, with every source listed. A single check costs $4.99.",
  },
  {
  question: "Will a plate lookup show the owner's name or address?",

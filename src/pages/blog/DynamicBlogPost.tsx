@@ -185,11 +185,11 @@ export default function DynamicBlogPost() {
               <CardContent className="p-8 text-center">
                 <h2 className="text-2xl font-bold mb-4">Check it before you pay</h2>
                 <p className="text-muted-foreground mb-6">
-                  Enter the serial number, IMEI or VIN and see in a few seconds if it's been reported stolen. Your first check is free.
+                  Enter the serial number, IMEI or VIN and see in a few seconds if it's been reported stolen. A single check costs $4.99.
                 </p>
                 <Link to="/verify">
                   <button className="px-8 py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-lg hover:opacity-90 transition-opacity">
-                    Run a free check
+                    Check an item
                   </button>
                 </Link>
               </CardContent>

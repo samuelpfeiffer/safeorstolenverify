@@ -7,7 +7,7 @@ const NintendoSwitchSerialCheck = () => {
   return (
     <ItemLandingPageTemplate
       title="Nintendo Switch Serial Number Check: Is It Stolen?"
-      metaDescription="Check a used Nintendo Switch, Switch OLED, Switch Lite or Switch 2 serial number for theft reports before you buy. Where to find the serial, warning signs, first check free."
+      metaDescription="Check a used Nintendo Switch, Switch OLED, Switch Lite or Switch 2 serial number for theft reports before you buy. Where to find the serial, warning signs. A single check costs $4.99."
       h1="Nintendo Switch Serial Number Check"
       itemType="Nintendo Switch"
       dateModified="2026-11-24"
@@ -23,7 +23,7 @@ const NintendoSwitchSerialCheck = () => {
       ]}
       quickAnswer={{
         question: "How do I check if a Nintendo Switch is stolen?",
-        answer: "Get the serial number from the white sticker on the console (bottom edge on the original Switch and Switch Lite, under the kickstand on the Switch OLED and Switch 2) or on screen under HOME Menu > System Settings > System > Serial Information. Enter it at SafeOrStolen to check it against SafeOrStolen's stolen-item reports. The first check is free. At the meetup, make sure the on-screen serial matches the sticker and the box."
+        answer: "Get the serial number from the white sticker on the console (bottom edge on the original Switch and Switch Lite, under the kickstand on the Switch OLED and Switch 2) or on screen under HOME Menu > System Settings > System > Serial Information. Enter it at SafeOrStolen to check it against SafeOrStolen's stolen-item reports. A single check costs $4.99. At the meetup, make sure the on-screen serial matches the sticker and the box."
       }}
       sections={[
         {
@@ -66,13 +66,13 @@ const NintendoSwitchSerialCheck = () => {
         }
       ]}
       content={{
-        intro: "Check a Nintendo Switch serial number before you buy a used console. Works for the original Switch, Switch Lite, Switch OLED and Switch 2. Results in a few seconds, 1 free check, no credit card. Need help finding the number? See <a href=\"/where-is-the-serial-number-on-nintendo-switch\">where the serial number is on every Switch</a>, with diagrams.",
+        intro: "Check a Nintendo Switch serial number before you buy a used console. Works for the original Switch, Switch Lite, Switch OLED and Switch 2. Results in a few seconds, $4.99 per check. Need help finding the number? See <a href=\"/where-is-the-serial-number-on-nintendo-switch\">where the serial number is on every Switch</a>, with diagrams.",
         whatIs: "A Switch serial number check looks for that exact console in theft reports. When a Switch is stolen, the owner gives its serial number to the police and can report it on SafeOrStolen. SafeOrStolen searches its own stolen-item reports for the serial number. Nintendo does not offer a public stolen-console lookup, so check the serial here and inspect the console in person.",
         howItWorks: "Type the serial number into the search box. SafeOrStolen searches its stolen-item reports and returns one of three results: reported stolen, possible match, or no report found in the records searched. Each result lists the sources it searched and is saved to your account with the date.",
         whyCheck: "Game consoles are easy to carry and quick to resell, which makes them a common target for theft. If you buy a stolen Switch, police can return it to its owner and you lose what you paid. Checking the serial and matching it on screen takes a few minutes.",
         benefits: [
           "Works for Switch, Switch Lite, Switch OLED and Switch 2",
-          "1 free check when you sign up, no credit card needed",
+          "A single check costs $4.99",
           "Searches SafeOrStolen's stolen-item reports",
           "Every result lists the sources searched",
           "Dated record of each check saved to your account",
@@ -92,7 +92,7 @@ const NintendoSwitchSerialCheck = () => {
           },
           {
             question: "Is the Nintendo Switch serial number check free?",
-            answer: "Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks."
+            answer: "$4.99 for 1 check or $10 a month for unlimited checks."
           },
           {
             question: "Can Nintendo tell me if a Switch is stolen?",

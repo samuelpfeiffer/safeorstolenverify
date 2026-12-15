@@ -8,8 +8,8 @@ const VINCheckPage = () => {
  return (
  <ItemLandingPageTemplate
  title="VIN Check - Free Stolen Vehicle Verification | SafeOrStolen"
- metaDescription="Free VIN check to verify if any car, truck, or motorcycle is stolen. Decode the VIN, see open recalls and search theft reports. Verify before buying."
- h1="Free VIN Check - Verify Vehicle Not Stolen"
+ metaDescription="VIN check to verify if any car, truck, or motorcycle is stolen. Decode the VIN, see open recalls and search theft reports. Verify before buying."
+ h1="VIN Check - Verify Vehicle Not Stolen"
  itemType="Car"
  searchType="vin"
  searchPlaceholder="Enter the 17-character VIN"
@@ -26,12 +26,12 @@ const VINCheckPage = () => {
  'stolen vehicle check'
  ]}
  content={{
- intro: "Check any vehicle's VIN instantly to see if it has been reported stolen. Our free VIN check analyzes our stolen-item reports, public web information, and uses AI analysis to help ensure the car, truck, or motorcycle you're buying is clean and safe.",
+ intro: "Check any vehicle's VIN instantly to see if it has been reported stolen. Our VIN check analyzes our stolen-item reports, public web information, and uses AI analysis to help ensure the car, truck, or motorcycle you're buying is clean and safe.",
  whatIs: "A VIN check is a verification that uses a vehicle's 17-character Vehicle Identification Number to determine if it's been reported stolen, salvaged, or has title issues. Every vehicle manufactured since 1981 has a unique VIN that's registered in national databases. Running a VIN check before buying a used vehicle protects you from purchasing stolen property, salvage frauds, or vehicles with hidden liens.",
  howItWorks: "Our VIN check analyzes available public information and our own reported stolen items instantly. Enter the 17-character VIN and we'll search: SafeOrStolen reports and apply AI analysis. Within seconds, you'll know if the vehicle has any theft reports or red flags.",
  whyCheck: "Over 800,000 vehicles are stolen in the US each year. Many are sold to unsuspecting buyers who lose their money and the vehicle when police recover it. A stolen vehicle will be seized by law enforcement regardless of whether you paid for it, and you have no legal recourse to recover your money from the seller. A 30-second VIN check prevents this nightmare scenario.",
  benefits: [
- "Free VIN check when you sign up",
+ "VIN check when you sign up",
  "Results in under 3 seconds",
  "Analyzes SafeOrStolen reports and AI analysis for stolen vehicles",
  "Decodes year, make and model and lists open safety recalls",
@@ -54,7 +54,7 @@ const VINCheckPage = () => {
  },
  {
  question: "Is this VIN check really free?",
- answer: "Yes, SafeOrStolen gives you 1 free check when you sign up. Each VIN check searches SafeOrStolen theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, and lists every source it searched."
+ answer: "Yes, SafeOrStolen charges $4.99 per check. Each VIN check searches SafeOrStolen theft reports, plus Arizona, Alaska and Chicago police stolen-vehicle records, and lists every source it searched."
  },
  {
  question: "What databases does the VIN check search?",

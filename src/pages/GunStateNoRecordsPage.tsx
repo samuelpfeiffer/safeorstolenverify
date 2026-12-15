@@ -29,7 +29,7 @@ export default function GunStateNoRecordsPage({ state: s }: { state: GunNoRecord
   const law = GUN_STATE_LAWS[s.slug];
   const jurisdictions = GUN_STATES.length - 1; // 33 states + DC are listed as GUN_STATES (34 entries)
 
-  const quickAnswer = `Enter the gun's serial number at SafeOrStolen (safeorstolen.com${path}). SafeOrStolen does not hold police reports from ${s.name} yet, but every check still searches ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own theft reports, and flags altered serial numbers. A gun reported stolen in another state can still turn up for sale in ${s.name}. The first check is free.`;
+  const quickAnswer = `Enter the gun's serial number at SafeOrStolen (safeorstolen.com${path}). SafeOrStolen does not hold police reports from ${s.name} yet, but every check still searches ${fmt(GUN_NATIONAL.total)} police reports of stolen and lost guns from 33 states and Washington, DC, live Ohio law-enforcement records and SafeOrStolen's own theft reports, and flags altered serial numbers. A gun reported stolen in another state can still turn up for sale in ${s.name}. A single check costs $4.99.`;
 
   const faqs: { q: string; a: string }[] = [
     { q: `How do I check if a gun is stolen in ${s.name}?`, a: quickAnswer },
@@ -43,7 +43,7 @@ export default function GunStateNoRecordsPage({ state: s }: { state: GunNoRecord
     },
     {
       q: `Is there a free gun serial number lookup in ${s.name}?`,
-      a: `Yes. SafeOrStolen lets anyone in ${s.name} check a gun serial number online, and the first check is free. After that it is $4.99 for one check or $10 a month for unlimited checks.`,
+      a: `Yes. SafeOrStolen lets anyone in ${s.name} check a gun serial number online. A single check costs $4.99. After that it is $4.99 for one check or $10 a month for unlimited checks.`,
     },
     { q: `Do I need a background check to buy a gun privately in ${s.name}?`, a: privateSaleRule(s.name) },
     {
@@ -72,8 +72,8 @@ export default function GunStateNoRecordsPage({ state: s }: { state: GunNoRecord
   return (
     <>
       <PageSEO
-        title={`Gun Serial Number Lookup ${s.name} (${s.code}): Free Stolen Gun Check`}
-        description={`Check a gun serial number before you buy in ${s.name} (${s.code}). Searches ${fmt(GUN_NATIONAL.total)} police reports of stolen guns from 33 states and DC plus live Ohio records. ${s.name} reports not yet included. First check free.`}
+        title={`Gun Serial Number Lookup ${s.name} (${s.code}): Stolen Gun Check`}
+        description={`Check a gun serial number before you buy in ${s.name} (${s.code}). Searches ${fmt(GUN_NATIONAL.total)} police reports of stolen guns from 33 states and DC plus live Ohio records. ${s.name} reports not yet included. A single check costs $4.99.`}
         canonical={path}
         structuredData={schema}
         modifiedTime={law ? "2026-11-27" : "2026-11-24"}
@@ -88,7 +88,7 @@ export default function GunStateNoRecordsPage({ state: s }: { state: GunNoRecord
               reports of stolen and lost guns from 33 states and DC, live Ohio records and SafeOrStolen's own theft reports.
             </p>
             <InlineSerialCheck type="firearm" placeholder="Enter the gun's serial number" />
-            <p className="text-sm text-muted-foreground mt-3">1 free check · No credit card · Private: the seller is never told</p>
+            <p className="text-sm text-muted-foreground mt-3">$4.99 per check · Private: the seller is never told</p>
           </div>
         </section>
 

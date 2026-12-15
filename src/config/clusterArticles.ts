@@ -32,7 +32,7 @@ export const PILLARS: Record<PillarKey, { name: string; path: string; ctaLine: s
  vin: {
  name: 'Check VIN',
  path: '/vin-checker',
- ctaLine: 'Run a free VIN check for theft and title problems.',
+ ctaLine: 'Run a VIN check for theft and title problems.',
  },
 };
 
@@ -86,7 +86,7 @@ export const CLUSTER_ARTICLES: ClusterMeta[] = [
  { slug: 'what-happens-if-you-buy-a-stolen-gun', title: 'What Happens If You Buy a Stolen Gun?', blurb: 'The legal exposure of unknowingly buying a stolen firearm, and what to do.', pillar: 'gun', published: '2026-02-08' },
 
  // VIN cluster (stubs)
- { slug: 'free-vin-check-what-it-shows', title: 'What a Free VIN Check Actually Shows You', blurb: 'The honest limits of free VIN lookups and what a paid report adds.', pillar: 'vin', published: '2026-02-08' },
+ { slug: 'free-vin-check-what-it-shows', title: 'What a VIN Check Actually Shows You', blurb: 'The honest limits of free VIN lookups and what a paid report adds.', pillar: 'vin', published: '2026-02-08' },
  { slug: 'stolen-car-vin-check', title: 'How to Check a VIN for Theft Before You Buy', blurb: 'Free ways to check whether a vehicle has been reported stolen.', pillar: 'vin', published: '2026-02-08' },
  { slug: 'title-washing-explained', title: 'Title Washing, Explained', blurb: 'How salvage and flood titles get "washed" between states, and how to catch it.', pillar: 'vin', published: '2026-02-08' },
 ];

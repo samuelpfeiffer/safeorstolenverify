@@ -15,7 +15,7 @@ const VsVinCheckInfo = () => {
         "name": "What is VinCheck.info?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "VinCheck.info is a free VIN lookup website. You enter a 17-character VIN and it decodes the vehicle's specifications and shows the history information it has, with more detailed reports available for a fee. It only looks up vehicles."
+          "text": "VinCheck.info is a VIN lookup website. You enter a 17-character VIN and it decodes the vehicle's specifications and shows the history information it has, with more detailed reports available for a fee. It only looks up vehicles."
         }
       },
       {
@@ -77,7 +77,7 @@ const VsVinCheckInfo = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="text-lg">
               <Link to="/verify">
-                Try a Free Check
+                Check an item
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
@@ -93,7 +93,7 @@ const VsVinCheckInfo = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4">What is VinCheck.info?</h2>
               <p className="text-lg text-muted-foreground mb-4">
-                VinCheck.info is a free VIN lookup website. It decodes a VIN into the vehicle's specifications and shows the history information it has, with more detailed reports for a fee.
+                VinCheck.info is a VIN lookup website. It decodes a VIN into the vehicle's specifications and shows the history information it has, with more detailed reports for a fee.
               </p>
               <p className="text-lg text-muted-foreground">
                 <strong>Limitation:</strong> it only looks up vehicles. If you're also buying a phone, laptop or bike on Facebook Marketplace, you need another tool.
@@ -235,7 +235,7 @@ const VsVinCheckInfo = () => {
                 </p>
                 <div className="text-center mt-6">
                   <Button asChild size="lg">
-                    <Link to="/verify">Try a Free Check</Link>
+                    <Link to="/verify">Check an item</Link>
                   </Button>
                 </div>
               </div>
@@ -254,7 +254,7 @@ const VsVinCheckInfo = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Its basic VIN lookup is free; fuller reports cost extra. SafeOrStolen gives you 1 free check when you sign up, then $4.99 for 1 check or $10 a month for unlimited checks.
+                  Its basic VIN lookup is free; fuller reports cost extra. SafeOrStolen gives you $4.99 for 1 check or $10 a month for unlimited checks.
                 </p>
               </CardContent>
             </Card>
@@ -291,7 +291,7 @@ const VsVinCheckInfo = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg">
-              <Link to="/verify">Start a Free Check</Link>
+              <Link to="/verify">Check an item</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/app">Get the Web App</Link>

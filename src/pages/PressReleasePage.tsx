@@ -14,14 +14,14 @@ import { Newspaper, Mail, ExternalLink } from 'lucide-react';
 const PRESS_EMAIL = 'safeorstolenmail@gmail.com';
 const PRLOG_URL =
   'https://www.prlog.org/13179717-how-to-check-if-gun-is-stolen-free-gun-serial-number-lookup-for-private-buyers.html';
-const TITLE = 'How to Check if a Gun Is Stolen: Free Gun Serial Number Lookup for Private Buyers';
+const TITLE = 'How to Check if a Gun Is Stolen: Gun Serial Number Lookup for Private Buyers';
 const SUBHEAD =
-  "Police can run a gun through NCIC. Regular buyers can't. SafeOrStolen lets anyone check a gun, phone, car, bike or tool by serial number in seconds, and the first check is free.";
+  "Police can run a gun through NCIC. Regular buyers can't. SafeOrStolen lets anyone check a gun, phone, car, bike or tool by serial number in seconds. A single check costs $4.99.";
 
 const qa: { q: string; a: string }[] = [
   {
     q: 'How do I check if a gun is stolen?',
-    a: "Enter the gun's serial number at SafeOrStolen (safeorstolen.com/firearms-check). In a few seconds it searches more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, plus live Ohio law-enforcement records, and tells you if the gun has been reported stolen. Your first check is free, with no credit card.",
+    a: "Enter the gun's serial number at SafeOrStolen (safeorstolen.com/firearms-check). In a few seconds it searches more than 220,000 police gun theft and loss reports from 33 states and Washington, DC, plus live Ohio law-enforcement records, and tells you if the gun has been reported stolen. A single check costs $4.99, with no credit card.",
   },
   {
     q: "Why can't I just check NCIC?",
@@ -83,7 +83,7 @@ export default function PressReleasePage() {
     <>
       <PageSEO
         title="How to Check if a Gun Is Stolen: Free Gun Serial Lookup | SafeOrStolen"
-        description="Police can run a gun through NCIC. Regular buyers can't. Check a gun serial against 220,000+ police theft reports from 33 states and DC. First check free."
+        description="Police can run a gun through NCIC. Regular buyers can't. Check a gun serial against 220,000+ police theft reports from 33 states and DC. A single check costs $4.99."
         keywords="how to check if a gun is stolen, gun serial number lookup, stolen gun check, NCIC, safeorstolen press release"
         canonical="/press-release"
         type="article"
@@ -119,7 +119,7 @@ export default function PressReleasePage() {
                   <Link to="/firearms-check" className="text-primary hover:underline">SafeOrStolen gun serial number lookup</Link>.
                   In a few seconds it searches more than 220,000 police gun theft and loss reports from 33 states and
                   Washington, DC, plus live Ohio law-enforcement records, and tells you if the gun has been reported
-                  stolen. Your first check is free, with no credit card.
+                  stolen. A single check costs $4.99, with no credit card.
                 </p>
               </div>
 

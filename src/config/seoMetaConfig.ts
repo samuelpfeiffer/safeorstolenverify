@@ -34,7 +34,7 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEOConfig> = {
  // HOMEPAGE (/) - 159 chars
  // ========================================
  '/': {
- title: 'Free Stolen Item Checker - IMEI VIN Serial Verification',
+ title: 'Stolen Item Checker - IMEI VIN Serial Verification',
   description: 'Check phones, vehicles, plates, serial-numbered goods, firearms, and bikes using SafeOrStolen reports and AI analysis.',
  keywords: 'stolen item checker, IMEI checker, VIN checker, serial number verification, stolen phone check',
  canonical: '/'
@@ -44,8 +44,8 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEOConfig> = {
  // IMEI CHECKER (/imei-checker) - 155 chars
  // ========================================
  '/imei-checker': {
- title: 'Free IMEI Checker App - Verify Phone Not Stolen',
- description: 'Free IMEI checker covering all six item categories. Verify phones not stolen in 3 seconds. Checks our reports, web and AI.', // 155 chars
+ title: 'IMEI Checker App - Verify Phone Not Stolen',
+ description: 'IMEI checker covering all six item categories. Verify phones not stolen in 3 seconds. Checks our reports, web and AI.', // 155 chars
  keywords: 'IMEI checker, phone blacklist check, stolen phone checker, IMEI lookup free',
  canonical: '/imei-checker'
  },
@@ -54,8 +54,8 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEOConfig> = {
  // VIN CHECKER (/vin-checker) - 155 chars
  // ========================================
  '/vin-checker': {
- title: 'Free VIN Checker App - Verify Vehicle Not Stolen',
- description: 'Free VIN checker covering all six item categories. Verify cars not stolen in 3 seconds. Checks our reports, web results and AI analysis.', // 155 chars
+ title: 'VIN Checker App - Verify Vehicle Not Stolen',
+ description: 'VIN checker covering all six item categories. Verify cars not stolen in 3 seconds. Checks our reports, web results and AI analysis.', // 155 chars
  keywords: 'VIN checker, stolen car check, vehicle history free, VIN check, Carfax alternative',
  canonical: '/vin-checker'
  },
@@ -64,7 +64,7 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEOConfig> = {
  // LICENSE PLATE LOOKUP (/license-plate-lookup) - 159 chars
  // ========================================
  '/license-plate-lookup': {
- title: 'License Plate Lookup - Free Stolen Vehicle Check',
+ title: 'License Plate Lookup - Stolen Vehicle Check',
  description: 'Check if a vehicle is stolen using license plate number. Checks our reports, web results and AI analysis. Instant results.', // 159 chars
  keywords: 'license plate lookup, plate number search, stolen vehicle check, DMV lookup',
  canonical: '/license-plate-lookup'
@@ -83,7 +83,7 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEOConfig> = {
  // CHECK BIKE (/check-bike) - 157 chars
  // ========================================
  '/check-bike': {
- title: 'Check if Bike is Stolen - Free Serial Number Lookup',
+ title: 'Check if Bike is Stolen - Serial Number Lookup',
  description: 'Check if a bicycle is stolen before buying. Free serial number verification for road bikes, mountain bikes, e-bikes. Checks BikeIndex and our reports.', // 157 chars
  keywords: 'check bike stolen, bicycle serial lookup, stolen bike check, bike verification',
  canonical: '/check-bike'
@@ -94,7 +94,7 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEOConfig> = {
  // ========================================
  '/pricing': {
  title: 'Pricing - $10/mo Unlimited Stolen Item Verification',
-  description: 'Stolen-item verification starts with 1 free check, then costs $4.99 for 1 check or $10 per month for unlimited checks across all six categories.',
+  description: 'Stolen-item verification starts with $4.99 per check or $10 per month for unlimited checks across all six categories.',
  keywords: 'SafeOrStolen pricing, verification pricing, stolen item checker cost',
  canonical: '/pricing'
  },
@@ -214,7 +214,7 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEOConfig> = {
  // ========================================
  '/firearms-check': {
  title: 'Gun Serial Number Check — All 50 States',
- description: 'Free gun serial number check. Search stolen firearms databases and flag altered or obliterated serials — a federal violation. Instant results, 1 free check.',
+ description: 'Free gun serial number check. Search stolen firearms databases and flag altered or obliterated serials — a federal violation. Instant results, $4.99 per check.',
 
  keywords: 'firearm serial check, stolen gun lookup, stolen gun registry, gun verification',
  canonical: '/firearms-check'

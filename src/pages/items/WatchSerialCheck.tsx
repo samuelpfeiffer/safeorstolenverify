@@ -33,7 +33,7 @@ const WatchSerialCheck = () => {
       whatIsContent="Every luxury watch has a unique serial number engraved by the manufacturer. When a Rolex, Omega, Patek Philippe, or other high-end watch is reported stolen, this serial number is logged in databases maintained by organizations like The Watch Register. Our verification searches these databases to check if a watch has been reported stolen. Given that luxury watches can cost $5,000 to $500,000+, verification is essential before any significant purchase."
       howItWorksSteps={[
         "Find the serial number: Usually between the lugs (where the strap connects), on the caseback, or on warranty papers",
-        "Enter the serial number into our free verification tool",
+        "Enter the serial number into our verification tool",
         "Our system searches The Watch Register and other verification databases instantly",
         "Get results in 3 seconds - know if the watch is CLEAR or REPORTED STOLEN"
       ]}
@@ -99,7 +99,7 @@ const WatchSerialCheck = () => {
         }
       ]}
       ctaTitle="Protect Your Investment - Verify Before Buying"
-      ctaDescription="A free serial number check takes 3 seconds and could save you thousands on a stolen luxury watch."
+      ctaDescription="A serial number check takes 3 seconds and could save you thousands on a stolen luxury watch."
       relatedLinks={[
         { title: "Jewelry Verification", href: "/check-jewelry" },
         { title: "eBay Watch Safety", href: "/marketplace-url-checker" },

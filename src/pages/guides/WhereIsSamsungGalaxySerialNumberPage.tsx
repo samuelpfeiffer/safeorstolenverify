@@ -72,7 +72,7 @@ const FAQS = [
   {
     question: "Can I check if a Samsung phone is stolen with the IMEI?",
     answer:
-      "Yes. Enter the IMEI on SafeOrStolen to see if the phone has been reported stolen. It takes a few seconds and your first check is free. Paid checks also search the lost and stolen phone blacklist.",
+      "Yes. Enter the IMEI on SafeOrStolen to see if the phone has been reported stolen. It takes a few seconds $4.99 per check. Paid checks also search the lost and stolen phone blacklist.",
   },
 ];
 
@@ -200,7 +200,7 @@ export default function WhereIsSamsungGalaxySerialNumberPage() {
               >
                 SafeOrStolen's Samsung IMEI check
               </Link>
-              . The first check is free.
+              . A single check costs $4.99.
             </>,
             "At the meetup, dial *#06# or open About phone on the phone itself and make sure the IMEI matches.",
             "Compare the model number in About phone with the model the seller advertised.",
@@ -226,10 +226,10 @@ export default function WhereIsSamsungGalaxySerialNumberPage() {
       faqs={FAQS}
       checkPath="/check-samsung-stolen"
       checkLabel="Check a Samsung IMEI"
-      checkBlurb="SafeOrStolen checks the IMEI against its stolen-item reports in a few seconds, and paid checks also search the lost and stolen phone blacklist. Your first check is free."
+      checkBlurb="SafeOrStolen checks the IMEI against its stolen-item reports in a few seconds, and paid checks also search the lost and stolen phone blacklist. A single check costs $4.99."
       related={[
         { to: "/check-samsung-stolen", label: "Samsung IMEI check" },
-        { to: "/imei-checker", label: "Free IMEI checker" },
+        { to: "/imei-checker", label: "IMEI checker" },
         {
           to: "/where-is-the-serial-number-on-iphone",
           label: "Where is the IMEI on an iPhone?",

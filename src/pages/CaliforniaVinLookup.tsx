@@ -17,7 +17,7 @@ const CaliforniaVinLookup = () => {
  faqs={[
  {
  question: "How do I check if a California car is stolen?",
- answer: "Use SafeOrStolen's free VIN checker to search available databases. Also verify the California title certificate is genuine and matches the VIN on the vehicle."
+ answer: "Use SafeOrStolen's VIN checker to search available databases. Also verify the California title certificate is genuine and matches the VIN on the vehicle."
  },
  {
  question: "What is California's title washing problem?",

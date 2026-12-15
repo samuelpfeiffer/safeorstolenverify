@@ -52,7 +52,7 @@ const GunSerialNumberCheckGuide = () => {
  const articleSchema = {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "How to Check if a Gun is Stolen — Free Serial Number Lookup (2026)",
+ "headline": "How to Check if a Gun is Stolen — Serial Number Lookup (2026)",
  "author": { "@type": "Organization", "name": "SafeOrStolen" },
  "publisher": { "@type": "Organization", "name": "SafeOrStolen", "url": "https://safeorstolen.com" },
  "datePublished": "2026-03-09",
@@ -64,8 +64,8 @@ const GunSerialNumberCheckGuide = () => {
  return (
  <>
  <PageSEO
- title="How to Check if a Gun is Stolen — Free Serial Number Lookup (2026) | SafeOrStolen"
- description="How to check if a gun is stolen: find the serial, search police theft reports from 33 states and DC in a few seconds, and know what to do next. 1 free check."
+ title="How to Check if a Gun is Stolen — Serial Number Lookup (2026) | SafeOrStolen"
+ description="How to check if a gun is stolen: find the serial, search police theft reports from 33 states and DC in a few seconds, and know what to do next. A single check costs $4.99."
  canonical="/blog/how-to-check-if-gun-is-stolen"
  keywords="gun serial number lookup, check if gun is stolen, stolen gun check, stolen firearm database, free gun serial number check"
  structuredData={[faqSchema, articleSchema]}
@@ -77,9 +77,9 @@ const GunSerialNumberCheckGuide = () => {
  <div className="max-w-3xl mx-auto text-center">
  <span className="text-primary text-sm font-bold uppercase tracking-widest">Firearms Verification Guide</span>
  <AuthorByline />
-<h1 className="text-4xl md:text-5xl font-black mt-2 mb-4">How to Check if a Gun is Stolen — Free Serial Number Lookup</h1>
+<h1 className="text-4xl md:text-5xl font-black mt-2 mb-4">How to Check if a Gun is Stolen — Serial Number Lookup</h1>
  <p className="speakable-summary text-muted-foreground text-lg max-w-2xl mx-auto">
- To check if a gun is stolen, read the serial from the frame and enter it at safeorstolen.com/firearms-check. The check searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, live Ohio records, and SafeOrStolen theft reports, and lists every source. the first check is free.
+ To check if a gun is stolen, read the serial from the frame and enter it at safeorstolen.com/firearms-check. The check searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, live Ohio records, and SafeOrStolen theft reports, and lists every source. A single check costs $4.99.
  </p>
  <p className="text-muted-foreground text-sm mt-3">Updated October 7, 2026 · 8 min read</p>
  </div>
@@ -92,7 +92,7 @@ const GunSerialNumberCheckGuide = () => {
  Check Gun Serial Number Free <ArrowRight className="ml-2 h-5 w-5" />
  </Button>
  </Link>
- <p className="text-muted-foreground text-sm mt-3">1 free check · police theft reports + altered-serial check</p>
+ <p className="text-muted-foreground text-sm mt-3">$4.99 per check · police theft reports + altered-serial check</p>
  </div>
  </section>
 
@@ -206,7 +206,7 @@ const GunSerialNumberCheckGuide = () => {
  <Link to="/how-to-check-if-a-gun-is-stolen" className="text-primary hover:underline font-medium">How to Check If a Gun Is Stolen</Link>
  <Link to="/blog/state-stolen-gun-database-guide" className="text-primary hover:underline font-medium">State-by-State Stolen Gun Databases</Link>
  <Link to="/blog/gun-show-serial-number-check" className="text-primary hover:underline font-medium">Gun Show Verification Guide</Link>
- <Link to="/firearms-check" className="text-primary hover:underline font-medium">Free Gun Serial Number Lookup Tool</Link>
+ <Link to="/firearms-check" className="text-primary hover:underline font-medium">Gun Serial Number Lookup Tool</Link>
  </div>
  </section>
  <PrimarySources />

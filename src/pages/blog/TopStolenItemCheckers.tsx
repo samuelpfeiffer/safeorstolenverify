@@ -76,7 +76,7 @@ const TopStolenItemCheckers = () => {
       answer: "SafeOrStolen covers the most item types in one place: phones, vehicles, license plates, electronics, power tools, firearms, and bicycles. Every check searches SafeOrStolen's own theft reports, and gun and bike checks add police and registry records. Most other tools cover one category: IMEI.info is phones only, Carfax is vehicles only, and HotGunz is firearms only."
     },
     {
-      question: "Are free stolen item checkers reliable?",
+      question: "Are stolen item checkers reliable?",
       answer: "Free tools like IMEI.info and NICB VINCheck are useful within their limits. IMEI.info shows device details but is not a police theft-report search. NICB VINCheck only covers vehicle theft reported through insurance claims. HotGunz relies on gun owners reporting their own stolen guns. They are a good starting point, and no single tool covers every record, so check more than one source on a big purchase."
     },
     {
@@ -85,7 +85,7 @@ const TopStolenItemCheckers = () => {
     },
     {
       question: "How much does SafeOrStolen cost for firearm checks?",
-      answer: "SafeOrStolen gives you 1 free check, then $4.99 for 1 check or $10 a month for unlimited checks. A gun check searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records, SafeOrStolen's own theft reports, and flags serials that look altered or obliterated. For a private sale, you can also buy through a licensed dealer (FFL) or ask local police to run the serial."
+      answer: "SafeOrStolen gives you $4.99 for 1 check or $10 a month for unlimited checks. A gun check searches more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records, SafeOrStolen's own theft reports, and flags serials that look altered or obliterated. For a private sale, you can also buy through a licensed dealer (FFL) or ask local police to run the serial."
     },
     {
       question: "Which service has a mobile app for checking stolen items?",
@@ -329,7 +329,7 @@ const TopStolenItemCheckers = () => {
                 <strong>Best for:</strong> Anyone buying used items from <Link to="/facebook-marketplace-stolen-check" className="text-primary hover:underline">Facebook Marketplace</Link>, OfferUp, Craigslist, eBay, pawn shops, gun shows, or private sellers. The free installable web app makes it easy to run a check on your phone at an in-person meetup.
               </p>
               <p className="text-muted-foreground text-sm">
-                <strong>Pricing:</strong> 1 free check, then $4.99 for 1 check or $10/month unlimited across all item types. Cancel anytime. Bulk checking for businesses is at /bulk-check.
+                <strong>Pricing:</strong> $4.99 for 1 check or $10/month unlimited across all item types. Cancel anytime. Bulk checking for businesses is at /bulk-check.
               </p>
               <div className="mt-4">
                 <Link to="/verify">
@@ -513,7 +513,7 @@ const TopStolenItemCheckers = () => {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                <strong>Best for:</strong> Quick free gun serial checks as a first step. For firearm checks alongside every other item category, use <Link to="/firearms-check" className="text-primary hover:underline">SafeOrStolen's gun serial number lookup</Link> (1 free check).
+                <strong>Best for:</strong> Quick free gun serial checks as a first step. For firearm checks alongside every other item category, use <Link to="/firearms-check" className="text-primary hover:underline">SafeOrStolen's gun serial number lookup</Link> ($4.99 per check).
               </p>
             </section>
 
@@ -614,15 +614,15 @@ const TopStolenItemCheckers = () => {
               <div className="space-y-4">
                 <div className="p-4 bg-card rounded-lg border border-border">
                   <h3 className="font-bold mb-1">Checking phones only?</h3>
-                  <p className="text-sm text-muted-foreground">Use <Link to="/imei-checker" className="text-primary hover:underline">SafeOrStolen's IMEI checker</Link>. It confirms the make and model, searches theft reports, and the paid check adds the lost and stolen phone blacklist. Your first check is free.</p>
+                  <p className="text-sm text-muted-foreground">Use <Link to="/imei-checker" className="text-primary hover:underline">SafeOrStolen's IMEI checker</Link>. It confirms the make and model, searches theft reports, and the paid check adds the lost and stolen phone blacklist. A single check costs $4.99.</p>
                 </div>
                 <div className="p-4 bg-card rounded-lg border border-border">
                   <h3 className="font-bold mb-1">Need full vehicle history?</h3>
-                  <p className="text-sm text-muted-foreground"><Link to="/vin-checker" className="text-primary hover:underline">SafeOrStolen's VIN checker</Link> decodes the VIN, lists open recalls and searches theft reports in a few seconds. Your first check is free, then $4.99 for 1 check or $10 a month.</p>
+                  <p className="text-sm text-muted-foreground"><Link to="/vin-checker" className="text-primary hover:underline">SafeOrStolen's VIN checker</Link> decodes the VIN, lists open recalls and searches theft reports in a few seconds. A single check costs $4.99, or $10 a month.</p>
                 </div>
                 <div className="p-4 bg-card rounded-lg border border-border">
                   <h3 className="font-bold mb-1">Checking firearms?</h3>
-                  <p className="text-sm text-muted-foreground"><Link to="/firearms-check" className="text-primary hover:underline">SafeOrStolen</Link> (police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records, and an altered-serial check). Your first check is free.</p>
+                  <p className="text-sm text-muted-foreground"><Link to="/firearms-check" className="text-primary hover:underline">SafeOrStolen</Link> (police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records, and an altered-serial check). A single check costs $4.99.</p>
                 </div>
                 <div className="p-4 bg-card rounded-lg border border-border">
                   <h3 className="font-bold mb-1">Need multiple item types?</h3>
@@ -658,7 +658,7 @@ const TopStolenItemCheckers = () => {
 
             {/* CTA */}
             <section className="py-8 text-center bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 rounded-lg p-8">
-              <h2 className="text-2xl font-bold mb-4">Ready to Verify? Start With 1 Free Check</h2>
+              <h2 className="text-2xl font-bold mb-4">Ready to Verify? Start With $4.99 per check</h2>
               <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
  SafeOrStolen searches its own theft reports and item-specific records for phones, vehicles, firearms, bikes and electronics. Results come back in a few seconds. No credit card required.
               </p>
