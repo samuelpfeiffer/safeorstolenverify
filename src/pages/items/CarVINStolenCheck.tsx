@@ -4,7 +4,7 @@ const CarVINStolenCheck = () => {
  return (
  <SEOLandingPageTemplate
  title="Check if Car is Stolen by VIN - Free VIN Verification | SafeOrStolen"
- metaDescription="Free VIN check to verify if a car is stolen before buying. Search stolen vehicle database instantly. Works for all makes - Toyota, Honda, Ford, BMW, Tesla. "
+ metaDescription="VIN check to verify if a car is stolen before buying. Search stolen vehicle database instantly. Works for all makes - Toyota, Honda, Ford, BMW, Tesla. "
  h1="Check if Car is Stolen by VIN Number - Free Verification"
  keywords={[
  'check if car is stolen by vin',
@@ -22,7 +22,7 @@ const CarVINStolenCheck = () => {
  itemType="Vehicle"
  identifierType="VIN"
  heroBadge="Vehicle Theft Verification"
- heroSubtitle="Before buying a used car, truck, or SUV, verify the VIN isn't linked to a stolen vehicle. Our free VIN check searches stolen vehicle databases instantly. Don't risk losing your car AND your money."
+ heroSubtitle="Before buying a used car, truck, or SUV, verify the VIN isn't linked to a stolen vehicle. Our VIN check searches stolen vehicle databases instantly. Don't risk losing your car AND your money."
  stats={[
  { value: "810K+", label: "Vehicles Stolen in US (2024)" },
  { value: "3 sec", label: "VIN Check Time" },
@@ -33,7 +33,7 @@ const CarVINStolenCheck = () => {
  whatIsContent="A VIN (Vehicle Identification Number) is a unique 17-character code assigned to every vehicle. When a car is reported stolen, its VIN is often recorded. Our VIN verification instantly searches SafeOrStolen's own reports and uses AI analysis to determine if a vehicle has been reported stolen, has a salvage title, or has other issues. Our stolen vehicle check is free."
  howItWorksSteps={[
  "Find the VIN: Check the dashboard (driver's side, visible through windshield), driver's door jamb, vehicle registration, or title",
- "Enter the 17-character VIN into our free verification tool",
+ "Enter the 17-character VIN into our verification tool",
  "Our system instantly searches SafeOrStolen's own reports and uses AI analysis to identify reported issues.",
  "Get results in 3 seconds - see if the vehicle is CLEAR or REPORTED STOLEN"
  ]}
@@ -95,11 +95,11 @@ const CarVINStolenCheck = () => {
  },
  {
  question: "Is the VIN check really free?",
- answer: "Yes! SafeOrStolen offers 1 free VIN check. This lets you verify any vehicle before purchase at no cost. For high-volume users (dealers, businesses), we offer affordable subscription plans."
+ answer: "Yes! SafeOrStolen offers 1 VIN check. This lets you verify any vehicle before purchase at no cost. For high-volume users (dealers, businesses), we offer affordable subscription plans."
  }
  ]}
  ctaTitle="Don't Risk Buying a Stolen Vehicle"
- ctaDescription="A free VIN check takes 3 seconds and could save you thousands of dollars and a lot of legal trouble."
+ ctaDescription="A VIN check takes 3 seconds and could save you thousands of dollars and a lot of legal trouble."
  relatedLinks={[
  { title: "California VIN Lookup", href: "/california-vin-lookup" },
  { title: "Texas VIN Check", href: "/texas-vin-lookup" },

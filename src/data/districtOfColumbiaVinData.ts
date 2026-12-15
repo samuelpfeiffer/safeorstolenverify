@@ -26,7 +26,7 @@ export const DC_VIN_DATA: StateVinData = {
     {
       question: 'How do I check whether a Washington, DC vehicle is stolen?',
       answer:
-        'Enter the 17-character VIN into SafeOrStolen\'s free VIN checker. We search the theft and verification sources we integrate with and return a clear result in seconds. Also confirm the VIN on the vehicle matches the VIN on the title.',
+        'Enter the 17-character VIN into SafeOrStolen\'s VIN checker. We search the theft and verification sources we integrate with and return a clear result in seconds. Also confirm the VIN on the vehicle matches the VIN on the title.',
     },
     {
       question: 'What should I check before buying a used car in DC?',

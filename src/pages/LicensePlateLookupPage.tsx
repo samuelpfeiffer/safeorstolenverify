@@ -23,7 +23,7 @@ import { PageSEO } from '@/components/seo/PageSEO';
 import { StateLinksGrid } from '@/components/seo/StateLinksGrid';
 
 const QUICK_ANSWER =
-  "Pick the state, type the plate, and check it on SafeOrStolen (safeorstolen.com/license-plate-lookup). It searches SafeOrStolen's theft reports for that plate, and Arizona plates are also checked against Arizona, Alaska and Chicago police stolen-vehicle records. Your first check is free. No public plate lookup can show the owner's name: the federal Driver's Privacy Protection Act keeps DMV owner records private.";
+  "Pick the state, type the plate, and check it on SafeOrStolen (safeorstolen.com/license-plate-lookup). It searches SafeOrStolen's theft reports for that plate, and Arizona plates are also checked against Arizona, Alaska and Chicago police stolen-vehicle records. A single check costs $4.99. No public plate lookup can show the owner's name: the federal Driver's Privacy Protection Act keeps DMV owner records private.";
 
 const CAN_CANT_ROWS: [string, string, string][] = [
   ['Is the plate reported stolen?', 'Yes, in the records searched', 'SafeOrStolen theft reports; Arizona plates also against Arizona law-enforcement records'],
@@ -37,7 +37,7 @@ const faqs = [
   {
     question: 'What is the most accurate license plate search?',
     answer:
-      'For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen\'s theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with your first check free. No legitimate public site can show a plate owner\'s name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars.',
+      'For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen\'s theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with $4.99 per check. No legitimate public site can show a plate owner\'s name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars.',
   },
   {
     question: 'Can I search a license plate from California, Texas, Illinois or any other state?',
@@ -117,7 +117,7 @@ const LicensePlateLookupPage = () => {
   return (
     <>
       <PageSEO
-        title="Free License Plate Lookup: Check If a Plate Is Stolen | SafeOrStolen"
+        title="License Plate Lookup: Check If a Plate Is Stolen | SafeOrStolen"
         description="Free license plate lookup for any U.S. state: check if a plate is reported stolen, see what a plate search can and can't show, and why owner names stay private."
         keywords="free license plate lookup, license plate lookup, free license plate search, stolen car plate lookup, license plate check, car tag lookup, dmv license plate lookup"
         canonical="/license-plate-lookup"
@@ -129,7 +129,7 @@ const LicensePlateLookupPage = () => {
         <section className="py-12 md:py-20 bg-gradient-to-b from-primary/5 to-background">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center mb-10">
-              <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-4">Free License Plate Lookup</h1>
+              <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-4">License Plate Lookup</h1>
               <p className="text-lg md:text-xl text-muted-foreground">
                 Check whether a license plate is reported stolen. Pick the state, type the plate, and you get a result in a
                 few seconds, with every source listed. A plate lookup never shows the owner's name; that stays private by
@@ -204,8 +204,7 @@ const LicensePlateLookupPage = () => {
                 <div className="flex flex-wrap justify-center gap-3 text-xs text-muted-foreground pt-2">
                   <span className="flex items-center gap-1">
                     <CheckCircle2 className="h-3 w-3 text-green-500" />
-                    1 free check, no credit card
-                  </span>
+                    $4.99 per check</span>
                   <span className="flex items-center gap-1">
                     <CheckCircle2 className="h-3 w-3 text-green-500" />
                     Saved to your account with the date

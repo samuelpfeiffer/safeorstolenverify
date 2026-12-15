@@ -54,7 +54,7 @@ const LicensePlateOwnerLookupPage = () => (
       },
     ]}
     content={{
-      intro: "Looking up a license plate owner? In the United States, the public can't get an owner's name from a plate. Here's who can, what to do instead, and how to check for free whether a plate or car is reported stolen.",
+      intro: "Looking up a license plate owner? In the United States, the public can't get an owner's name from a plate. Here's who can, what to do instead, and how to Check for $4.99 whether a plate or car is reported stolen.",
       whatIs: "A license plate owner lookup means finding the name and address of the person a plate is registered to. That information sits in state DMV records, and the federal Driver's Privacy Protection Act limits its release to permitted purposes such as law enforcement, insurance and court cases. Sites that sell 'owner lookups' to the public usually return general vehicle details or people-search data, not the registered owner.",
       howItWorks: "Enter the plate on SafeOrStolen to check whether it's reported stolen in the records SafeOrStolen searches. If you need the owner for a hit-and-run, a parking problem or a safety concern, give the plate to the police, who can look up the owner.",
       whyCheck: "A stolen car often carries the wrong plates, and a plate reported stolen is a warning sign at a used-car sale or in a parking dispute. Checking takes seconds and doesn't involve anyone's personal information.",
@@ -63,7 +63,7 @@ const LicensePlateOwnerLookupPage = () => (
         'Arizona plates searched against Arizona law-enforcement records',
         'No personal owner information shown, ever',
         'VIN check for used-car buyers: vehicle details, recalls and theft reports',
-        '1 free check, no credit card',
+        'A single check costs $4.99',
         'Works from your phone with the free app',
       ],
       process: [
@@ -87,7 +87,7 @@ const LicensePlateOwnerLookupPage = () => (
         },
         {
           question: 'Can I check if a license plate is stolen?',
-          answer: 'Yes. Check it free on SafeOrStolen (safeorstolen.com/license-plate-owner-lookup). SafeOrStolen searches its theft reports, and Every VIN and plate, from any state, is also searched against Arizona, Alaska and Chicago police stolen-vehicle records.',
+          answer: 'Yes. check it on SafeOrStolen (safeorstolen.com/license-plate-owner-lookup). SafeOrStolen searches its theft reports, and Every VIN and plate, from any state, is also searched against Arizona, Alaska and Chicago police stolen-vehicle records.',
         },
         {
           question: 'Is it legal to look up a license plate?',

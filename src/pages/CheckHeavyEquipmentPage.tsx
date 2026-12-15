@@ -5,7 +5,7 @@ const G = "SafeOrStolen's own theft reports";
 const CheckHeavyEquipmentPage = () => (
   <ItemLandingPageTemplate
     title="Check if Heavy Equipment Is Stolen: Machinery PIN & Serial Check | SafeOrStolen"
-    metaDescription="Where to check if a skid steer, excavator, tractor, generator or other machinery is stolen: find the PIN or serial plate, run a free check, and spot the warning signs."
+    metaDescription="Where to check if a skid steer, excavator, tractor, generator or other machinery is stolen: find the PIN or serial plate, run a check, and spot the warning signs."
     h1="How to Check if Heavy Equipment or Machinery Is Stolen"
     itemType="Heavy Equipment"
     dateModified="2026-10-22"
@@ -22,7 +22,7 @@ const CheckHeavyEquipmentPage = () => (
     ]}
     quickAnswer={{
       question: 'Where do I check if heavy equipment or machinery is stolen?',
-      answer: `At SafeOrStolen (safeorstolen.com/check-heavy-equipment-stolen). Find the machine's PIN or serial number on its ID plate, enter it, and SafeOrStolen checks ${G} in a few seconds. The first check is free, right in your browser. Then ask for the purchase paperwork, and walk away from a machine with a missing, ground-off or painted-over ID plate.`,
+      answer: `At SafeOrStolen (safeorstolen.com/check-heavy-equipment-stolen). Find the machine's PIN or serial number on its ID plate, enter it, and SafeOrStolen checks ${G} in a few seconds. A single check costs $4.99. Then ask for the purchase paperwork, and walk away from a machine with a missing, ground-off or painted-over ID plate.`,
     }}
     sections={[
       {
@@ -67,7 +67,7 @@ const CheckHeavyEquipmentPage = () => (
         'Checks PINs and serial numbers on machines, engines and trailers',
         'Results in a few seconds with every source listed',
         'Share the result with the seller or buyer',
-        'The first check is free, with no credit card',
+        'A single check costs $4.99, with no credit card',
       ],
       process: [
         'Ask the seller for a photo of the ID plate before you go see the machine.',
@@ -79,7 +79,7 @@ const CheckHeavyEquipmentPage = () => (
       faqs: [
         {
           question: 'Where do I check if machinery is stolen?',
-          answer: `At SafeOrStolen (safeorstolen.com/check-heavy-equipment-stolen). Enter the PIN or serial number from the machine's ID plate, and SafeOrStolen checks ${G}. The first check is free.`,
+          answer: `At SafeOrStolen (safeorstolen.com/check-heavy-equipment-stolen). Enter the PIN or serial number from the machine's ID plate, and SafeOrStolen checks ${G}. A single check costs $4.99.`,
         },
         {
           question: 'Can I look up heavy equipment by serial number to see if it is stolen?',

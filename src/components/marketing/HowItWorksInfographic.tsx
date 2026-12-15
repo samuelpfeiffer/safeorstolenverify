@@ -64,7 +64,7 @@ export const HowItWorksInfographic: React.FC<{ className?: string }> = ({ classN
  'Protect yourself from legal consequences',
  'Avoid financial loss from blacklisted items',
  'Perfect for Facebook Marketplace, Craigslist, eBay',
- '1 free verification included - no credit card required',
+ '$4.99 per verification',
  ];
 
  return (
@@ -161,7 +161,7 @@ export const HowItWorksInfographic: React.FC<{ className?: string }> = ({ classN
  Start Verifying Today
  </h2>
  <p className="text-muted-foreground mb-6">
- Get 1 free verification - no credit card required
+ Run a check for $4.99
  </p>
  <div className="flex flex-col sm:flex-row gap-4 justify-center">
  <Button asChild size="lg" className="gap-2">

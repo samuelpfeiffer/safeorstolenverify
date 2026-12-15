@@ -12,8 +12,8 @@ const CheckPhonePage = () => {
  <PillarPageTemplate
  route="/check-phone"
  pillarName="Check Phone"
- title="Check If a Phone Is Stolen — Free IMEI Check | SafeOrStolen"
- description="Enter a phone's IMEI to see its make and model and check for theft reports before you buy. 1 free check, results in a few seconds, every source listed."
+ title="Check If a Phone Is Stolen — IMEI Check | SafeOrStolen"
+ description="Enter a phone's IMEI to see its make and model and check for theft reports before you buy. A single check costs $4.99, results in a few seconds, every source listed."
  keywords="check if phone stolen, free IMEI check, stolen phone check, blacklist IMEI check, buy used phone safely"
  h1="Check If a Phone Is Stolen Before You Buy"
  intro={
@@ -78,7 +78,7 @@ const CheckPhonePage = () => {
  <p className="!mt-10 !text-base opacity-90">
  <em>Why this site exists:</em> SafeOrStolen was built after our founder watched a
  friend — a disabled man who unknowingly accepted a stolen tablet as loan collateral —
- get arrested, and ultimately lose his home fighting the fallout. One free check would
+ get arrested, and ultimately lose his home fighting the fallout. A check would
  have prevented all of it.{' '}
  <Link to="/our-story">Read Glen's story →</Link>
  </p>

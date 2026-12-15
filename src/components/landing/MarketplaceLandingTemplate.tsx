@@ -122,7 +122,7 @@ export const MarketplaceLandingTemplate = ({
               <Button asChild size="lg" className="gap-2">
                 <Link to="/verify">
                   <Shield className="w-5 h-5" />
-                  Check an Item - 1 Free Check
+                  Check an Item - 1 Check an item
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="gap-2">
@@ -257,7 +257,7 @@ export const MarketplaceLandingTemplate = ({
             <h2 className="text-3xl font-bold mb-4">{ctaTitle}</h2>
             <p className="text-lg opacity-90 mb-8">{ctaDescription}</p>
             <Button asChild size="lg" variant="secondary">
-              <Link to="/verify">Check an Item - First Check Free</Link>
+              <Link to="/verify">Check an Item - $4.99 per check</Link>
             </Button>
           </div>
         </section>

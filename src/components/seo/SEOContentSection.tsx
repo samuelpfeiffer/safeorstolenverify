@@ -9,7 +9,7 @@ export const SEOContentSection = () => {
  {/* Main SEO Content */}
  <article>
  <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
- Free Stolen Item Checker: Mobile App for Phones, Cars, Guns & Everything
+ Stolen Item Checker: Mobile App for Phones, Cars, Guns & Everything
  </h2>
  
  <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
@@ -176,7 +176,7 @@ export const SEOContentSection = () => {
  Laptop serial number check
  </Link>
  <Link to="/imei-checker" className="text-sm text-muted-foreground hover:text-primary transition-colors">
- Free IMEI checker
+ IMEI checker
  </Link>
  <Link to="/vin-checker" className="text-sm text-muted-foreground hover:text-primary transition-colors">
  VIN stolen check

@@ -57,7 +57,7 @@ export const BusinessPageTemplate = ({
  },
  {
  question: `What does SafeOrStolen cost for ${businessType.toLowerCase()}?`,
- answer: `SafeOrStolen offers 1 free check, then $4.99 for 1 check or $10/month unlimited. No hidden costs. Contact us for enterprise API access and compliance reporting for high-volume businesses.`
+ answer: `SafeOrStolen offers $4.99 for 1 check or $10/month unlimited. No hidden costs. Contact us for enterprise API access and compliance reporting for high-volume businesses.`
  },
  {
  question: `Is SafeOrStolen compliant with ${businessType.toLowerCase()} regulations?`,
@@ -314,7 +314,7 @@ export const BusinessPageTemplate = ({
  </Link>
  <Link to="/verify" className="p-6 bg-card rounded-lg hover:shadow-lg transition-shadow">
  <h3 className="font-bold mb-2">Try It Free</h3>
- <p className="text-sm text-muted-foreground">1 free check, no credit card</p>
+ <p className="text-sm text-muted-foreground">A single check costs $4.99</p>
  </Link>
  <Link to="/pricing" className="p-6 bg-card rounded-lg hover:shadow-lg transition-shadow">
  <h3 className="font-bold mb-2">Pricing</h3>

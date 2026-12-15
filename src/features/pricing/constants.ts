@@ -31,7 +31,7 @@ export const SUBSCRIPTION_TIERS: Record<SubscriptionTierKey, SubscriptionTier> =
     monthlyQuota: FREE_SEARCH_LIMIT,
     tier: "free",
     features: [
-      "1 free verification check",
+      "Free account; verification checks require payment",
       "All item types supported",
       "No credit card required",
     ],

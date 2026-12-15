@@ -4,7 +4,7 @@ const CheckElectronicsPage = () => {
   return (
     <ItemLandingPageTemplate
       title="Check if Electronics Are Stolen - Serial Number Check"
-      metaDescription="Check if a camera, tablet, console or drone is stolen by serial number. SafeOrStolen searches theft reports. 1 free check."
+      metaDescription="Check if a camera, tablet, console or drone is stolen by serial number. SafeOrStolen searches theft reports. A single check costs $4.99."
       h1="Check if Electronics Are Stolen Before Buying"
       itemType="Electronics"
       keywords={[
@@ -26,7 +26,7 @@ const CheckElectronicsPage = () => {
           "Check drones: DJI, Autel, Skydio",
           "Check TVs and appliances by the serial on the back label",
           "Every check lists the sources searched and is saved to your account with the date",
-          "1 free check, then $4.99 for 1 check or $10 a month unlimited"
+          "$4.99 for 1 check or $10 a month unlimited"
         ],
         process: [
           "Find the serial number. Cameras: on the bottom plate near the tripod mount. Tablets: on the back panel or in Settings > About. Game consoles: on the back or bottom label, or in the system settings. Drones: in the battery bay or on the body label.",
@@ -47,7 +47,7 @@ const CheckElectronicsPage = () => {
           },
           {
             question: "Is the electronics serial number check free?",
-            answer: "Your first check on SafeOrStolen is free when you sign up, and no credit card is needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks, which you can cancel anytime. An optional $4.99 verification certificate gives you a dated record showing you checked before the sale."
+            answer: "Create a free account to get started. A SafeOrStolen verification costs $4.99, or pay $10 a month for unlimited checks. You can cancel anytime. $4.99 for 1 check or $10 a month for unlimited checks, which you can cancel anytime. An optional $4.99 verification certificate gives you a dated record showing you checked before the sale."
           },
           {
             question: "What should I do if the check shows the device is reported stolen?",

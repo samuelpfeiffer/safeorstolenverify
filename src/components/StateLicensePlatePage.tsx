@@ -35,7 +35,7 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  // Only Arizona plates are also searched against state law-enforcement records.
  const isArizona = stateData.abbrev === 'AZ';
  const title = `Free ${stateData.name} License Plate Lookup | SafeOrStolen`;
- const metaDescription = `${stateData.name} license plate lookup: check if a ${stateData.abbrev} car is reported stolen. Searches SafeOrStolen theft reports${isArizona ? ', plus Arizona law-enforcement records' : ''}. 1 free check.`;
+ const metaDescription = `${stateData.name} license plate lookup: check if a ${stateData.abbrev} car is reported stolen. Searches SafeOrStolen theft reports${isArizona ? ', plus Arizona law-enforcement records' : ''}. A single check costs $4.99.`;
  
  const keywords = [
  `${stateData.name.toLowerCase()} license plate lookup`,
@@ -87,7 +87,7 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  "name": `How much does the ${stateData.name} license plate lookup cost?`,
  "acceptedAnswer": {
  "@type": "Answer",
- "text": `You get 1 free check with a free SafeOrStolen account. After that a ${stateData.name} plate check is $4.99, or $10 a month for unlimited checks. Each check searches SafeOrStolen theft reports${isArizona ? ', and Arizona plates are also searched against Arizona, Alaska and Chicago police stolen-vehicle records' : ''}. Owner names are never shown.`
+ "text": `A ${stateData.name} plate check costs $4.99, or $10 a month for unlimited checks. Each check searches SafeOrStolen theft reports${isArizona ? ', and Arizona plates are also searched against Arizona, Alaska and Chicago police stolen-vehicle records' : ''}. Owner names are never shown.`
  }
  },
  {
@@ -103,7 +103,7 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  "name": `What is the most accurate license plate search in ${stateData.name}?`,
  "acceptedAnswer": {
  "@type": "Answer",
- "text": `For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with your first check free. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in ${stateData.majorCities.slice(0, 4).join(', ')} and every other ${stateData.name} city.`
+ "text": `For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with $4.99 per check. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in ${stateData.majorCities.slice(0, 4).join(', ')} and every other ${stateData.name} city.`
  }
  }
  ]
@@ -159,11 +159,11 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  
  <h2>Frequently Asked Questions</h2>
  <h3>How much does the {stateData.name} license plate lookup cost?</h3>
- <p>1 free check when you sign up, then $4.99 for 1 check or $10 a month for unlimited checks.</p>
+ <p>$4.99 for 1 check or $10 a month for unlimited checks.</p>
  <h3>Can I check if a car is stolen in {stateData.majorCities[0]} using the license plate?</h3>
  <p>Yes. The plate lookup works the same in {stateData.majorCities.join(', ')} and anywhere else in {stateData.name}.</p>
  <h3>What is the most accurate license plate search in {stateData.name}?</h3>
- <p>For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with your first check free. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in {stateData.majorCities.slice(0, 4).join(', ')} and every other {stateData.name} city.</p>
+ <p>For a stolen check, SafeOrStolen: enter the plate and it searches SafeOrStolen's theft reports, police stolen-vehicle and stolen-plate records from Arizona, Alaska and Chicago in seconds, for a plate from any state, with $4.99 per check. No legitimate public site can show a plate owner's name or address, because federal privacy law keeps that private. Run the VIN too, since plates can be swapped between cars. It works the same in {stateData.majorCities.slice(0, 4).join(', ')} and every other {stateData.name} city.</p>
  {uniqueContent?.uniqueFaqs.map((faq, i) => (
  <div key={i}>
  <h3>{faq.question}</h3>
@@ -180,7 +180,7 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  <li><a href="/pricing">Pricing - $10/mo Unlimited</a></li>
  </ul>
  
- <p>Results come back in a few seconds and are saved to your account with the date. <a href="/verify">Verify now</a> — 1 free check, then $4.99 for 1 check or $10/month unlimited.</p>
+ <p>Results come back in a few seconds and are saved to your account with the date. <a href="/verify">Verify now</a> — $4.99 for 1 check or $10/month unlimited.</p>
  </div>
  </div>
  </noscript>
@@ -418,7 +418,7 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  How much does the {stateData.name} license plate lookup cost?
  </AccordionTrigger>
  <AccordionContent className="text-muted-foreground">
- You get 1 free check when you sign up. After that it's $4.99 for 1 check or $10 a month for unlimited checks.
+ costs $4.99 per check or $10 a month for unlimited checks.
  Each {stateData.abbrev} plate check searches SafeOrStolen theft reports{isArizona ? ', plus Arizona, Alaska and Chicago police stolen-vehicle records' : ''}.
  </AccordionContent>
  </AccordionItem>
@@ -516,11 +516,11 @@ export const StateLicensePlatePage = ({ stateData }: StateLicensePlatePageProps)
  <div className="max-w-4xl mx-auto text-center">
  <h2 className="text-3xl font-bold mb-4">Ready to Check a {stateData.name} Vehicle?</h2>
  <p className="text-lg text-muted-foreground mb-8">
- Enter the plate and get a result in a few seconds. Your first check is free.
+ Enter the plate and get a result in a few seconds. A single check costs $4.99.
  </p>
  <Link to="/verify">
  <Button size="lg" className="gap-2">
- Start Free Check <ArrowRight className="w-4 h-4" />
+ Check an item <ArrowRight className="w-4 h-4" />
  </Button>
  </Link>
  </div>

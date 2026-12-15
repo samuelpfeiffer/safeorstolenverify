@@ -247,7 +247,7 @@ export const HomeAIHero: React.FC = () => {
  {[
  { icon: Check, text: '220k+ police gun reports' },
  { icon: Check, text: 'Scan with free web app' },
- { icon: Check, text: 'First check free' },
+ { icon: Check, text: FREE_SEARCHES_PAUSED ? '$4.99 per check' : 'First check free' },
  { icon: Check, text: 'Every source listed' },
  ].map((item) => (
  <div key={item.text} className="flex items-center gap-1.5 justify-center sm:justify-start bg-card/40 border border-border/60 rounded-lg px-2.5 py-2">

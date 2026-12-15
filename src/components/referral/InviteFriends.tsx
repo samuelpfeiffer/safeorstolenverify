@@ -9,7 +9,7 @@ export const InviteFriends = () => {
   const [copied, setCopied] = useState(false);
   
   const referralLink = 'https://safeorstolen.com/?ref=friend';
-  const shareText = "I use SafeOrStolen to check if secondhand items are stolen before buying. Free IMEI, VIN & serial verification. Check it out!";
+  const shareText = "I use SafeOrStolen to check if secondhand items are stolen before buying. IMEI, VIN & serial verification. Check it out!";
 
   const handleCopy = async () => {
     try {

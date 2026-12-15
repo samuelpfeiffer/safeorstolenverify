@@ -17,7 +17,7 @@ export const InternalLinkingSchema: React.FC = () => {
         "@type": "SiteNavigationElement",
         "name": "Verification Services",
         "url": "https://safeorstolen.com/verify",
-        "description": "Free stolen item verification services"
+        "description": "stolen-item verification services"
       },
       {
         "@type": "SiteNavigationElement", 

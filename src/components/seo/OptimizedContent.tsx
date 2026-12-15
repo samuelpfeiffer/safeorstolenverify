@@ -42,7 +42,7 @@ export const OptimizedContent: React.FC<OptimizedContentProps> = ({
         }
       },
       verification: {
-        title: "Free IMEI & VIN Verification - Check if Device is Stolen | SafeOrStolen",
+        title: "IMEI & VIN Verification - Check if Device is Stolen | SafeOrStolen",
         description: "Instantly verify IMEI, VIN, or serial numbers in our comprehensive database. Free stolen goods checker protects buyers and sellers from fraud.",
         keywords: ["IMEI verification free", "VIN check stolen", "serial number lookup", "device verification", "stolen goods database"],
         h1: "Free IMEI & VIN Verification - Instant Stolen Goods Check",

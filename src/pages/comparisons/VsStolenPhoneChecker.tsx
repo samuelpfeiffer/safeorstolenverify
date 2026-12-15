@@ -78,7 +78,7 @@ const VsStolenPhoneChecker = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="text-lg">
               <Link to="/verify">
-                Try a Free Check
+                Check an item
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
@@ -273,11 +273,11 @@ const VsStolenPhoneChecker = () => {
         <section className="text-center bg-primary/5 rounded-2xl p-12">
           <h2 className="text-3xl font-bold mb-4">Check more than phones</h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Start with 1 free check when you sign up. After that it's $4.99 for 1 check or $10 a month for unlimited checks.
+            Start with $4.99 per check or $10 a month for unlimited checks.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg">
-              <Link to="/verify">Start a Free Check</Link>
+              <Link to="/verify">Check an item</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/app">Get the Web App</Link>

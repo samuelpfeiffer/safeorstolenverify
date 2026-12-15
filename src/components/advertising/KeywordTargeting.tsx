@@ -68,7 +68,7 @@ export const KeywordTargeting = () => {
  <h3>Popular Searches We Help With</h3>
  <p>
  How to check if phone is stolen IMEI free, VIN check stolen vehicle free, 
- verify serial number not stolen, IMEI blacklist check free, stolen goods lookup, 
+ verify serial number not stolen, IMEI blacklist check, stolen goods lookup,
  secondhand car verification, used phone IMEI check, marketplace safety check,
  avoid buying stolen items, fraud prevention verification.
  </p>
@@ -89,7 +89,7 @@ export const KeywordTargeting = () => {
  <h3>Common Questions About Verification</h3>
  <dl>
  <dt>How much does it cost to check if an item is stolen?</dt>
- <dd>SafeOrStolen offers 1 free check, then $4.99 for 1 check or $10/month unlimited. Enter any IMEI, VIN, or serial number.</dd>
+ <dd>SafeOrStolen offers $4.99 for 1 check or $10/month unlimited. Enter any IMEI, VIN, or serial number.</dd>
  
  <dt>How do I know if a phone is blacklisted?</dt>
  <dd>Use our IMEI checker - we provide device details and check SafeOrStolen reports.</dd>

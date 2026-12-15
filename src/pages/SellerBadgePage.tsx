@@ -132,7 +132,7 @@ const SellerBadgePage: React.FC = () => {
 
         <section aria-label="Call to action" className="text-center bg-primary/5 border border-primary/20 rounded-xl p-8">
           <h2 className="text-2xl font-bold text-foreground mb-3">Check your item first</h2>
-          <p className="text-muted-foreground mb-4">The certificate offer appears under every check result. Your first check is free.</p>
+          <p className="text-muted-foreground mb-4">The certificate offer appears under every check result. A single check costs $4.99.</p>
           <Button asChild size="lg" className="button-glow">
             <Link to="/verify">Check a serial number, IMEI or VIN <ArrowRight className="w-4 h-4 ml-2" /></Link>
           </Button>

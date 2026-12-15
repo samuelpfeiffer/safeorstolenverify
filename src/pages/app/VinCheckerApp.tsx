@@ -10,7 +10,7 @@ const VinCheckerApp = () => {
  <>
  <PageSEO
  title="VIN Checker App: Check If a Car Is Stolen From Your Phone | SafeOrStolen"
- description="Free VIN checker web app for your phone. Decode a VIN, see open recalls and theft reports in a few seconds. Add it from safeorstolen.com/app; no app store needed."
+ description="VIN checker web app for your phone. Decode a VIN, see open recalls and theft reports in a few seconds. Add it from safeorstolen.com/app; no app store needed."
  keywords="VIN checker app free, stolen car checker app, vehicle theft check app, VIN lookup app, car stolen check app"
  canonical="/app/vin-checker"
  structuredData={{
@@ -24,7 +24,7 @@ const VinCheckerApp = () => {
  "@type": "Offer",
  "price": "0",
  "priceCurrency": "USD",
- "description": "Free to install; 1 free check when you sign up"
+ "description": "Free to install; $4.99 per check"
  },
  "description": "Installable web app to check a VIN before buying a used car: year, make and model, open safety recalls, and theft reports.",
  "featureList": [
@@ -43,7 +43,7 @@ const VinCheckerApp = () => {
  <div className="container mx-auto max-w-4xl text-center">
  <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
  <Car className="w-4 h-4" />
- Free VIN checker web app
+ VIN checker web app
  </div>
 
  <h1 className="text-4xl md:text-5xl font-bold mb-6">
@@ -183,7 +183,7 @@ const VinCheckerApp = () => {
  Put the VIN checker on your home screen
  </h2>
  <p className="text-muted-foreground mb-8">
- It's a free installable web app, not an App Store or Google Play download. 1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited.
+ It's a free installable web app, not an App Store or Google Play download. $4.99 for 1 check or $10 a month unlimited.
  </p>
  <Button size="lg" className="text-lg px-8" asChild>
  <Link to="/app">

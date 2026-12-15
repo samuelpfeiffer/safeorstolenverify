@@ -37,7 +37,7 @@ const OhioLicensePlateLookupPage = () => {
  "Never shows owner names or addresses",
  "Works for plates from Columbus, Cleveland, Cincinnati, Toledo and the rest of Ohio",
  "Each check is saved to your account with the date",
- "1 free check when you sign up, then $4.99 for 1 check or $10 a month unlimited"
+ "$4.99 for 1 check or $10 a month unlimited"
  ],
  process: [
  "Write down the plate exactly. Ohio has required only a rear plate on most passenger vehicles since 2020, so a missing front plate on its own isn't a warning sign.",
@@ -66,7 +66,7 @@ const OhioLicensePlateLookupPage = () => {
  },
  {
  question: "Is an Ohio plate lookup free?",
- answer: "Your first check on SafeOrStolen is free when you sign up, and no credit card is needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime, with a 30-day refund on the monthly plan."
+ answer: "Create a free account to get started. A SafeOrStolen verification costs $4.99, or pay $10 a month for unlimited checks. You can cancel anytime. The monthly plan has a 30-day refund."
  },
  {
  question: "Why are some Kia and Hyundai models a concern in Ohio?",

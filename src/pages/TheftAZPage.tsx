@@ -10,7 +10,7 @@ const TheftAZPage = () => {
  return (
  <ItemLandingPageTemplate
  title="TheftAZ Search: Free Arizona Stolen Car & Plate Check"
- metaDescription="Check an Arizona VIN or plate free: Arizona, Alaska and Chicago police stolen-vehicle records, VIN decode and recalls in one search. Any state, first check free."
+ metaDescription="Check an Arizona VIN or plate free: Arizona, Alaska and Chicago police stolen-vehicle records, VIN decode and recalls in one search. Any state. A single check costs $4.99."
  h1="TheftAZ Search: Check an Arizona VIN or Plate for Theft"
  itemType="Arizona Stolen Vehicle"
  searchType="plate"
@@ -40,7 +40,7 @@ const TheftAZPage = () => {
  "Open safety recalls for the vehicle",
  "SafeOrStolen theft reports in the same check",
  "Optional $4.99 verification certificate: a dated record showing you checked before the sale",
- "1 free check when you sign up, no credit card needed",
+ "A single check costs $4.99",
  ],
 
  process: [
@@ -58,7 +58,7 @@ const TheftAZPage = () => {
  },
  {
  question: "How does SafeOrStolen check Arizona cars?",
- answer: "SafeOrStolen (safeorstolen.com/theftaz) searches Arizona VINs and plates against Arizona, Alaska and Chicago police stolen-vehicle records, updated daily, plus its own theft reports. A VIN check also decodes the year, make and model and lists open safety recalls. You get 1 free check when you sign up.",
+ answer: "SafeOrStolen (safeorstolen.com/theftaz) searches Arizona VINs and plates against Arizona, Alaska and Chicago police stolen-vehicle records, updated daily, plus its own theft reports. A VIN check also decodes the year, make and model and lists open safety recalls. A single check costs $4.99.",
  },
  {
  question: "Can I check guns, phones or bikes in Arizona the same way?",

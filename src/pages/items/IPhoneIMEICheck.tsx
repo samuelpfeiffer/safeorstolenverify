@@ -7,9 +7,9 @@ import { SEOLandingPageTemplate } from '@/components/landing/SEOLandingPageTempl
 const IPhoneIMEICheck = () => {
  return (
  <SEOLandingPageTemplate
- title="Check if iPhone is Stolen - Free IMEI Check"
+ title="Check if iPhone is Stolen - IMEI Check"
  metaDescription="Check if a used iPhone is stolen before you buy: find the IMEI, search theft reports, check the carrier blacklist, and spot Activation Lock."
- h1="Check if iPhone is Stolen - Free IMEI Check"
+ h1="Check if iPhone is Stolen - IMEI Check"
  keywords={[
  'check if iphone is stolen',
  'iphone imei check',
@@ -95,11 +95,11 @@ const IPhoneIMEICheck = () => {
  },
  {
  question: "Is this service really free?",
- answer: "A free SafeOrStolen account comes with 1 free check, no credit card. After that it's $4.99 for 1 check or $10 a month for unlimited checks, which includes up to 20 blacklist checks a month."
+ answer: "A SafeOrStolen account is free. Searches cost $4.99 each or $10 a month for unlimited checks, which includes up to 20 blacklist checks a month."
  }
  ]}
  ctaTitle="Check the iPhone before you pay"
- ctaDescription="Enter the IMEI and see the result in a few seconds. Your first check is free."
+ ctaDescription="Enter the IMEI and see the result in a few seconds. A single check costs $4.99."
  relatedLinks={[
  { title: "Samsung IMEI Check", href: "/check-samsung-stolen" },
  { title: "All Phone IMEI Checker", href: "/imei-checker" },

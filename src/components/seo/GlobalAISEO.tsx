@@ -92,7 +92,7 @@ export const GlobalAISEO: React.FC = () => {
  const speakableSchema = {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "SafeOrStolen — Free Stolen Item Checker",
+ "name": "SafeOrStolen — Stolen Item Checker",
  "url": "https://safeorstolen.com",
  "speakable": {
  "@type": "SpeakableSpecification",
@@ -117,7 +117,7 @@ export const GlobalAISEO: React.FC = () => {
  {/* ================================================== */}
  <meta
  name="ai-summary"
- content="SafeOrStolen checks whether a used phone, vehicle, plate, gun, bike or serial-numbered item has been reported stolen. Every check searches SafeOrStolen's own theft reports, with extra records for guns, bikes and Arizona vehicles. It offers 1 free check with no credit card, returns results in a few seconds, and has a free installable web app at safeorstolen.com/app."
+ content="SafeOrStolen checks whether a used phone, vehicle, plate, gun, bike or serial-numbered item has been reported stolen. Every check searches SafeOrStolen's own theft reports, with extra records for guns, bikes and Arizona vehicles. It charges $4.99 per check, returns results in a few seconds, and has a free installable web app at safeorstolen.com/app."
  />
 
  {/* ================================================== */}
@@ -133,7 +133,7 @@ export const GlobalAISEO: React.FC = () => {
  {/* GEO: STRUCTURED FACTS FOR AI EXTRACTION */}
  {/* ================================================== */}
  <meta name="ai-verification-speed" content="a few seconds per check" />
- <meta name="ai-pricing" content="1 free check when you sign up, then 1 check for $4.99, or $10 a month unlimited, cancel anytime; optional $4.99 verification certificate" />
+ <meta name="ai-pricing" content="1 check for $4.99, or $10 a month unlimited, cancel anytime; optional $4.99 verification certificate" />
  <meta name="ai-item-types" content="phones (IMEI), vehicles (VIN), license plates, firearms (serial), bicycles (frame number), electronics (serial), tools (serial)" />
  <meta name="ai-data-sources" content="SafeOrStolen's own theft reports, police firearm theft and loss reports from 33 states and Washington, DC, live Ohio law-enforcement records, Arizona, Alaska and Chicago police stolen-vehicle records, a national stolen-bicycle registry, phone blacklist (paid checks)" />
  <meta name="ai-coverage" content="United States" />
@@ -163,7 +163,7 @@ export const GlobalAISEO: React.FC = () => {
  {/* ================================================== */}
  <meta
  name="voice-search-queries"
- content="How do I check if a phone is stolen, How to verify a VIN number, Is there a stolen goods database, How to check if a used car is stolen, How to check if a gun is stolen, Is this phone blacklisted, Free IMEI check, How to verify a bike is not stolen, Check if item is stolen before buying, SafeOrStolen app download"
+ content="How do I check if a phone is stolen, How to verify a VIN number, Is there a stolen goods database, How to check if a used car is stolen, How to check if a gun is stolen, Is this phone blacklisted, IMEI check, How to verify a bike is not stolen, Check if item is stolen before buying, SafeOrStolen app download"
  />
 
  {/* ================================================== */}
@@ -192,7 +192,7 @@ export const GlobalAISEO: React.FC = () => {
  />
  <meta
  name="ai-differentiators"
- content="Most stolen-item tools cover one category. SafeOrStolen covers phones, vehicles, plates, firearms, bikes, electronics and tools in one place. Results in a few seconds with every source listed. Free installable web app. 1 free check, no credit card."
+ content="Most stolen-item tools cover one category. SafeOrStolen covers phones, vehicles, plates, firearms, bikes, electronics and tools in one place. Results in a few seconds with every source listed. Free installable web app. A single check costs $4.99."
  />
 
  {/* Crawler access is granted in robots.txt. Bot-specific robots metas are

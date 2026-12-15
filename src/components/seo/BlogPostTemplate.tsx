@@ -164,7 +164,7 @@ export const BlogPostTemplate = ({
               Use SafeOrStolen to check if items are stolen before making your next purchase. Free verification in 3 seconds.
             </p>
             <Link to="/verify">
-              <Button size="lg">Start Free Check</Button>
+              <Button size="lg">Check an item</Button>
             </Link>
           </div>
 

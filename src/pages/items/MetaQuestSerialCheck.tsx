@@ -7,7 +7,7 @@ const MetaQuestSerialCheck = () => {
   return (
     <ItemLandingPageTemplate
       title="Meta Quest Serial Number Check: Is a Used Quest Stolen?"
-      metaDescription="Check a used Meta Quest 3 or Quest 3S serial number for theft reports before you buy. Where to find the headset serial, warning signs, first check free."
+      metaDescription="Check a used Meta Quest 3 or Quest 3S serial number for theft reports before you buy. Where to find the headset serial, warning signs. A single check costs $4.99."
       h1="Meta Quest Serial Number Check"
       itemType="Meta Quest headset"
       dateModified="2026-11-24"
@@ -21,7 +21,7 @@ const MetaQuestSerialCheck = () => {
       ]}
       quickAnswer={{
         question: "How do I check if a Meta Quest is stolen?",
-        answer: "Find the serial number printed on the inside of the headset's left arm (pivot the arm up and away from the headset to see it). Enter it at SafeOrStolen to check it against SafeOrStolen's stolen-item reports. The first check is free. Meta notes that the S/N on the box is different from the one on the headset, so check the headset's own number."
+        answer: "Find the serial number printed on the inside of the headset's left arm (pivot the arm up and away from the headset to see it). Enter it at SafeOrStolen to check it against SafeOrStolen's stolen-item reports. A single check costs $4.99. Meta notes that the S/N on the box is different from the one on the headset, so check the headset's own number."
       }}
       sections={[
         {
@@ -61,13 +61,13 @@ const MetaQuestSerialCheck = () => {
         }
       ]}
       content={{
-        intro: "Check a Meta Quest serial number before you buy a used VR headset. Results in a few seconds, 1 free check, no credit card.",
+        intro: "Check a Meta Quest serial number before you buy a used VR headset. Results in a few seconds, $4.99 per check.",
         whatIs: "A Meta Quest serial number check looks for that exact headset in theft reports. When a headset is stolen, the owner can give the serial number to the police and report it on SafeOrStolen. SafeOrStolen searches its own stolen-item reports for the serial number. Meta does not offer a public stolen-headset lookup, so check the serial here and inspect the headset in person.",
         howItWorks: "Type the serial number into the search box. SafeOrStolen searches its stolen-item reports and returns one of three results: reported stolen, possible match, or no report found in the records searched. Each result lists the sources it searched and is saved to your account with the date.",
         whyCheck: "VR headsets are valuable and easy to resell. If you buy a stolen headset, police can return it to its owner and you lose what you paid. Checking the serial and making sure the seller removes their account takes a few minutes.",
         benefits: [
           "Works for Meta Quest headsets and controllers",
-          "1 free check when you sign up, no credit card needed",
+          "A single check costs $4.99",
           "Searches SafeOrStolen's stolen-item reports",
           "Every result lists the sources searched",
           "Dated record of each check saved to your account",
@@ -91,7 +91,7 @@ const MetaQuestSerialCheck = () => {
           },
           {
             question: "Is the Meta Quest serial number check free?",
-            answer: "Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks."
+            answer: "$4.99 for 1 check or $10 a month for unlimited checks."
           },
           {
             question: "What if the headset comes back as reported stolen?",

@@ -162,7 +162,7 @@ const Index = () => {
  return (
  <div className="min-h-screen bg-background text-foreground">
  <PageSEO
- title="Free Stolen Item Check: Phone, Car, Gun, Bike | SafeOrStolen"
+ title="Stolen Item Check: Phone, Car, Gun, Bike | SafeOrStolen"
  description={`Check if a phone, car, gun, tool, console, appliance, or bike was reported stolen. Enter the IMEI, VIN, plate or serial number. Every source is listed.${FREE_SEARCHES_PAUSED ? "" : " 1 free check."}`}
  keywords="stolen item checker, check if something is stolen, free serial number search, imei check free, vin check stolen, gun serial number lookup free, stolen bike check, license plate lookup"
  canonical="/"
@@ -206,7 +206,7 @@ const Index = () => {
  <Shield className="w-3.5 h-3.5" /> Simple, honest pricing
  </div>
  <h2 className="text-2xl sm:text-3xl font-black text-foreground mb-3">
- <span className="text-primary">Check for free</span>. No credit card.
+ <span className="text-primary">Check an item</span> before you buy.
  </h2>
  <p className="text-muted-foreground max-w-2xl mx-auto mb-6 text-sm sm:text-base leading-relaxed">
  {FREE_SEARCHES_PAUSED ? "Pay " : "After your free check, it’s "}<strong className="text-foreground">$4.99 for one check</strong>, or <strong className="text-foreground">$10 a month for unlimited checks</strong> with certificates included.
@@ -293,7 +293,7 @@ const Index = () => {
  <Link to="/where-to-find-serial-number" className="text-primary hover:underline">Where to find the serial number</Link>
  </nav>
  <nav aria-label="Gun serial number lookup by state" className="mt-3 text-center text-sm text-muted-foreground">
- <span className="font-semibold text-foreground">Gun serial number lookup free: </span>
+ <span className="font-semibold text-foreground">Gun serial number lookup: </span>
  <Link to="/gun-serial-number-lookup/tennessee" className="text-primary hover:underline">Tennessee</Link>{' · '}
  <Link to="/gun-serial-number-lookup/arizona" className="text-primary hover:underline">Arizona</Link>{' · '}
  <Link to="/gun-serial-number-lookup/georgia" className="text-primary hover:underline">Georgia</Link>{' · '}
@@ -614,7 +614,7 @@ const Index = () => {
  __html: JSON.stringify({
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "SafeOrStolen: Free Stolen Item Checker",
+ "name": "SafeOrStolen: Stolen Item Checker",
  "url": "https://safeorstolen.com",
  "description": "Check whether a phone, car, license plate, gun, bike or any serial-numbered item is reported stolen before you buy it. Every result lists the sources searched.",
  "speakable": {

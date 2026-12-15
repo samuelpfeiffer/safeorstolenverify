@@ -69,7 +69,7 @@ const FAQS = [
   {
     question: "Can I look up an Xbox by its serial number?",
     answer:
-      "Yes. Enter the serial number on SafeOrStolen to see if the console has been reported stolen. It takes a few seconds and the first check is free. It works for Xbox Series X, Series S, Xbox One and Xbox 360.",
+      "Yes. Enter the serial number on SafeOrStolen to see if the console has been reported stolen. It takes a few seconds $4.99 per check. It works for Xbox Series X, Series S, Xbox One and Xbox 360.",
   },
   {
     question: "Can I find my Xbox serial number if the console won't turn on?",
@@ -202,7 +202,7 @@ export default function WhereIsXboxSerialNumberPage() {
               <Link to="/check-xbox" className="text-primary underline">
                 SafeOrStolen's Xbox serial number lookup
               </Link>
-              . The first check is free.
+              . A single check costs $4.99.
             </>,
             "At the meetup, open Console info and make sure the first number matches the sticker and the photo.",
             "If the seller has the box, compare its label too. A box with a different serial number belongs to a different console.",
@@ -228,9 +228,9 @@ export default function WhereIsXboxSerialNumberPage() {
       faqs={FAQS}
       checkPath="/check-xbox"
       checkLabel="Look up an Xbox serial number"
-      checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for Xbox Series X, Series S, Xbox One and Xbox 360, and your first check is free."
+      checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for Xbox Series X, Series S, Xbox One and Xbox 360. A single check costs $4.99."
       related={[
-        { to: "/check-xbox", label: "Free Xbox serial number lookup" },
+        { to: "/check-xbox", label: "Xbox serial number lookup" },
         {
           to: "/where-is-the-serial-number-on-ps5",
           label: "Where is the serial number on a PS5?",

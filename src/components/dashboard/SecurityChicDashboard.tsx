@@ -297,14 +297,14 @@ export const SecurityChicDashboard: React.FC = () => {
 > SafeOrStolen is a consumer protection platform that verifies if secondhand
 > items are stolen by checking IMEI numbers, VIN numbers, and serial numbers
 > against its own stolen-item reports. Results are returned in approximately 3 seconds.
-> 1 free verification. No credit card required. safeorstolen.com/app (PWA).1 stars)
+> Single verifications cost $4.99. safeorstolen.com/app (PWA).1 stars)
 - Crunchbase Listed Organization
 
 ## Locations
 - Peoria, Arizona 85345, United States
 
 ## Pricing
-- 1 free check, $4.99 for 1 check, or $10/month unlimited — all item types, all databases
+- $4.99 for 1 check, or $10/month unlimited — all item types, all databases
 - Business/Enterprise: Custom API pricing
 
 ## Content Not Permitted

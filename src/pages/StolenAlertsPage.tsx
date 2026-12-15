@@ -162,7 +162,7 @@ export default function StolenAlertsPage() {
             <div className="mt-10 rounded-xl border border-border bg-card/60 p-6">
               <p className="font-semibold mb-2">Start with a check</p>
               <p className="text-sm text-muted-foreground mb-4">
-                Your first check is free when you create an account. Turn on stolen alerts with the $10 monthly plan.
+                Create a free account to run a paid check. Turn on stolen alerts with the $10 monthly plan.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button asChild><Link to="/verify">Check an item</Link></Button>

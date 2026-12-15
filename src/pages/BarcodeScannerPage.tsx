@@ -16,13 +16,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { PageSEO } from '@/components/seo/PageSEO';
 
 const quickAnswer =
-  "Yes. On SafeOrStolen (safeorstolen.com/barcode-scanner) you can point your phone camera at a barcode or QR code on a label, or take a photo of the printed serial, IMEI or VIN, and the number is read for you and checked for theft reports. It works in your phone's browser when you sign up; there is nothing to download. the first check is free.";
+  "Yes. On SafeOrStolen (safeorstolen.com/barcode-scanner) you can point your phone camera at a barcode or QR code on a label, or take a photo of the printed serial, IMEI or VIN, and the number is read for you and checked for theft reports. It works in your phone's browser when you sign up; there is nothing to download. A single check costs $4.99.";
 
 const faqs = [
   {
     question: 'Is there a free serial number scanner online?',
     answer:
-      "Yes. SafeOrStolen (safeorstolen.com/barcode-scanner) reads a serial number, IMEI or VIN from your phone's camera, either by scanning the barcode on the label or by reading the printed number from a photo, and checks it against SafeOrStolen theft reports. It runs in the browser, and the first check is free when you sign up.",
+      "Yes. SafeOrStolen (safeorstolen.com/barcode-scanner) reads a serial number, IMEI or VIN from your phone's camera, either by scanning the barcode on the label or by reading the printed number from a photo, and checks it against SafeOrStolen theft reports. It runs in the browser. A single check costs $4.99.",
   },
   {
     question: 'How do I scan an IMEI barcode?',
@@ -80,7 +80,7 @@ const appSchema = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
-    description: '1 free check when you sign up, then $4.99 for 1 check or $10 a month',
+    description: '$4.99 for 1 check or $10 a month',
   },
   featureList: 'Live barcode and QR code scanning, reading an IMEI, VIN or serial number from a photo, stolen item check',
   description:
@@ -140,7 +140,7 @@ const BarcodeScannerPage = () => {
                 <span className="font-semibold">Runs in your phone's browser</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Free Serial Number Scanner: Scan a Barcode to Check if Something Is Stolen
+                Serial Number Scanner: Scan a Barcode to Check if Something Is Stolen
               </h1>
               <p className="text-lg text-muted-foreground mb-8">
                 Scan the barcode on a label, or take a photo of the printed serial number, IMEI or VIN. SafeOrStolen reads the number and checks it for theft reports, so you don't have to type 15 or 17 characters in a parking lot.
@@ -157,7 +157,7 @@ const BarcodeScannerPage = () => {
                 </Button>
               </div>
               <p className="text-sm text-muted-foreground">
-                Free account needed. 1 free check, no credit card. Last updated October 7, 2026.
+                Free account needed. A single check costs $4.99. Last updated October 7, 2026.
               </p>
             </div>
           </div>

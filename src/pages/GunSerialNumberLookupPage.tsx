@@ -5,9 +5,9 @@ const GunSerialNumberLookupPage = () => {
  return (
  <>
  <ItemLandingPageTemplate
- title="Free Gun Serial Number Lookup - Check Firearms | SafeOrStolen"
+ title="Gun Serial Number Lookup - Check Firearms | SafeOrStolen"
  metaDescription="Free gun serial number lookup. Check a gun against police theft reports from 33 states and DC, live Ohio records and SafeOrStolen reports, and flag altered serials."
- h1="Free Gun Serial Number Lookup"
+ h1="Gun Serial Number Lookup"
  itemType="Firearm"
  searchType="firearm"
  searchPlaceholder="Enter the gun's serial number"
@@ -31,7 +31,7 @@ const GunSerialNumberLookupPage = () => {
  whyCheck: "Under 18 U.S.C. § 922(j) it's a federal crime to receive or possess a stolen gun when you know or have reasonable cause to believe it's stolen, and a stolen gun found in your hands will be taken back. Private sales often don't involve a dealer, so nobody else is checking for you. A serial lookup takes a few seconds, gives you a dated record that you checked, and catches guns that have already been reported.",
 
  benefits: [
- "1 free check when you sign up, no credit card needed",
+ "A single check costs $4.99",
  "more than 220,000 police firearm theft and loss reports from 33 states and Washington, DC",
  "Live Ohio law-enforcement records",
  "Flags serials that look altered or obliterated",

@@ -13,7 +13,7 @@ const staticArticles = [
   {
     title: 'Carfax and Free VIN Alternatives: Complete 2026 Guide',
     slug: 'carfax-vs-free-vin-alternatives',
-    excerpt: 'What a paid Carfax report tells you that a free VIN check doesn\'t, and which free checks to run first when you want to know if a car is stolen.',
+    excerpt: 'What a paid Carfax report tells you that a VIN check doesn\'t, and which free checks to run first when you want to know if a car is stolen.',
     category: 'Vehicle Safety',
     readTime: '10 min',
     keywords: ['carfax alternative', 'free vin check 2026', 'carfax safeorstolen comparison']
@@ -187,9 +187,9 @@ const staticArticles = [
     keywords: ['bought stolen phone', 'what to do']
   },
   {
-    title: 'Free VIN Lookup 2026: Check If Any Vehicle Is Stolen',
+    title: 'VIN Lookup 2026: Check If Any Vehicle Is Stolen',
     slug: 'free-vin-lookup-guide',
-    excerpt: 'Run a free VIN check for theft reports, year, make, model and open recalls in seconds, plus the other checks to run before buying.',
+    excerpt: 'Run a VIN check for theft reports, year, make, model and open recalls in seconds, plus the other checks to run before buying.',
     category: 'Vehicle Safety',
     readTime: '7 min',
     keywords: ['free VIN lookup', 'stolen car check']
@@ -465,7 +465,7 @@ export default function BlogIndexPage() {
               <CardContent className="p-12">
                 <h2 className="text-3xl font-bold mb-4">Start Verifying Items Today</h2>
                 <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
-                  Enter an IMEI, VIN or serial number and see in a few seconds whether it's been reported stolen. Your first check is free.
+                  Enter an IMEI, VIN or serial number and see in a few seconds whether it's been reported stolen. A single check costs $4.99.
                 </p>
                 <Link to="/verify">
                   <button className="px-8 py-4 bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold rounded-lg hover:opacity-90 transition-opacity text-lg">

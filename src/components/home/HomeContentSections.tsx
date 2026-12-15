@@ -16,11 +16,11 @@ export const HomeContentSections = () => {
  const faqs = [
  {
  question: "How do I check if a phone is stolen using IMEI?",
- answer: "Enter the phone's IMEI number into SafeOrStolen's free verification tool. To find your IMEI, dial *#06# on the phone or check Settings → About Phone. We check SafeOrStolen reports and use AI analysis to provide insights. You can also ask your carrier if the device is blacklisted. Results appear in 3 seconds showing whether the device is clean, blacklisted, or reported stolen."
+ answer: "Enter the phone's IMEI number into SafeOrStolen's verification tool. To find your IMEI, dial *#06# on the phone or check Settings → About Phone. We check SafeOrStolen reports and use AI analysis to provide insights. You can also ask your carrier if the device is blacklisted. Results appear in 3 seconds showing whether the device is clean, blacklisted, or reported stolen."
  },
  {
  question: "Is SafeOrStolen really free?",
- answer: "SafeOrStolen offers 1 free check, then $4.99 for 1 check or $10/month unlimited. Verify as many items as you need — phones, cars, firearms, electronics, bikes, and more."
+ answer: "SafeOrStolen offers $4.99 for 1 check or $10/month unlimited. Verify as many items as you need — phones, cars, firearms, electronics, bikes, and more."
  },
  {
  question: "What databases does SafeOrStolen check?",
@@ -35,7 +35,7 @@ export const HomeContentSections = () => {
  answer: "Yes! SafeOrStolen is designed for marketplace buyers. You can paste a Facebook Marketplace, eBay, Craigslist, or OfferUp listing URL directly into our tool and we'll extract the item details for verification. You can also enter any IMEI, VIN, or serial number manually. Always verify before meeting the seller — it takes 3 seconds and could save you hundreds or thousands of dollars."
  },
  {
- question: "How do I check a gun serial number for free?",
+ question: "How do I check a gun serial number?",
  answer: "Enter the firearm's serial number into SafeOrStolen's verification tool. Serial numbers are typically on the frame (pistols), receiver (rifles), or barrel (shotguns). We search stolen firearms databases and validate serial number integrity. Unlimited checks for $10/month. Possessing a stolen firearm is a federal crime with up to 10 years imprisonment — always verify before any private sale."
  },
  {

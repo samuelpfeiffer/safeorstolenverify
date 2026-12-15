@@ -14,7 +14,7 @@ export const ShareAfterVerification = ({ itemType, result, serialNumber }: Share
   
   const shareMessage = isSafe
     ? `✅ Just verified a ${itemType} is NOT stolen using SafeOrStolen! Instant IMEI, VIN & serial checks. Protect yourself before buying secondhand:`
-    : `🔍 Used SafeOrStolen to check a ${itemType} before buying. Smart move! Free stolen item verification for IMEI, VIN & serials:`;
+    : `🔍 Used SafeOrStolen to check a ${itemType} before buying. Smart move! stolen-item verification for IMEI, VIN & serials:`;
   
   const shareUrl = 'https://safeorstolen.com/?ref=verified';
 

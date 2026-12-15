@@ -248,7 +248,7 @@ const HowItWorksPage = () => {
 
  <h2 className="text-2xl md:text-3xl font-bold mt-10 mb-4">What it costs</h2>
  <p className="text-muted-foreground mb-4">
- Your first check is free when you sign up, and no credit card is needed. After that it's $4.99 for 1 check
+ $4.99 per check. After that it's $4.99 for 1 check
  or $10 a month for unlimited checks. Full details are on the{' '}
  <Link to="/pricing" className="text-primary underline">pricing page</Link>. Pawn shops and
  dealers checking many items at once can use <Link to="/bulk-check" className="text-primary underline">bulk check</Link>.
@@ -279,7 +279,7 @@ const HowItWorksPage = () => {
 
  <div className="mt-12 rounded-xl border border-border bg-muted/30 p-6 text-center">
  <h2 className="text-2xl font-bold mb-2">Run a check</h2>
- <p className="text-muted-foreground mb-4">1 free check when you sign up. No credit card.</p>
+ <p className="text-muted-foreground mb-4">A single check costs $4.99. No credit card.</p>
  <Button size="lg" asChild>
  <Link to="/verify">Check an item</Link>
  </Button>

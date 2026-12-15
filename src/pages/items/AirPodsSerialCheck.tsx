@@ -7,7 +7,7 @@ const AirPodsSerialCheck = () => {
   return (
     <ItemLandingPageTemplate
       title="AirPods Serial Number Check: Are Used AirPods Stolen?"
-      metaDescription="Check a used AirPods, AirPods Pro or AirPods Max serial number for theft reports before you buy. Where to find the serial, how to spot stolen AirPods, first check free."
+      metaDescription="Check a used AirPods, AirPods Pro or AirPods Max serial number for theft reports before you buy. Where to find the serial, how to spot stolen AirPods. A single check costs $4.99."
       h1="AirPods Serial Number Check"
       itemType="AirPods"
       dateModified="2026-11-24"
@@ -22,7 +22,7 @@ const AirPodsSerialCheck = () => {
       ]}
       quickAnswer={{
         question: "How do I check if AirPods are stolen?",
-        answer: "Find the serial number on the underside of the charging case lid, on the box next to the barcode, or on a paired iPhone under Settings > [AirPods name]. On AirPods Max, detach the left ear cushion. Enter it at SafeOrStolen to check it against SafeOrStolen's stolen-item reports. The first check is free. Then pair the AirPods with your own iPhone before you pay and make sure the serial shown in Settings matches the case."
+        answer: "Find the serial number on the underside of the charging case lid, on the box next to the barcode, or on a paired iPhone under Settings > [AirPods name]. On AirPods Max, detach the left ear cushion. Enter it at SafeOrStolen to check it against SafeOrStolen's stolen-item reports. A single check costs $4.99. Then pair the AirPods with your own iPhone before you pay and make sure the serial shown in Settings matches the case."
       }}
       sections={[
         {
@@ -65,13 +65,13 @@ const AirPodsSerialCheck = () => {
         }
       ]}
       content={{
-        intro: "Check an AirPods serial number before you buy used AirPods, AirPods Pro or AirPods Max. Results in a few seconds, 1 free check, no credit card.",
+        intro: "Check an AirPods serial number before you buy used AirPods, AirPods Pro or AirPods Max. Results in a few seconds, $4.99 per check.",
         whatIs: "An AirPods serial number check looks for that exact pair in theft reports. When AirPods are stolen, the owner can give the serial number to the police and report it on SafeOrStolen. SafeOrStolen searches its own stolen-item reports for the serial number. Apple does not offer a public stolen-AirPods lookup, so check the serial here and pair the AirPods with your own iPhone before you pay.",
         howItWorks: "Type the serial number into the search box. SafeOrStolen searches its stolen-item reports and returns one of three results: reported stolen, possible match, or no report found in the records searched. Each result lists the sources it searched and is saved to your account with the date.",
         whyCheck: "AirPods are small, valuable and easy to resell, which makes them a common target for theft. If you buy stolen AirPods, they can be returned to the owner and you lose what you paid. A serial check plus a pairing test at the meetup takes a few minutes.",
         benefits: [
           "Works for AirPods, AirPods Pro and AirPods Max",
-          "1 free check when you sign up, no credit card needed",
+          "A single check costs $4.99",
           "Searches SafeOrStolen's stolen-item reports",
           "Every result lists the sources searched",
           "Dated record of each check saved to your account",
@@ -91,7 +91,7 @@ const AirPodsSerialCheck = () => {
           },
           {
             question: "Is the AirPods serial number check free?",
-            answer: "Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks."
+            answer: "$4.99 for 1 check or $10 a month for unlimited checks."
           },
           {
             question: "Can Apple tell me if AirPods are stolen?",

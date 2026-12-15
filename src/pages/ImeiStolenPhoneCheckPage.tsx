@@ -31,7 +31,7 @@ const ImeiStolenPhoneCheckPage = () => {
  "Check iCloud Activation Lock (iPhone) and Google FRP (Android)",
  "Detect phones with outstanding finance/lease agreements",
  "Instant 3-second verification from multiple databases",
- "Free IMEI check - 1 free verification included",
+ "IMEI check - $4.99 per check",
  "Works for phones from any country or carrier"
  ],
  process: [
@@ -69,7 +69,7 @@ const ImeiStolenPhoneCheckPage = () => {
  },
  {
  question: "How much does the IMEI check cost?",
- answer: "SafeOrStolen offers 1 free IMEI check, then $4.99 for 1 check or $10/month unlimited. This covers SafeOrStolen reports and AI analysis. Many other IMEI checkers may charge more per check or provide different data sources."
+ answer: "SafeOrStolen offers 1 IMEI check, then $4.99 for 1 check or $10/month unlimited. This covers SafeOrStolen reports and AI analysis. Many other IMEI checkers may charge more per check or provide different data sources."
  },
  {
  question: "What's the difference between IMEI and serial number?",

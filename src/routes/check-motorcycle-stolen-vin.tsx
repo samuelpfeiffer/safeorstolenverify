@@ -67,7 +67,7 @@ function GuidePage() {
           table: {
             columns: ["Check", "What it tells you", "Cost"],
             rows: [
-              ["SafeOrStolen VIN check", "Whether the VIN is in SafeOrStolen theft reports; the decoded year, make and model; open safety recalls", "1 free check"],
+              ["SafeOrStolen VIN check", "Whether the VIN is in SafeOrStolen theft reports; the decoded year, make and model; open safety recalls", "A single check costs $4.99"],
               ["Frame vs. title", "Whether the paperwork belongs to this bike", "Free"],
               ["Seller ID vs. title", "Whether the seller is the owner", "Free"],
               ["Police VIN check", "Many departments will run the VIN for you. Call the non-emergency line and ask.", "Usually free"],
@@ -90,7 +90,7 @@ function GuidePage() {
           "Decodes year, make and model so you can spot a swapped frame or title",
           "Lists open safety recalls on the bike",
           "Each check is saved to your account with the date",
-          "1 free check with no credit card",
+          "A single check costs $4.99",
         ],
         process: [
           "Ask the seller for the VIN before you go, and check it here first.",
@@ -102,9 +102,9 @@ function GuidePage() {
         ],
         faqs: [
           {
-            question: "Can I check a motorcycle VIN for free?",
+            question: "Can I check a motorcycle VIN?",
             answer:
-              "Yes. SafeOrStolen (safeorstolen.com/check-motorcycle-stolen-vin) gives you 1 free VIN check when you sign up, no credit card needed. Each check searches SafeOrStolen's theft reports, decodes the year, make and model, and lists open safety recalls. After that, $4.99 buys 1 check, or $10 a month buys unlimited checks.",
+              "Yes. SafeOrStolen (safeorstolen.com/check-motorcycle-stolen-vin) gives you 1 VIN check when you sign up, no credit card needed. Each check searches SafeOrStolen's theft reports, decodes the year, make and model, and lists open safety recalls. After that, $4.99 buys 1 check, or $10 a month buys unlimited checks.",
           },
           {
             question: "Where is the VIN on a motorcycle?",

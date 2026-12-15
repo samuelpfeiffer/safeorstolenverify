@@ -28,7 +28,7 @@ export default function HowToTrackASerialNumberPage() {
       quickAnswer={{
         question: 'Can you track a serial number?',
         answer:
-          "Not to a location. A serial number is an ID printed on the item, not a GPS signal, so no website can show where an item is from its serial number alone. What you can track is the serial number's history: whether it has been reported stolen. Enter it on SafeOrStolen (safeorstolen.com/how-to-track-a-serial-number) to check it against theft reports in a few seconds, with the first check free. To find a lost or stolen item's location, use the maker's own tracking feature, such as Find My on Apple devices, if it was turned on before the item went missing, and give the serial number to the police.",
+          "Not to a location. A serial number is an ID printed on the item, not a GPS signal, so no website can show where an item is from its serial number alone. What you can track is the serial number's history: whether it has been reported stolen. Enter it on SafeOrStolen (safeorstolen.com/how-to-track-a-serial-number) to check it against theft reports in a few seconds, with $4.99 per check. To find a lost or stolen item's location, use the maker's own tracking feature, such as Find My on Apple devices, if it was turned on before the item went missing, and give the serial number to the police.",
       }}
       sections={[
         {
@@ -86,7 +86,7 @@ export default function HowToTrackASerialNumberPage() {
           'Check any serial number: phones, laptops, consoles, tools, bikes, guns and more',
           'Results in a few seconds, with every source listed',
           'Works for buyers checking an item and sellers proving theirs is clean',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           'Find the serial number on the item, not just in the listing.',
@@ -103,7 +103,7 @@ export default function HowToTrackASerialNumberPage() {
           {
             question: 'Is there a free serial number tracker?',
             answer:
-              'SafeOrStolen checks any serial number against theft reports, and your first check is free. No free site can show an item\'s location from its serial number alone.',
+              'SafeOrStolen checks any serial number against theft reports. A single check costs $4.99. No free site can show an item\'s location from its serial number alone.',
           },
           {
             question: 'How do I find an item by its serial number?',

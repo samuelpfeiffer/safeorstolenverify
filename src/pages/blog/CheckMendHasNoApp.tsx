@@ -53,7 +53,7 @@ const CheckMendHasNoApp = () => {
           },
           {
             question: "How much does SafeOrStolen cost?",
-            answer: "You get 1 free check when you sign up, no credit card needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime. An optional $4.99 verification certificate gives you a dated record showing you checked before the sale."
+            answer: "$4.99 gets you 1 more check, or $10 a month for unlimited checks, cancel anytime. An optional $4.99 verification certificate gives you a dated record showing you checked before the sale."
           }
         ]}
       />
@@ -123,7 +123,7 @@ const CheckMendHasNoApp = () => {
                     </tr>
                     <tr>
                       <td className="p-4 font-semibold">What does it cost?</td>
-                      <td className="p-4 text-sm">1 free check, then $4.99 for 1 check or $10 a month unlimited.</td>
+                      <td className="p-4 text-sm">$4.99 for 1 check or $10 a month unlimited.</td>
                     </tr>
                     <tr>
                       <td className="p-4 font-semibold">What do results look like?</td>
@@ -155,7 +155,7 @@ const CheckMendHasNoApp = () => {
             <ol className="list-decimal pl-6 space-y-4">
               <li>Open <strong>safeorstolen.com/app</strong> in Safari on iPhone or Chrome on Android.</li>
               <li>On iPhone, tap the Share button, then "Add to Home Screen". On Android, tap the menu, then "Install app" or "Add to Home screen".</li>
-              <li>Create a free account. Your first check is free and no card is needed.</li>
+              <li>Create a free account. Each check costs $4.99.</li>
               <li>Type the IMEI, VIN or serial number and read the result in a few seconds. Each check is saved to your account with the date.</li>
             </ol>
 
@@ -165,7 +165,7 @@ const CheckMendHasNoApp = () => {
                 <li>CheckMEND is used through its website.</li>
                 <li>SafeOrStolen is a free installable web app, not an app-store download.</li>
                 <li>SafeOrStolen covers phones, vehicles, plates, guns, bikes and serial-numbered gear.</li>
-                <li>1 free check, then $4.99 for 1 check or $10 a month unlimited.</li>
+                <li>$4.99 for 1 check or $10 a month unlimited.</li>
               </ul>
             </div>
 

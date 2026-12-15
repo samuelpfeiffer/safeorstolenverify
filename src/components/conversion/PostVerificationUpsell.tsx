@@ -102,7 +102,7 @@ export const PostVerificationUpsell: React.FC<PostVerificationUpsellProps> = ({
                 <AlertTriangle className="w-6 h-6 text-destructive" />
               </div>
               <div>
-                <h3 className="font-bold text-lg">Free checks used!</h3>
+                <h3 className="font-bold text-lg">Payment is required to run this check!</h3>
                 <p className="text-muted-foreground">Continue for $4.99 for 1 check or go unlimited for $10/month.</p>
               </div>
             </div>
@@ -212,7 +212,7 @@ export const PostVerificationUpsell: React.FC<PostVerificationUpsellProps> = ({
             {remainingSearches === 1 && (
               <div className="bg-destructive/10 text-destructive rounded-lg p-2 text-sm flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4" />
-                Only 1 free check left!
+                Need to verify another item?
               </div>
             )}
           </div>

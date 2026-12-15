@@ -28,7 +28,7 @@ const GamingConsoleCheck = () => (
     quickAnswer={{
       question: 'How do I check if a gaming console is stolen?',
       answer:
-        "Read the serial number on screen in the console's system settings and make sure it matches the sticker on the console. Enter it on SafeOrStolen (safeorstolen.com/check-gaming-console-stolen), which searches theft reports in a few seconds; the first check is free. Then watch the seller sign out of their account and reset the console before you pay. A seller who can't do that may not own it.",
+        "Read the serial number on screen in the console's system settings and make sure it matches the sticker on the console. Enter it on SafeOrStolen (safeorstolen.com/check-gaming-console-stolen), which searches theft reports in a few seconds. A single check costs $4.99. Then watch the seller sign out of their account and reset the console before you pay. A seller who can't do that may not own it.",
     }}
     sections={[
       {
@@ -79,7 +79,7 @@ const GamingConsoleCheck = () => (
         'Searches SafeOrStolen theft reports',
         'Results in a few seconds with every source listed',
         'A dated record of the check is saved to your account',
-        '1 free check with no credit card',
+        'A single check costs $4.99',
       ],
       process: [
         'Ask the seller for a photo of the serial sticker or the settings screen showing it.',
@@ -95,9 +95,9 @@ const GamingConsoleCheck = () => (
             'On the Switch, Switch OLED and Switch Lite, go to System Settings > System > Serial Information. It is also on a sticker on the bottom edge of the console next to the USB-C port, and on the box. The dock has its own separate serial, so use the one from the console.',
         },
         {
-          question: 'Can I check a console serial number for free?',
+          question: 'Can I check a console serial number?',
           answer:
-            'Yes. SafeOrStolen (safeorstolen.com/check-gaming-console-stolen) checks a console serial against its theft reports free for your first check, with no credit card. After that, $4.99 gets you 1 more check or unlimited checks are $10 a month.',
+            'Yes. SafeOrStolen (safeorstolen.com/check-gaming-console-stolen) checks a console serial against its theft reports for $4.99. For multiple checks, unlimited checks are $10 a month.',
         },
         {
           question: 'Can Nintendo, Sony or Microsoft tell me if a console is stolen?',

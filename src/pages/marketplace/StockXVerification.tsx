@@ -82,7 +82,7 @@ export default function StockXVerification() {
           'Checks SafeOrStolen theft reports',
           'Every source listed with the result',
           'Dated record of the check saved to your account',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           'Ask the seller for a photo of the serial label on the box and on the item.',

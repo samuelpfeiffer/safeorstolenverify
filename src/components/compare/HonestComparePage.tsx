@@ -16,15 +16,15 @@ export type HonestCompare = {
   faqs: CompareFaq[];
 };
 
-const SOS_PRICE = '1 free check when you sign up, then $4.99 for 1 check or $10/month unlimited.';
+const SOS_PRICE = '$4.99 for 1 check or $10/month unlimited.';
 
 export const COMPARES: Record<string, HonestCompare> = {
   'safeorstolen-vs-nicb-vincheck': {
     slug: 'safeorstolen-vs-nicb-vincheck',
     title: 'SafeOrStolen vs NICB VINCheck | SafeOrStolen',
-    description: 'NICB VINCheck is free for vehicles. SafeOrStolen also checks phones, guns, bikes and serials, with 1 free check then $4.99.',
+    description: 'NICB VINCheck is free for vehicles. SafeOrStolen also checks phones, guns, bikes and serials, with $4.99.',
     h1: 'SafeOrStolen vs NICB VINCheck',
-    intro: 'NICB VINCheck is a free vehicle lookup from the National Insurance Crime Bureau. It covers vehicles only. SafeOrStolen checks vehicles and also phones, guns, bikes, plates and other serial numbers, and charges after 1 free check.',
+    intro: 'NICB VINCheck is a free vehicle lookup from the National Insurance Crime Bureau. It covers vehicles only. SafeOrStolen checks vehicles and also phones, guns, bikes, plates and other serial numbers, and charges after $4.99 per check.',
     themName: 'NICB VINCheck',
     themUrl: '',
     rows: [

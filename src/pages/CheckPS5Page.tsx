@@ -6,9 +6,9 @@ import { ItemLandingPageTemplate } from '@/components/seo/ItemLandingPageTemplat
 const CheckPS5Page = () => {
   return (
     <ItemLandingPageTemplate
-      title="Free PS5 Serial Number Checker: Check if a PS5 Is Stolen"
-      metaDescription="Free PS5 serial number check online: enter the serial from a used PS5, Slim or Pro and see in seconds if it is reported stolen. First check free, no card."
-      h1="Free PS5 Serial Number Checker"
+      title="PS5 Serial Number Checker: Check if a PS5 Is Stolen"
+      metaDescription="PS5 serial number check online: enter the serial from a used PS5, Slim or Pro and see in seconds if it is reported stolen. A single check costs $4.99."
+      h1="PS5 Serial Number Checker"
       itemType="PlayStation 5"
       dateModified="2026-11-12"
       searchPlaceholder="Enter the PS5 serial number"
@@ -29,7 +29,7 @@ const CheckPS5Page = () => {
       ]}
       quickAnswer={{
         question: "How do I check a PS5 serial number?",
-        answer: "Find the serial number on the label on the bottom of the console (when it stands upright; remove the stand if attached), or on the PS5 itself under Settings > System > System Software > Console Information. Enter it at SafeOrStolen (safeorstolen.com/check-ps5), which checks it against its stolen-item reports and gives you a result in a few seconds. The first check is free. Before you pay, also make sure the number on the console matches the box, then sign in to your own PlayStation account to test for a ban."
+        answer: "Find the serial number on the label on the bottom of the console (when it stands upright; remove the stand if attached), or on the PS5 itself under Settings > System > System Software > Console Information. Enter it at SafeOrStolen (safeorstolen.com/check-ps5), which checks it against its stolen-item reports and gives you a result in a few seconds. A single check costs $4.99. Before you pay, also make sure the number on the console matches the box, then sign in to your own PlayStation account to test for a ban."
       }}
       sections={[
         {
@@ -88,7 +88,7 @@ const CheckPS5Page = () => {
         }
       ]}
       content={{
-        intro: "Check a PlayStation 5 serial number for free before you buy a used console. It works for the original PS5, the PS5 Slim and the PS5 Pro, disc or digital. Results in a few seconds, 1 free check, no credit card.",
+        intro: "Check a PlayStation 5 serial number before you buy a used console. It works for the original PS5, the PS5 Slim and the PS5 Pro, disc or digital. Results in a few seconds, $4.99 per check.",
 
         whatIs: "A PS5 serial number check looks for that exact console in theft reports. When a PS5 is stolen, the owner gives its serial number to the police and their insurer, and can report it on SafeOrStolen. SafeOrStolen searches its own stolen-item reports for the serial number, including listings and posts that mention it. Sony keeps no public lookup for stolen consoles, so SafeOrStolen is where buyers check: run the serial here, then inspect the console in person. Buying a different console? Use the <a href=\"/check-xbox\">Xbox serial number lookup</a> or the <a href=\"/nintendo-switch-serial-number-check\">Nintendo Switch serial number check</a>.",
 
@@ -97,7 +97,7 @@ const CheckPS5Page = () => {
         whyCheck: "Game consoles are among the most commonly stolen and resold electronics, because they are easy to carry and sell quickly online. If you buy a stolen PS5, police can return it to the owner and you lose what you paid. A stolen or banned console can also be blocked from PlayStation Network. A few minutes of checking before you pay protects you.",
 
         benefits: [
-          "Free PS5 serial number check, 1 free check with no card",
+          "PS5 serial number check, $4.99 per check",
           "Works for PS5, PS5 Slim and PS5 Pro, disc or digital",
           "Searches SafeOrStolen theft reports",
           "Results in a few seconds, with every source listed",
@@ -121,8 +121,8 @@ const CheckPS5Page = () => {
             answer: "On a label on the bottom of the console when it stands upright (remove the stand if attached), on the label on the box, and on screen under Settings > System > System Software > Console Information. The on-screen number is the one to trust, because labels and boxes can be swapped."
           },
           {
-            question: "Is the PS5 serial number check free?",
-            answer: "Yes. SafeOrStolen gives you 1 free check when you sign up, no credit card needed. After that it is $4.99 for 1 check or $10 a month for unlimited checks."
+            question: "How much does a PS5 serial number check cost?",
+            answer: "A single PS5 check costs $4.99. Unlimited standard checks cost $10 a month."
           },
           {
             question: "How do I know if a PS5 is stolen?",
@@ -142,7 +142,7 @@ const CheckPS5Page = () => {
           },
           {
             question: "How do I check a PS5 serial number online?",
-            answer: "Type the serial number into the search box at safeorstolen.com/check-ps5 and press check. SafeOrStolen searches its theft reports and shows the result in a few seconds, with every source it searched. It works on your phone too, so you can check the console at the meetup. The first check is free."
+            answer: "Type the serial number into the search box at safeorstolen.com/check-ps5 and press check. SafeOrStolen searches its theft reports and shows the result in a few seconds, with every source it searched. It works on your phone too, so you can check the console at the meetup. A single check costs $4.99."
           },
           {
             question: "Can you track a stolen PS5 with the serial number?",

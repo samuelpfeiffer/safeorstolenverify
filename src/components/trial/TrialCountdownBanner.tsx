@@ -52,7 +52,7 @@ export const TrialCountdownBanner = () => {
     
     if (checksRemaining === 0) {
       return {
-        title: '🚫 All Free Checks Used!',
+        title: '🚫 All Payment is required to run this check!',
         subtitle: `You have ${daysRemaining} days left in your trial but no checks remaining. Upgrade for unlimited verifications!`,
         icon: <AlertTriangle className="h-6 w-6 text-orange-500" />
       };

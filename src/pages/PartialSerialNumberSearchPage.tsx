@@ -87,7 +87,7 @@ const PartialSerialNumberSearchPage = () => (
         'Every source searched is listed, so you know what a no-match covers',
         'Works for any item type: electronics, tools, bikes, cameras, guns',
         'Each check is saved to your account with the date',
-        '1 free check when you sign up, no credit card needed',
+        'A single check costs $4.99',
       ],
       process: [
         'Write down every character you can read, in order, and mark where the gaps are.',

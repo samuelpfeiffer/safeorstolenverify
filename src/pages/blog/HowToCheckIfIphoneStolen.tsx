@@ -83,11 +83,11 @@ export default function HowToCheckIfIphoneStolen() {
         whyCheck:
           "A stolen iPhone is often Activation Locked, so it may never work for you, and police can return it to the owner without paying you back. Thieves also sell iPhones that look fine at the meetup and get blocked later. Checking first, and buying only an erased iPhone you have set up yourself, avoids both.",
         benefits: [
-          'Free IMEI check against SafeOrStolen theft reports',
+          'IMEI check against SafeOrStolen theft reports',
           'Shows the model so you can spot a mismatched IMEI',
           'Works for every iPhone model with an IMEI',
           'Explains the Activation Lock, Carrier Lock and Remote Management checks Apple does not offer as a public lookup',
-          '1 free check with no credit card',
+          'A single check costs $4.99',
         ],
         process: [
           'Ask the seller for the IMEI before you agree to meet, and check it here.',

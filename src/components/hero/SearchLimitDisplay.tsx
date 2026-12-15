@@ -29,7 +29,7 @@ const SearchLimitDisplayComponent = ({
     return (
       <div className="text-center mt-3 space-y-1 animate-in fade-in duration-300">
         <p className="text-sm text-muted-foreground">
-          ✅ <span className="font-semibold text-sos-lime">1 Free Check</span> — with a free account
+          ✅ <span className="font-semibold text-sos-lime">A single check costs $4.99</span> — with a free account
         </p>
         <Link 
           to="/pricing" 
@@ -48,12 +48,12 @@ const SearchLimitDisplayComponent = ({
           to="/pricing" 
           className="inline-flex items-center gap-1 text-sm text-primary font-semibold hover:underline transition-all hover:gap-2"
         >
-          🔓 Free checks used — $4.99 for 1 check or $10/month unlimited →
+          🔓 Payment is required to run this check — $4.99 for 1 check or $10/month unlimited →
         </Link>
       ) : (
         <>
           <p className="text-sm text-muted-foreground">
-            🔍 <span className="font-semibold text-sos-lime">{remainingSearches} free check{remainingSearches !== 1 ? 's' : ''} remaining</span>
+            🔍 <span className="font-semibold text-sos-lime">{remainingSearches} Check an item{remainingSearches !== 1 ? 's' : ''} remaining</span>
           </p>
           <Link 
             to="/pricing" 

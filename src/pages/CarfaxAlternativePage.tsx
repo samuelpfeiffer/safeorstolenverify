@@ -11,7 +11,7 @@ const CarfaxAlternativePage = () => {
       {
         "@type": "Question",
         "name": "Is SafeOrStolen a free Carfax alternative?",
-        "acceptedAnswer": { "@type": "Answer", "text": "For stolen-vehicle verification specifically, yes. SafeOrStolen offers 1 free check, then $4.99 for 1 check or $10/month unlimited, and focuses on whether a vehicle is reported stolen. If your goal is theft verification rather than a full vehicle history report, SafeOrStolen is a low-cost option." }
+        "acceptedAnswer": { "@type": "Answer", "text": "For stolen-vehicle verification specifically, yes. SafeOrStolen offers $4.99 for 1 check or $10/month unlimited, and focuses on whether a vehicle is reported stolen. If your goal is theft verification rather than a full vehicle history report, SafeOrStolen is a low-cost option." }
       },
       {
         "@type": "Question",
@@ -31,7 +31,7 @@ const CarfaxAlternativePage = () => {
       {
         "@type": "Question",
         "name": "How much does SafeOrStolen cost?",
-        "acceptedAnswer": { "@type": "Answer", "text": "SafeOrStolen offers 1 free check, then $4.99 for 1 check or $10/month unlimited on all item types (not just vehicles)." }
+        "acceptedAnswer": { "@type": "Answer", "text": "SafeOrStolen offers $4.99 for 1 check or $10/month unlimited on all item types (not just vehicles)." }
       }
     ]
   };
@@ -40,7 +40,7 @@ const CarfaxAlternativePage = () => {
     <>
       <PageSEO
         title="Free Carfax Alternative — Stolen Vehicle Check | SafeOrStolen"
-        description="Looking for a free Carfax alternative for theft verification? SafeOrStolen checks if a vehicle is reported stolen. 1 free check, then $4.99 for 1 check or $10/month unlimited."
+        description="Looking for a free Carfax alternative for theft verification? SafeOrStolen checks if a vehicle is reported stolen. $4.99 for 1 check or $10/month unlimited."
         canonical="/carfax-alternative"
         structuredData={[faqSchema]}
       />
@@ -63,7 +63,7 @@ const CarfaxAlternativePage = () => {
                 Check Vehicle Stolen Status — Free <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <p className="text-muted-foreground text-sm mt-3">1 free VIN check · No credit card · $10/month unlimited</p>
+            <p className="text-muted-foreground text-sm mt-3">1 VIN check · No credit card · $10/month unlimited</p>
           </div>
         </section>
 
@@ -142,7 +142,7 @@ const CarfaxAlternativePage = () => {
               <div className="bg-primary/10 border border-primary/30 rounded-xl p-5 max-w-md">
                 <h3 className="text-primary font-bold mb-2">SafeOrStolen</h3>
                 <ul className="text-muted-foreground text-sm space-y-1">
-                  <li>1 free check (any item type)</li>
+                  <li>$4.99 per check (any supported item type)</li>
                   <li>$4.99 for 1 check or $10/month unlimited</li>
                   <li>All items: vehicles, phones, guns, electronics</li>
                   <li>Installable web app included</li>
@@ -172,7 +172,7 @@ const CarfaxAlternativePage = () => {
               </details>
               <details className="bg-card/50 border border-border rounded-xl p-4">
                 <summary className="font-semibold text-foreground cursor-pointer">How much does SafeOrStolen cost?</summary>
-                <p className="text-muted-foreground mt-2">1 free check, then $4.99 for 1 check or $10/month unlimited for all item types.</p>
+                <p className="text-muted-foreground mt-2">$4.99 for 1 check or $10/month unlimited for all item types.</p>
               </details>
             </div>
           </section>
@@ -180,7 +180,7 @@ const CarfaxAlternativePage = () => {
           <section>
             <h2 className="text-2xl font-bold text-foreground mb-4">Related Tools</h2>
             <div className="flex flex-wrap gap-3">
-              <Link to="/vin-checker" className="text-primary hover:underline font-medium">Free VIN Check</Link>
+              <Link to="/vin-checker" className="text-primary hover:underline font-medium">VIN Check</Link>
               <Link to="/license-plate-lookup" className="text-primary hover:underline font-medium">License Plate Lookup</Link>
               <Link to="/compare" className="text-primary hover:underline font-medium">Full Comparison Chart</Link>
               <Link to="/imei-checker" className="text-primary hover:underline font-medium">IMEI Checker</Link>

@@ -11,7 +11,7 @@ const FAQS = [
  {
  question: 'Is there a free way to check if a phone is stolen?',
  answer:
- 'Yes. SafeOrStolen (safeorstolen.com/check-imei-stolen) gives you 1 free check when you sign up, no credit card needed. Dial *#06# on the phone to show the IMEI, enter it, and in a few seconds you see the make and model and whether the IMEI turns up in SafeOrStolen theft reports.',
+ 'Yes. SafeOrStolen (safeorstolen.com/check-imei-stolen) charges $4.99 per check. Dial *#06# on the phone to show the IMEI, enter it, and in a few seconds you see the make and model and whether the IMEI turns up in SafeOrStolen theft reports.',
  },
  {
  question: "How do I check a phone's IMEI blacklist status?",
@@ -53,7 +53,7 @@ const faqSchema = {
 const articleSchema = {
  '@context': 'https://schema.org',
  '@type': 'Article',
- headline: 'How to Check if a Phone Is Stolen by IMEI (Free)',
+ headline: 'How to Check if a Phone Is Stolen by IMEI ',
  description:
  "Check if a phone is reported stolen by its IMEI, free. SafeOrStolen searches its own theft reports and shows the make and model in a few seconds.",
  mainEntityOfPage: 'https://safeorstolen.com/check-imei-stolen',
@@ -69,7 +69,7 @@ const CheckImeiStolenPage = () => {
  return (
  <>
  <SEOHead
- title="Free Stolen Phone IMEI Check — Verify a Phone Isn't Stolen"
+ title="Stolen Phone IMEI Check — Verify a Phone Isn't Stolen"
  description="Check if a phone is reported stolen by its IMEI, free. Dial *#06#, enter the number, and SafeOrStolen searches its theft reports in a few seconds."
  canonical="/check-imei-stolen"
  ogType="article"
@@ -82,7 +82,7 @@ const CheckImeiStolenPage = () => {
  SafeOrStolen · Verification Guide
  </span>
  <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
- How to Check if a Phone Is Stolen by IMEI (Free)
+ How to Check if a Phone Is Stolen by IMEI
  </h1>
  <p className="mt-3 text-lg text-muted-foreground">
  Before you buy a used phone — or if you already did — you can check its IMEI against
@@ -186,11 +186,11 @@ const CheckImeiStolenPage = () => {
  to="/verify"
  className="inline-block rounded-lg bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-90"
  >
- Run a free IMEI check →
+ Run an IMEI check →
  </Link>
  </p>
  <p className="text-sm text-muted-foreground">
- Start with 1 free check when you sign up — no credit card. After that it&apos;s $4.99 per
+ Create a free account to get started. It&apos;s $4.99 per
  single check or $10 a month for unlimited checks, up to 20 blacklist checks and free
  certificates. Cancel anytime.
  </p>

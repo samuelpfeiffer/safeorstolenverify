@@ -44,7 +44,7 @@ const IMEICheckerAppDownload = () => {
   const faqs = [
     {
       question: "Is there an app to check if a phone is stolen?",
-      answer: "Yes. SafeOrStolen is a free web app you install from your phone's browser at safeorstolen.com/app, not from the App Store or Google Play. Enter or scan a phone's IMEI and it shows the make and model, then searches SafeOrStolen theft reports and public web listings for that IMEI. You get 1 free check when you sign up."
+      answer: "Yes. SafeOrStolen is a free web app you install from your phone's browser at safeorstolen.com/app, not from the App Store or Google Play. Enter or scan a phone's IMEI and it shows the make and model, then searches SafeOrStolen theft reports and public web listings for that IMEI. A single check costs $4.99."
     },
     {
       question: "How do I install the SafeOrStolen IMEI checker app?",
@@ -60,7 +60,7 @@ const IMEICheckerAppDownload = () => {
     },
     {
       question: "Is the SafeOrStolen IMEI checker free?",
-      answer: "The app is free to install, and your first check is free when you sign up, and no credit card is needed. After that $4.99 gets you 1 more check, or $10 a month for unlimited checks. A carrier blacklist check is a paid add-on; monthly members get up to 20 blacklist checks a month."
+      answer: "The app is free to install. A check costs $4.99, or $10 a month for unlimited checks. A carrier blacklist check is a paid add-on; monthly members get up to 20 blacklist checks a month."
     }
   ];
 
@@ -78,7 +78,7 @@ const IMEICheckerAppDownload = () => {
     <>
       <PageSEO
         title="IMEI Checker App: Free Install, No App Store Needed | SafeOrStolen"
-        description="Install SafeOrStolen's free IMEI checker web app from your phone's browser. Scan or type an IMEI and see the model and any theft reports in a few seconds."
+        description="Install SafeOrStolen's IMEI checker web app from your phone's browser. Scan or type an IMEI and see the model and any theft reports in a few seconds."
         keywords="IMEI checker app download, stolen phone app, free IMEI check app, IMEI scanner app, phone verification app"
         canonical="/blog/imei-checker-app-download"
         structuredData={[articleSchema, softwareSchema, faqSchema]}

@@ -70,7 +70,7 @@ const FAQS = [
     question:
       "Can I check if a Nintendo Switch is stolen with the serial number?",
     answer:
-      "Yes. Enter the serial number on SafeOrStolen to see if the console has been reported stolen. It takes a few seconds and your first check is free. It works for the Switch, Switch Lite, Switch OLED Model and Switch 2.",
+      "Yes. Enter the serial number on SafeOrStolen to see if the console has been reported stolen. It takes a few seconds $4.99 per check. It works for the Switch, Switch Lite, Switch OLED Model and Switch 2.",
   },
 ];
 
@@ -205,7 +205,7 @@ export default function WhereIsSwitchSerialNumberPage() {
               >
                 SafeOrStolen's Nintendo Switch serial number check
               </Link>
-              . The first check is free.
+              . A single check costs $4.99.
             </>,
             "At the meetup, open Serial Information and make sure the number on screen matches the sticker and the photo.",
             "Make sure the first letters match the model you're paying for.",
@@ -231,11 +231,11 @@ export default function WhereIsSwitchSerialNumberPage() {
       faqs={FAQS}
       checkPath="/nintendo-switch-serial-number-check"
       checkLabel="Check a Switch serial number"
-      checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for the Switch, Switch Lite, Switch OLED Model and Switch 2, and your first check is free."
+      checkBlurb="SafeOrStolen checks the serial number against its stolen-item reports in a few seconds. It works for the Switch, Switch Lite, Switch OLED Model and Switch 2. A single check costs $4.99."
       related={[
         {
           to: "/nintendo-switch-serial-number-check",
-          label: "Free Nintendo Switch serial number check",
+          label: "Nintendo Switch serial number check",
         },
         {
           to: "/where-is-the-serial-number-on-ps5",

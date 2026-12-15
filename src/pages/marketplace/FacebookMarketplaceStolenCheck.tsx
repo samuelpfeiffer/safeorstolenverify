@@ -87,7 +87,7 @@ const FacebookMarketplaceStolenCheck = () => {
             
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
               Before you meet the seller, ask for the IMEI, VIN or serial number and check it. SafeOrStolen searches its
-              own theft reports and public web listings for that number in a few seconds. Your first check is free.
+              own theft reports and public web listings for that number in a few seconds. A single check costs $4.99.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -192,7 +192,7 @@ const FacebookMarketplaceStolenCheck = () => {
                 </div>
                 <h3 className="font-semibold mb-2">Enter the Number</h3>
                 <p className="text-sm text-muted-foreground">
-                  Use SafeOrStolen's free verification tool to check the identifier
+                  Use SafeOrStolen's verification tool to check the identifier
                 </p>
               </div>
 
@@ -302,7 +302,7 @@ const FacebookMarketplaceStolenCheck = () => {
               Don't Risk Buying Stolen Goods
             </h2>
             <p className="text-lg opacity-90 mb-8">
-              Check the number before your next Facebook Marketplace purchase. Your first check is free.
+              Check the number before your next Facebook Marketplace purchase. A single check costs $4.99.
             </p>
             <Button asChild size="lg" variant="secondary">
               <Link to="/verify">Verify an Item Now - It's Free</Link>

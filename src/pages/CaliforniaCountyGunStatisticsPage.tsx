@@ -69,7 +69,7 @@ export default function CaliforniaCountyGunStatisticsPage({ county: c }: { count
     },
     {
       q: `How do I check if a gun is stolen in ${label}?`,
-      a: `Type the gun's serial number into the free check on this page. SafeOrStolen searches police reports of stolen and lost guns, including California's, plus its own theft reports, and shows you every source it searched. Your first check is free, and it takes a few seconds.`,
+      a: `Type the gun's serial number into the free check on this page. SafeOrStolen searches police reports of stolen and lost guns, including California's, plus its own theft reports, and shows you every source it searched. A single check costs $4.99, and it takes a few seconds.`,
     },
     {
       q: `Where do the ${label} numbers come from?`,
@@ -140,7 +140,7 @@ export default function CaliforniaCountyGunStatisticsPage({ county: c }: { count
               all of California's reports. Buying a gun here? Check its serial number first.
             </p>
             <InlineSerialCheck type="firearm" placeholder="Enter a gun's serial number" />
-            <p className="text-sm text-muted-foreground mt-3">1 free check when you sign up · No credit card · Updated {UPDATED}</p>
+            <p className="text-sm text-muted-foreground mt-3">$4.99 per check · Updated {UPDATED}</p>
           </div>
         </section>
 
@@ -289,7 +289,7 @@ export default function CaliforniaCountyGunStatisticsPage({ county: c }: { count
             <section className="rounded-2xl border border-border bg-card/50 p-6">
               <h2 className="text-xl font-bold mb-3">Buying a used gun in {label}?</h2>
               <p className="text-muted-foreground mb-4">
-                Run the serial number before you meet the seller. It takes a few seconds and the first check is free.
+                Run the serial number before you meet the seller. It takes a few seconds $4.99 per check.
               </p>
               <div className="flex flex-wrap gap-3 text-sm">
                 <Link to="/california-stolen-gun-statistics" className="text-primary hover:underline">California stolen gun statistics</Link>

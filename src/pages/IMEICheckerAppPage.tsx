@@ -59,7 +59,7 @@ const IMEICheckerAppPage = () => {
  {
  "@type": "Question",
  "name": "Is the IMEI checker app free?",
- "acceptedAnswer": { "@type": "Answer", "text": "Installing the SafeOrStolen web app is free, and your first check is free when you sign up, and no credit card is needed. After that it's $4.99 for 1 check or $10 a month for unlimited checks, cancel anytime. The carrier blacklist check is a paid add-on; monthly members get up to 20 a month." }
+ "acceptedAnswer": { "@type": "Answer", "text": "Installing the SafeOrStolen web app is free. A check costs $4.99, or $10 a month for unlimited checks, cancel anytime. The carrier blacklist check is a paid add-on; monthly members get up to 20 a month." }
  }
  ]
  };
@@ -77,7 +77,7 @@ const IMEICheckerAppPage = () => {
  <>
  <PageSEO
  title="IMEI Checker App - Scan and Check a Phone | SafeOrStolen"
- description="Free installable IMEI checker web app: scan the IMEI barcode, see make and model and any theft report in a few seconds. 1 free check, no app store needed."
+ description="Free installable IMEI checker web app: scan the IMEI barcode, see make and model and any theft report in a few seconds. A single check costs $4.99, no app store needed."
  keywords="IMEI checker app, IMEI scanner app, stolen phone app, check IMEI app, phone verification app, barcode IMEI scanner"
  canonical="/imei-checker-app"
  structuredData={[faqSchema, appSchema]}

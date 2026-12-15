@@ -150,13 +150,13 @@ const PricingPage = () => {
 
  {/* Bottom CTA */}
  <div className="text-center pb-20 px-4">
- <p className="text-muted-foreground mb-4">1 free check, then $4.99 per check or $10/month. Same prices across all categories.</p>
+ <p className="text-muted-foreground mb-4">{FREE_SEARCHES_PAUSED ? "$4.99 per check or $10/month. Same prices across all categories." : "1 free check, then $4.99 per check or $10/month. Same prices across all categories."}</p>
  <div className="flex flex-col sm:flex-row gap-3 justify-center">
  <Link
  to="/verify"
  className="inline-flex items-center justify-center gap-2 bg-muted hover:bg-muted/80 text-foreground font-bold px-8 py-4 rounded-2xl text-lg transition-all"
  >
- Start free
+ {FREE_SEARCHES_PAUSED ? "Check an item" : "Start free"}
  </Link>
  <button
  onClick={() => handleCheckout(UNLIMITED_PRICE_ID, 'Unlimited', true)}
@@ -178,10 +178,10 @@ const PricingPage = () => {
  "@context": "https://schema.org",
  "@type": "Service",
  "name": "SafeOrStolen stolen item check",
- "description": "Check if a phone, vehicle, plate, gun, bike or serial-numbered item is reported stolen. 1 free check, then $4.99 per check or $10/month for unlimited standard checks.",
+ "description": "Check if a phone, vehicle, plate, gun, bike or serial-numbered item is reported stolen. $4.99 per check or $10/month for unlimited standard checks.",
  "brand": { "@type": "Brand", "name": "SafeOrStolen" },
  "offers": [
- { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "1 free check, no card required" },
+ ...(!FREE_SEARCHES_PAUSED ? [{ "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "1 free check, no card required" }] : []),
  { "@type": "Offer", "name": "One verification check", "price": "4.99", "priceCurrency": "USD", "description": "One item, any supported category. One-time purchase. Applicable tax calculated at checkout." },
  { "@type": "Offer", "name": "Unlimited monthly", "price": "10.00", "priceCurrency": "USD", "description": "Unlimited standard checks. Renews monthly. Applicable tax calculated at checkout." },
  ]

@@ -7,7 +7,7 @@ export const PRICING_COPY = {
     label: 'Free',
     price: '1 free',
     unit: 'verifications',
-    tagline: '1 free verification, no credit card required',
+    tagline: 'A single check costs $4.99',
   },
   payPerCheck: {
     label: 'Pay Per Check',

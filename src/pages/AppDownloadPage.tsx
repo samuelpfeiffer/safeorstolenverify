@@ -68,7 +68,7 @@ const ANDROID_STEPS = [
 const APP_FAQS: { q: string; a: string }[] = [
   {
     q: 'Is there an app to check if something is stolen?',
-    a: "Yes. SafeOrStolen (safeorstolen.com/app) is a free web app you add to your phone's home screen from Safari or Chrome, with no App Store or Google Play download. Type in a serial number, IMEI, VIN or plate and it tells you in a few seconds whether the item is reported stolen in the records it searched. The first check is free.",
+    a: "Yes. SafeOrStolen (safeorstolen.com/app) is a free web app you add to your phone's home screen from Safari or Chrome, with no App Store or Google Play download. Type in a serial number, IMEI, VIN or plate and it tells you in a few seconds whether the item is reported stolen in the records it searched. A single check costs $4.99.",
   },
   {
     q: 'Is there an app to check a gun serial number?',
@@ -80,7 +80,7 @@ const APP_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is the SafeOrStolen app free?',
-    a: 'Installing it is free, and your first check is free when you sign up, and no credit card is needed. After that, $4.99 gets you 1 more check, or $10 a month gets unlimited checks. The monthly plan can be canceled anytime and has a 30-day refund.',
+    a: 'Installing it is free, $4.99 per check, or $10 a month for unlimited standard checks. The monthly plan can be canceled anytime and has a 30-day refund.',
   },
   {
     q: 'Does the SafeOrStolen app work offline?',
@@ -115,7 +115,7 @@ export default function AppDownloadPage() {
     screenshot: APP_SCREENS.map((s) => ({ '@type': 'ImageObject', url: `https://safeorstolen.com/images/app/${s.src}.jpg`, caption: s.caption })),
     installUrl: 'https://safeorstolen.com/app#install',
     offers: [
-      { '@type': 'Offer', name: 'Free account', price: '0', priceCurrency: 'USD', description: '1 free check, no credit card' },
+      { '@type': 'Offer', name: 'Free account', price: '0', priceCurrency: 'USD', description: 'A single check costs $4.99' },
       { '@type': 'Offer', name: 'Single check', price: '4.99', priceCurrency: 'USD' },
       { '@type': 'Offer', name: 'Monthly', price: '10.00', priceCurrency: 'USD', description: 'Unlimited checks, cancel anytime' },
     ],
@@ -151,7 +151,7 @@ export default function AppDownloadPage() {
               SafeOrStolen is a free web app you add to your phone's home screen. Enter a gun serial number, a phone's IMEI, a VIN,
               a plate or the serial number from a game console, power tool, appliance, laptop or other electronic, and in a few seconds it tells you if the item is reported stolen in the records it
               searches, with each source listed. There's nothing to download from an app store: you install it straight from
-              Safari or Chrome in under a minute, and the first check is free.
+              Safari or Chrome in under a minute. A single check costs $4.99.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
               <Link
