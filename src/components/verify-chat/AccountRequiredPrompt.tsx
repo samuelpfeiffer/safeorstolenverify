@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Loader2, ShieldCheck, X } from 'lucide-react';
+import { FREE_SEARCHES_PAUSED } from '@/lib/searchPricingPolicy';
 
 interface AccountRequiredPromptProps {
   /** Same-origin path to return to after signing in, e.g. /verify?q=12345 */
@@ -65,8 +66,11 @@ export const AccountRequiredPrompt: React.FC<AccountRequiredPromptProps> = ({
               Sign in or create a free account
             </p>
             <p className="text-xs text-muted-foreground mt-1">
-              What you typed is saved, and we&apos;ll pick up as soon as you&apos;re in. Your first
-              check is free, then $4.99 for 1 check or $10/month unlimited. Every check is saved to your dashboard.
+              What you typed is saved, and we&apos;ll pick up as soon as you&apos;re in.{' '}
+              {FREE_SEARCHES_PAUSED
+                ? '$4.99 for 1 check or $10/month unlimited.'
+                : 'Your first check is free, then $4.99 for 1 check or $10/month unlimited.'}{' '}
+              Every check is saved to your dashboard.
             </p>
           </div>
         </div>
