@@ -52,7 +52,12 @@ export function CertificateOffer({ checkId, sourceCount = 0, member = false, inC
         return;
       }
       const { data, error: payErr } = await supabase.functions.invoke('create-checkout', {
-        body: { product: 'certificate', proofId: cert.id, fingerprint },
+        body: {
+          product: 'certificate',
+          proofId: cert.id,
+          fingerprint,
+          ...(inChat ? { offerSource: 'verify_chat' } : {}),
+        },
       });
       if (payErr || !data?.url) throw new Error('Could not open checkout. Please try again.');
       if (data.sessionId && !data.alreadyPaid) trackCheckout('certificate');
