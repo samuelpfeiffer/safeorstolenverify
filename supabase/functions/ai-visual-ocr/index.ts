@@ -34,25 +34,13 @@ serve(async (req) => {
       );
     }
 
-    const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY');
-    if (!ANTHROPIC_API_KEY) {
-      return new Response(
-        JSON.stringify({ error: 'AI service not configured' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // Claude supports vision natively via the messages API
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'x-api-key': ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+    // Dec 15 2026: go through the shared helper, which uses Claude and falls back to the
+    // backup AI when Claude is unavailable (the Claude account ran out of credit Dec 2026).
+    let content = '';
+    try {
+      content = await callClaude({
         model: 'claude-sonnet-4-5',
-        max_tokens: 1500,
+        maxTokens: 1500,
         temperature: 0.1,
         system: `You are an OCR expert for SafeOrStolen. Extract identifiers from photos of VIN plates, IMEI stickers, serial number labels, phone settings screens, or any item with a visible identifier.
 
@@ -89,34 +77,17 @@ If nothing found:
           role: 'user',
           content: [
             { type: 'text', text: 'Extract any IMEI, VIN, serial number, or license plate from this image.' },
-            {
-              type: 'image',
-              source: {
-                type: 'base64',
-                media_type: 'image/jpeg',
-                data: imageBase64,
-              }
-            }
-          ]
+            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: imageBase64 } },
+          ],
         }],
-      }),
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error('[ai-visual-ocr] API error:', response.status, errText);
-      if (response.status === 429) {
-        return new Response(JSON.stringify({ error: 'Rate limit exceeded.' }), {
-          status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
-      return new Response(JSON.stringify({ error: 'AI service temporarily unavailable' }), {
-        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    } catch (e) {
+      console.error('[ai-visual-ocr] AI error:', e instanceof Error ? e.message : String(e));
+      const status = e instanceof AnthropicError && e.status === 429 ? 429 : 500;
+      return new Response(JSON.stringify({ error: status === 429 ? 'Rate limit exceeded.' : 'AI service temporarily unavailable' }), {
+        status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
-
-    const data = await response.json();
-    const content = data.content?.[0]?.text || '';
 
     const result = parseJsonResponse(content);
     if (result) {
