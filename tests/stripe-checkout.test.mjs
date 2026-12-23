@@ -10,7 +10,10 @@ async function endpoint(name, event = null, processed = false) {
    insert(){return q},update(){return q},
    upsert(row){if(table==='subscriptions')calls.grants.push(row);return q},
    single:async()=>({data:table==='stripe_webhook_events'&&processed?{id:'old',processed_at:'2026-11-10'}:null}),
-   maybeSingle:async()=>({data:table==='subscriptions'&&event?.ready?{status:'active'}:null}),then(resolve){return Promise.resolve({data:null,error:null}).then(resolve)}
+   maybeSingle:async()=>{
+    if(table==='proof_records')return{data:event?.proof??null};
+    return{data:table==='subscriptions'&&event?.ready?{status:'active'}:null};
+   },then(resolve){return Promise.resolve({data:null,error:null}).then(resolve)}
   };return q;
  }};
  class Stripe {constructor(){this.checkout={sessions:{retrieve:async()=>event?.session,create:async config=>{calls.sessions.push(config);return{id:'cs_qa',url:'https://checkout.stripe.com/qa'}},listLineItems:async()=>({data:[{price:{id:event?.price || 'price_1UaFfUGxnZLw8J7OhpJBpwCB'}}]})}};this.webhooks={constructEventAsync:async()=>event};}}
@@ -30,6 +33,20 @@ test('every old and new one-time UI choice is server-priced as exactly one unive
 test('monthly keeps the existing $10 recurring price',async()=>{
  const f=await endpoint('create-checkout');await f.request({isSubscription:true,fingerprint:'qa-fingerprint'});
  assert.equal(f.calls.sessions[0].line_items[0].price,'price_1T8uToGxnZLw8J7O6GcOuV1w');assert.equal(f.calls.sessions[0].mode,'subscription');
+});
+test('certificate checkout tags the chat offer in Stripe without changing the price', async () => {
+ const proof = {id:'SOS-TEST'};
+ for (const offerSource of ['verify_chat', undefined, 'unknown']) {
+  const fixture = await endpoint('create-checkout', {proof});
+  const response = await fixture.request({product:'certificate', proofId:proof.id, offerSource});
+  assert.equal(response.status, 200);
+  const checkout = fixture.calls.sessions[0];
+  const expectedSource = offerSource === 'verify_chat' ? 'verify_chat' : undefined;
+  assert.equal(checkout.line_items[0].price_data.unit_amount, 499);
+  assert.equal(checkout.metadata.purchase_type, 'certificate');
+  assert.equal(checkout.metadata.offer_source, expectedSource);
+  assert.equal(checkout.payment_intent_data.metadata.offer_source, expectedSource);
+ }
 });
 function paidEvent(paid=true){return{id:'evt_qa',type:'checkout.session.completed',data:{object:{id:'cs_qa',mode:'payment',payment_status:paid?'paid':'unpaid',amount_total:499,currency:'usd',metadata:{fingerprint:'qa-fingerprint'},customer:'cus_qa'}}};}
 test('paid webhook grants one full check using the price ID; unpaid events grant nothing',async()=>{
